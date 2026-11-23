@@ -1,7 +1,7 @@
 //! `vf auth platform="yt,tiktok"`: OAuth 2.0 com PKCE e redirect de loopback (o navegador abre, você autoriza,
 //! o `vf` recebe o código em 127.0.0.1). Tokens em ~/.config/vf/auth/<plataforma>.json (modo 600).
 //!
-//! Credenciais do app (uma vez por máquina; ver skills/edicao/references/plataformas.md):
+//! Credenciais do app (uma vez por máquina; ver skills/edicao/SKILL.md, seção "Plataformas"):
 //!   YouTube: VF_YT_CLIENT_ID + VF_YT_CLIENT_SECRET, ou ~/.config/vf/yt-client.json (o JSON "Desktop app" baixado do Google Cloud)
 //!   TikTok:  VF_TIKTOK_CLIENT_KEY + VF_TIKTOK_CLIENT_SECRET, ou ~/.config/vf/tiktok-client.json {client_key, client_secret, redirect_uri}
 use crate::kv::{self, Kv};
@@ -195,7 +195,7 @@ pub fn client(p: &str) -> Result<Client> {
     let raw = match std::fs::read(&f) {
         Ok(r) => r,
         Err(_) => {
-            let doc = crate::init::plugin_root().map(|r| r.join("skills/edicao/references/plataformas.md").display().to_string()).unwrap_or_else(|_| "skills/edicao/references/plataformas.md".into());
+            let doc = crate::init::plugin_root().map(|r| r.join("skills/edicao/SKILL.md").display().to_string()).unwrap_or_else(|_| "skills/edicao/SKILL.md".into());
             let how = if p == "ttb" {
                 "1. business-api.tiktok.com → My Apps → crie um app com acesso a \"TikTok Accounts\" (dados de conta orgânica)\n  \
                  2. Permissões: dados do perfil, lista de posts e insights de vídeo (user.insights, video.insights)\n  \

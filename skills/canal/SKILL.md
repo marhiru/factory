@@ -1,33 +1,62 @@
 ---
 name: canal
-description: "Preparo e operação de um canal da fábrica de vídeo (YouTube/TikTok): define nicho, promessa, formato fixo, voz, elenco, estilo visual e regras de originalidade num canal.yaml; monta o banco de pautas com nota; checklist de criação do canal (nome, @, avatar, banner, sobre, playlists, padrões de upload); cadência de produção na esteira; e revisão semanal de métricas (viewed vs swiped, APV, retenção). Use quando o usuário quiser criar ou planejar um canal, escolher nicho, montar pauta de vídeos, ou revisar o desempenho de um canal."
-argument-hint: "novo <nome> | pauta | revisar"
+description: "Preparo e operação de um canal da fábrica de vídeo (YouTube/TikTok): entrevista do canal (posto 0 da esteira, 5-6 sugestões por etapa) que grava o perfil e define nicho, promessa, formato fixo, voz, elenco, estilo visual e regras de originalidade num canal.yaml; monta o banco de pautas com nota; checklist de criação do canal (nome, @, avatar, banner, sobre, playlists, padrões de upload); cadência de produção na esteira; e revisão semanal de métricas (viewed vs swiped, APV, retenção). Use quando o usuário quiser criar ou planejar um canal, escolher nicho, montar pauta de vídeos, ou revisar o desempenho de um canal."
+argument-hint: "novo <nome> (entrevista) | pauta | revisar"
 ---
 
 # Canal (antes do primeiro vídeo, e toda semana)
 
-Ferramental JS/TS: siga [Bun e tsgo/tsrs](../factory/references/ferramental.md) ao executar ou alterar scripts e templates.
+`VF=${CLAUDE_PLUGIN_ROOT}/bin/vf`
+
+## Antes de qualquer passo: leituras e travas do perfil
+`$VF perfil leitura etapa=canal` (o mesmo que `factory.yaml > leitura.canal`): leia **todos** os arquivos listados antes de
+começar. Não são opcionais e não dependem de o usuário pedir: o perfil (`cartoon-3d` por padrão em short, `estatico` em
+long) já decidiu. A etapa só vira `feito` com as travas de `$VF perfil travas etapa=canal` satisfeitas. Sem projeto
+(fora de uma pasta com `factory.yaml`), use `$VF perfil leitura etapa=canal perfil=<perfil do canal ou padrão>`.
+
+
+Ferramental JS/TS: siga [Bun e tsgo/tsrs](../factory/SKILL.md#ferramental-javascript-e-typescript) ao executar ou alterar scripts e templates.
 
 Um canal da fábrica é um **formato repetível**: o mesmo tipo de história, a mesma voz, o mesmo mundo visual e a mesma estrutura de roteiro, com temas sempre novos. O vídeo é feito pela `factory`; esta skill decide **o quê** e **para quem**, e mede o resultado.
 
 Pasta do canal: `~/Projects/canais/<canal>/` com `canal.yaml`, `pauta.md`, `style-bible.md`, `metricas.md` e `kit/` (sprites do elenco fixo, plates/sets recorrentes, voz, logo). Os projetos de vídeo apontam para ela (`novo.sh --canal <pasta>`).
 
 ## Canal cartoon
-Ao definir elenco e mundo recorrentes, use [cartoon-identidade.md](templates/cartoon-identidade.md): fontes dos desenhos, kit visual/sonoro, marcas próprias e decisões de idioma/legenda/mix. O exemplo da ponte é referência técnica, não identidade de canal.
+Nos perfis `cartoon-*`, [cartoon-identidade.md](templates/cartoon-identidade.md) já está nas leituras: fontes dos desenhos, kit visual/sonoro, marcas próprias e decisões de idioma/legenda/mix. O exemplo da ponte é referência técnica, não identidade de canal.
 
-## `novo <nome>`
-1. Pergunte, numa pergunta só, o que faltar: **nicho/tema**, **idioma/público**, **formato** (short animado, longo estático ou os dois).
-2. Copie `templates/canal.yaml` e `templates/pauta.md` para a pasta do canal e preencha. Use as referências estudadas (`skills/analise/referencias/`) **pela gramática**, nunca pelo tema.
-3. **Teste de originalidade** (obrigatório, ver abaixo) antes de produzir.
-4. Crie o kit: style bible (`assets` skill), elenco fixo (sprites, se animado), voz fixa (voice_id no ElevenLabs), 3-5 cenários recorrentes.
-5. Siga `templates/setup.md` para criar o canal na plataforma (o usuário faz os cliques; você gera textos e imagens).
-6. Produza 3 vídeos-piloto pela `factory` antes de publicar o primeiro: o formato precisa se provar repetível.
+## `novo <nome>`: entrevista (posto 0 da esteira, uma vez por canal)
+A entrevista é uma **etapa de alto nível da esteira**: dono é o agente **produtor** (você), estado em
+`canal.yaml > etapas.entrevista`, e nada do canal é produzido com ela `pendente` (`vf lote` recusa). Ela troca dezenas
+de especificações por vídeo por 7 respostas uma vez só.
+
+1. Copie `templates/canal.yaml` e `templates/pauta.md` para `~/Projects/canais/<nome>/`.
+2. **Entrevista** pelas etapas de `${CLAUDE_PLUGIN_ROOT}/entrevista.yaml`, na `ordem` dele:
+   - Mostre cada etapa como **lista numerada 1-6** no texto (a ferramenta de pergunta só aceita 4 opções): rótulo em
+     negrito + uma linha de "como fica". A **1 é sempre a recomendada** para o que o usuário já disse.
+   - Mande **3-4 etapas por mensagem** (duas mensagens no total) e peça só os números: "responda `1, 3, 2, 1`" ou texto
+     livre. Etapa com `gerar: true`: escreva as 5-6 opções na hora, seguindo o `como:`. `multipla: true` aceita `1+5`.
+   - Opções do perfil e do roteiro mostram o custo quando importa (render lento do `cartoon-3d`, cota do Flow no `estatico`).
+   - Resposta vazia ou "tanto faz" = opção 1. Não faça perguntas fora da entrevista.
+   - Depois da etapa `perfil`, pule as etapas cujo `pula_se` tem o perfil escolhido e inclua as de `so_se` (ex.: canal
+     de `cortes` não tem roteiro, visual, voz nem som; tem a etapa `cortes`: fontes, visual do corte, cortes por live).
+3. Grave as respostas pelo `grava:` de cada opção: `perfil` e campos do canal; no `custom:` só o que **diverge** do
+   perfil-base (`$VF perfil campo <perfil> roteiro` etc.). Confira com `$VF perfil leitura perfil=<perfil>`.
+4. **Teste de originalidade** (obrigatório, ver abaixo).
+5. **Kit** (`etapas.kit`, condição para volume): style bible (`assets`), elenco fixo (sprites ou personagens do
+   perfil), voz fixa (ref do Chatterbox ou voice_id), 3-5 cenários recorrentes, logo. Use as leituras do perfil.
+6. Pauta inicial: 30+ ideias com nota no `pauta.md`.
+7. Marque `etapas.entrevista: feito` e `etapas.kit: feito`, e mostre o resumo do canal numa tabela (perfil, roteiro,
+   visual, voz, som, cadência). Depois: `templates/setup.md` (criação na plataforma; o usuário faz os cliques) e 3
+   pilotos pela `factory` antes do primeiro post.
+
+Mudar o canal depois: rode só a etapa da entrevista que muda (mesma lista 1-6) e regrave o campo.
+Use referências estudadas (`ref/<canal>/ESTUDO.md` do projeto e o apêndice de `skills/analise/SKILL.md`) **pela gramática**, nunca pelo tema.
 
 ## `pauta`
 Mantenha `pauta.md` com 30+ ideias com nota (critérios no template). Produza sempre a de maior nota que ainda não foi feita, alternando subtemas. Ideia com nota < 7 não entra na fila.
 
 ## `revisar` (semanal)
-Use a skill `metricas` (fluxo `auditoria`) para puxar e ler as métricas dos últimos vídeos com `vf analytics platform=yt|tiktok` (depois de `vf auth`; retenção por vídeo com `video=ID`, ver `skills/edicao/references/plataformas.md`), ou o usuário exporta do Studio/cola os números, para `metricas.md` e tire **uma** decisão por semana:
+Use a skill `metricas` (fluxo `auditoria`) para puxar e ler as métricas dos últimos vídeos com `vf analytics platform=yt|tiktok` (depois de `vf auth`; retenção por vídeo com `video=ID`, ver `skills/edicao/SKILL.md#plataformas-autorização-publicação-agenda-e-analíticos`), ou o usuário exporta do Studio/cola os números, para `metricas.md` e tire **uma** decisão por semana:
 | Sinal | Leitura | Ação |
 |---|---|---|
 | Viewed vs. swiped < 70% | gancho/primeiro frame fracos | reescrever os 3 próximos ganchos; frame 0 = a ação absurda |
@@ -36,7 +65,7 @@ Use a skill `metricas` (fluxo `auditoria`) para puxar e ler as métricas dos úl
 | Views caem em série | fadiga do formato ou cópia | trocar o tipo de mecanismo/cenário, nunca a voz ou o elenco |
 
 ## Operação: o que o canal de referência mostra
-Dados públicos do canal estudado (`skills/analise/referencias/rickclips.md`), para calibrar metas, não para copiar:
+Dados públicos do canal estudado (`skills/analise/SKILL.md#evidências-canal-de-shorts-história-absurda--mecanismo`), para calibrar metas, não para copiar:
 - **Pivô de formato:** os shorts antigos de meme solto (títulos com emoji, 50k-500k views) perderam para o formato
   história + mecanismo (5-35M). O que escala é o **formato repetível**, não o humor avulso.
 - **Cadência:** ~24 shorts em 26 dias (quase 1/dia), 20 de 24 acima de 1M (números de terceiros, 2/11/2026). Na

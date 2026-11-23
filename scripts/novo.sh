@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # Cria um projeto de vídeo da fábrica.
-# uso: novo.sh <pasta> --formato yt-short[,tiktok] --motor cutout-2d [--idioma pt] [--duracao 60] [--canal ~/Projects/canais/<c>]
-#              [--plataformas yt,tiktok] [--existente] [--install]
+# uso: novo.sh <pasta> --formato yt-short[,tiktok] [--perfil cartoon-3d] [--motor <override>] [--idioma pt] [--duracao 60]
+#              [--canal ~/Projects/canais/<c>] [--plataformas yt,tiktok] [--existente] [--install]
+# perfil (perfis.yaml, `vf perfil`): decide motor, roteiro, leituras obrigatórias e travas. Sem --perfil: o do canal,
+# senão o padrão do tipo (short: cartoon-3d, long: estatico). --motor só troca o motor (vira `custom.motor`).
 # --existente: inicializa dentro de uma pasta que já tem arquivos (o `vf init` usa); nunca sobrescreve nada.
 # motores: cutout-2d (padrão: animação de personagens/props) | estatico (yt-long com tema: imagens caprichadas + zoom leve)
 #          | remotion-2d | ia-video | kenburns (só fotos, a pedido) | remotion-three | mapas-3d
@@ -9,11 +11,12 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)"  # readlink: funciona também via link em ~/.local/bin
 [ $# -ge 1 ] || { sed -n 2,5p "$0"; exit 2; }
 DEST="$1"; shift
-FORMATOS="yt-short"; MOTOR="cutout-2d"; IDIOMA="pt"; DURACAO=""; INSTALL=0; CANAL=""; PLATAFORMAS=""; EXISTENTE=0
+FORMATOS="yt-short"; MOTOR=""; PERFIL=""; IDIOMA="pt"; DURACAO=""; INSTALL=0; CANAL=""; PLATAFORMAS=""; EXISTENTE=0
 while [ $# -gt 0 ]; do
   case "$1" in
     --formato|--formatos) FORMATOS="$2"; shift 2;;
     --motor) MOTOR="$2"; shift 2;;
+    --perfil) PERFIL="$2"; shift 2;;
     --idioma) IDIOMA="$2"; shift 2;;
     --duracao) DURACAO="$2"; shift 2;;
     --install) INSTALL=1; shift;;
@@ -30,9 +33,26 @@ case "$PRINCIPAL" in
   tiktok)   WPM=222; DUR_DEF=35;;
   *) echo "formato inválido: $PRINCIPAL (yt-long | yt-short | tiktok)" >&2; exit 2;;
 esac
+# perfil -> motor (fonte: perfis.yaml via `vf perfil`)
+VFBIN="$ROOT/bin/vf"; MOTOR_EXPLICITO="$MOTOR"
+if [ -x "$VFBIN" ]; then
+  [ -z "$PERFIL" ] && [ -n "$CANAL" ] && PERFIL="$("$VFBIN" perfil canal "$CANAL" 2>/dev/null || true)"
+  [ -z "$PERFIL" ] && PERFIL="$("$VFBIN" perfil padrao "$PRINCIPAL")"
+  PERFIL="$("$VFBIN" perfil resolve "$PERFIL")" || { echo "perfil inválido: $PERFIL (vf perfil)" >&2; exit 2; }
+  [ -z "$MOTOR" ] && MOTOR="$("$VFBIN" perfil campo "$PERFIL" motor)"
+  case ",$("$VFBIN" perfil campo "$PERFIL" precisa)," in
+    *,cortes,*) "$VFBIN" cortes preparar --conferir >/dev/null 2>&1 || echo "aviso: o perfil $PERFIL precisa de: vf cortes preparar" >&2;;
+  esac
+  case ",$("$VFBIN" perfil campo "$PERFIL" precisa)," in
+    *,bun,*) if command -v bun >/dev/null; then INSTALL=1; else echo "aviso: o perfil $PERFIL precisa de Bun (curl -fsSL https://bun.sh/install | bash) e de 'bun install' no projeto" >&2; fi;;
+  esac
+else
+  echo "aviso: $VFBIN não existe (scripts/build.sh): sem perfil, só motor" >&2
+  [ -z "$MOTOR" ] && { [ "$PRINCIPAL" = yt-long ] && MOTOR=estatico || MOTOR=cutout-2d; }
+fi
 IFS=',' read -ra FS <<< "$FORMATOS"
 for f in "${FS[@]}"; do case "$f" in yt-long|yt-short|tiktok) ;; *) echo "formato inválido: $f" >&2; exit 2;; esac; done
-case "$MOTOR" in cutout-2d|estatico|blender-3d|remotion-2d|kenburns|ia-video|remotion-three|mapas-3d) ;; *) echo "motor inválido: $MOTOR" >&2; exit 2;; esac
+case "$MOTOR" in cutout-2d|estatico|blender-3d|remotion-2d|kenburns|ia-video|remotion-three|mapas-3d|cortes) ;; *) echo "motor inválido: $MOTOR" >&2; exit 2;; esac
 [ "$MOTOR" = estatico ] && [ "$PRINCIPAL" != yt-long ] && { echo "motor estatico é só para yt-long (shorts são animados)" >&2; exit 2; }
 case "$MOTOR" in blender-3d) echo "motor blender-3d ainda não implementado (especificação: skills/animacao/templates/mundo-3d-blender.md); use cutout-2d" >&2; exit 2;; esac
 for f in "${FS[@]}"; do [ "$f" = yt-long ] && [ "$MOTOR" = blender-3d ] && { echo "blender-3d é só para yt-short/tiktok" >&2; exit 2; }; done
@@ -80,6 +100,9 @@ case "$MOTOR" in
     ;;
   mapas-3d)
     echo "motor mapas-3d: siga a skill mapas-3d-videos-virais (kit-mapas-3d)" ;;
+  cortes)
+    mkdir -p "$DEST/lives"
+    echo "motor cortes: siga a skill cortes (vf cortes preparar uma vez; lives em lives/<id>/)" ;;
 esac
 if [ "$MOTOR" = estatico ]; then
   put "$ROOT/skills/assets/templates/style-bible-tema.md" "$DEST/assets/style-bible.md"
@@ -107,6 +130,9 @@ grep -rl --null --include='*.yaml' --include='*.md' --include='*.json' --exclude
     -e "s|__PRINCIPAL__|$PRINCIPAL|g" -e "s|__MOTOR__|$MOTOR|g" -e "s|__IDIOMA__|$IDIOMA|g" \
     -e "s|__DURACAO__|$DURACAO|g" -e "s|__WPM__|$WPM|g" -e "s|__RENDERER__|$RENDERER|g" -e "s|__CANAL__|$CANAL|g" -e "s|__PLATAFORMAS__|$PLAT_LIST|g"
 
+if [ -n "$PERFIL" ]; then
+  "$VFBIN" perfil set "$PERFIL" dir="$DEST" ${CANAL:+canal="$CANAL"} ${MOTOR_EXPLICITO:+motor="$MOTOR_EXPLICITO"} >/dev/null
+fi
 [ -d "$DEST/.git" ] || (cd "$DEST" && git init -q 2>/dev/null || true)
 if [ "$INSTALL" = 1 ] && [ -f "$DEST/package.json" ]; then (cd "$DEST" && bun install --silent); fi
-echo "projeto criado: $DEST  (formatos: $LIST · plataformas: ${PLAT_LIST:-nenhuma} · motor: $MOTOR · duração alvo: ${DURACAO}s · ${WPM} wpm · renderer: $RENDERER)"
+echo "projeto criado: $DEST  (formatos: $LIST · plataformas: ${PLAT_LIST:-nenhuma} · perfil: ${PERFIL:-—} · motor: $MOTOR · duração alvo: ${DURACAO}s · ${WPM} wpm · renderer: $RENDERER)"

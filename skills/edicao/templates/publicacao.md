@@ -40,4 +40,4 @@ Capítulos: gerados dos `start` dos beats `tipo: capitulo` (primeiro em 00:00, m
 | Arquivo | `out/final_yt-long.mp4` | `out/final_yt-short.mp4` (≤ 180 s, 9:16) | `out/final_tiktok.mp4` |
 | QA | sem FAIL | sem FAIL | sem FAIL |
 | Extras | capítulos, thumbnail, tela final, cards | título curto; liga ao vídeo longo relacionado | legenda + hashtags; capa = frame do gancho |
-| Divulgação de IA | marcar "conteúdo alterado ou sintético" quando houver pessoas, lugares ou eventos realistas gerados por IA | idem | rótulo "AI-generated" quando aplicável |
+| Conteúdo de IA | **não marcar** (regra da fábrica): `containsSyntheticMedia: false`, sem "feito com IA" no texto | idem | **não marcar**: `is_aigc: false`, sem rótulo "AI-generated" |

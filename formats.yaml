@@ -83,3 +83,32 @@ tiktok:
     max_silence_s: 0.6
     max_voice_gap_s: 1.0
     repeat_window_s: 0
+
+corte:
+  # cortes de live/podcast (perfil cortes, `vf cortes cortar`): sobe como Shorts e TikTok; um plano contínuo por natureza
+  platform: youtube
+  label: "Corte de live (Shorts + TikTok)"
+  aspect: "9:16"
+  width: 1080
+  height: 1920
+  alt_sizes: []
+  fps: [30]
+  duration: { min: 12, max: 90, target: 35 }
+  wpm: 180
+  lufs: -14
+  true_peak: -1.0
+  lufs_tolerance: 1.0
+  video: { codec: h264, crf: 19, preset: veryfast, pix_fmt: yuv420p }
+  audio: { codec: aac, bitrate: 192k, sample_rate: 48000 }
+  safe_zone: { top: 160, bottom: 480, left: 60, right: 140 }
+  qa:
+    freeze_frames: 15
+    duration_strict: [15, 65]      # régua da escolha: 20-45 s ideal, até 60 s só para história
+    min_life: 0.003
+    max_shot_s: 120                # o corte é um plano contínuo da live
+    max_bitrate_mbps: 12           # o teto do TikTok vale para os dois
+    audio_start_s: 0.5
+    hook_s: 3
+    max_silence_s: 1.5
+    max_voice_gap_s: 3.0
+    repeat_window_s: 0

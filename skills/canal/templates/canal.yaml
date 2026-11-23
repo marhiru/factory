@@ -1,4 +1,10 @@
 # Identidade e regras fixas do canal. A `factory` lê este arquivo em todo vídeo novo (novo.sh --canal <pasta>).
+# Preenchido pela ENTREVISTA (posto 0 da esteira, ${ROOT}/entrevista.yaml). Sem `etapas.entrevista: feito`, o canal não produz.
+etapas:
+  entrevista: pendente      # pendente | feito (vf lote recusa canal sem entrevista)
+  kit: pendente             # style bible, elenco, cenários, voz de referência
+perfil: ""                  # perfil-base (perfis.yaml, `vf perfil`): cartoon-3d | cartoon-2d | motion | ia-video | estatico | mapas-3d | fotos
+custom: {}                  # só o que diverge do perfil: { motor, estilo, roteiro, leitura: {etapa: [..]}, travas: {etapa: [..]} }
 nome: ""
 handle: "@"
 contas: {}                 # apelidos do `vf auth status` deste canal, ex.: { yt: meu-canal, tiktok: meu-canal } (uma linha; o novo.sh copia para o projeto)
@@ -8,7 +14,6 @@ nicho: ""                   # ex.: "histórias reais absurdas com explicação c
 promessa: ""                # o que todo vídeo entrega, numa frase (ex.: "uma história absurda que tem uma explicação real")
 formatos:
   principal: yt-short       # yt-short | tiktok | yt-long
-  motor: cutout-2d          # cutout-2d | estatico (só yt-long) | remotion-three | blender-3d (planejado; só yt-short/tiktok)
   duracao_alvo: 60
   derivados: [tiktok]       # outros formatos que saem do mesmo vídeo
 roteiro:
@@ -31,9 +36,18 @@ visual:
   cenarios_recorrentes: []  # sets/plates reaproveitados (kit/)
 marcas_proprias: []         # >= 3 (originalidade): ex. "narrador com bordão X", "mascote Y em todo vídeo", "paleta Z"
 referencias:                # canais estudados: gramática, nunca conteúdo
-  - { canal: "", estudo: "skills/analise/referencias/<arquivo>.md", copiar: "ritmo, estrutura, tipos de FX", nao_copiar: "temas, personagens, voz, visual" }
+  - { canal: "", estudo: "ref/<canal>/ESTUDO.md", copiar: "ritmo, estrutura, tipos de FX", nao_copiar: "temas, personagens, voz, visual" }
+cortes:                     # só no perfil cortes (skill cortes)
+  fontes: []                # streamers/canais (link) ou "achar: <assunto>"
+  por_live: 3               # cortes mantidos por live (conferir.py --manter)
+  estilo: {}                # vai para lives/<id>/estilo.json: { cor_destaque, palavras_por_legenda, titulo, maiusculas, ... }
+som:
+  trilha: procedural        # procedural | procedural-epica | cc0 | nenhuma
+  sfx: denso                # denso | picos
+  final: loop               # loop | cta | corte-seco
 cadencia:
-  por_semana: 5
+  por_dia: 2                # quantos vídeos/dia o `vf lote dia` puxa deste canal
+  por_semana: 14
   horarios: []              # melhores horários do público (Studio > Público)
   em_producao_max: 3        # vídeos em estágios diferentes na esteira
 metas:

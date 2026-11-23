@@ -1,5 +1,7 @@
 //! `vf analyze`: estuda um vídeo de referência. Decode/cortes (CPU) e transcrição (GPU) rodam ao mesmo tempo.
 use crate::frames::{self, FrameAnalysis, FramesOpts, Shot};
+use crate::{pontos, reverso};
+use rayon::prelude::*;
 use crate::sheet::{self, Tile};
 use crate::transcribe::{self, TranscribeOpts, Word};
 use crate::util::{ensure_dir, median, run, tc, which, write_json};
@@ -167,6 +169,11 @@ pub fn analyze(input: &str, out: &Path, o: &AnalyzeOpts) -> Result<()> {
         transcribe::write_words(&words, out)?;
     }
 
+    // medições quadro a quadro (sempre): cortes exatos, pontos, legendas pelos pixels, faixas em cada corte
+    let t_med = Instant::now();
+    let med = medicoes(&video, out, &fa, &words)?;
+    let t_med = t_med.elapsed().as_secs_f64();
+
     let t2 = Instant::now();
     let kdir = out.join("keyframes");
     ensure_dir(&kdir)?;
@@ -205,7 +212,7 @@ pub fn analyze(input: &str, out: &Path, o: &AnalyzeOpts) -> Result<()> {
         .zip(kfs.iter())
         .map(|(s, k)| ShotOut { shot: s, keyframe: k.strip_prefix(out).unwrap_or(k).display().to_string(), text: shot_text(s) })
         .collect();
-    let timings = serde_json::json!({"download_s": t_dl, "decode_transcribe_s": t_main, "decode_s": fa.decode_secs, "keyframes_s": t_kf, "total_s": t0.elapsed().as_secs_f64()});
+    let timings = serde_json::json!({"download_s": t_dl, "decode_transcribe_s": t_main, "decode_s": fa.decode_secs, "medicoes_s": t_med, "keyframes_s": t_kf, "total_s": t0.elapsed().as_secs_f64()});
     let sheet_rel: Vec<String> = sheets.iter().map(|p| p.strip_prefix(out).unwrap_or(p).display().to_string()).collect();
 
     // relatório para leitura humana/Claude
@@ -248,6 +255,7 @@ pub fn analyze(input: &str, out: &Path, o: &AnalyzeOpts) -> Result<()> {
         md += "- Sem transcrição.\n";
     }
     md += &format!("- Visual: luma média {:.2}, croma {:.2}, movimento médio {:.3}\n\n", pc.luma_mean, pc.sat_mean, pc.motion_mean);
+    md += &med.md;
     md += "## Contact sheets (leia estas imagens primeiro)\n\n";
     for s in &sheet_rel {
         md += &format!("- {s}\n");
@@ -275,4 +283,105 @@ pub fn analyze(input: &str, out: &Path, o: &AnalyzeOpts) -> Result<()> {
     )?;
     eprintln!("análise em {} ({:.1} s)", out.join("analysis.md").display(), t0.elapsed().as_secs_f64());
     Ok(())
+}
+
+struct Medicoes {
+    md: String,
+}
+
+#[derive(Serialize)]
+struct Grupo {
+    de: usize,
+    ate: usize,
+    t0: f64,
+    t1: f64,
+    palavras: String,
+    /// t0 da legenda − início da 1ª palavra (negativo: legenda entra antes da voz)
+    lead_s: Option<f64>,
+}
+
+#[derive(Serialize)]
+struct Legendas {
+    faixa: [f64; 2],
+    roi: reverso::Roi,
+    trocas_por_min: f64,
+    lead_mediano_s: Option<f64>,
+    palavras_por_grupo: Option<f64>,
+    grupos: Vec<Grupo>,
+    eventos: reverso::Eventos,
+}
+
+fn medicoes(video: &Path, out: &Path, fa: &FrameAnalysis, words: &[Word]) -> Result<Medicoes> {
+    let p = &fa.probe;
+    let fps = p.fps;
+    let cortes = reverso::cortes_de(fa);
+    write_json(&out.join("cortes.json"), &cortes)?;
+    let dur = fa.frames.len() as f64 / fps;
+    let pts = pontos::medir(video, &fa.shots, &fa.frames, &fa.xfades, fps, dur)?;
+    write_json(&out.join("pontos.json"), &pts)?;
+
+    let mut md = String::from("## Cortes exatos (`cortes.json`, faixas em `faixas/`)\n\n");
+    md += &format!("{} cortes · {} candidatos a jump cut/punch-in/flash (leia a faixa de cada um)\n\n", cortes.cortes.len(), cortes.candidatos.len());
+    md += "| frame | tempo | tipo |\n|---|---|---|\n";
+    for c in cortes.cortes.iter().chain(&cortes.candidatos) {
+        md += &format!("| {} | {:.6} | {} |\n", c.frame, c.t, c.tipo);
+    }
+
+    // faixas ±3 frames em cada corte e candidato
+    let fdir = out.join("faixas");
+    ensure_dir(&fdir)?;
+    let last = fa.frames.len().saturating_sub(1);
+    let alvos: Vec<usize> = cortes.cortes.iter().chain(&cortes.candidatos).map(|c| c.frame).collect();
+    alvos.par_iter().for_each(|&f| {
+        let o = fdir.join(format!("corte_{f:06}.jpg"));
+        if let Err(e) = reverso::faixa(video, p, f.saturating_sub(3), (f + 3).min(last), None, 16, &o) {
+            eprintln!("faixa f{f}: {e:#}");
+        }
+    });
+
+    // legendas: trocas pelos pixels da faixa, palavras pela transcrição
+    md += "\n## Legendas (`legendas.json`)\n\n";
+    if let Some(fx) = pts.legenda_faixa {
+        let y = (fx[0] * p.height as f64).floor() as u32;
+        let h = (((fx[1] - fx[0]) * p.height as f64).ceil() as u32).max(2).min(p.height - y);
+        let roi = reverso::Roi { x: 0, y, w: p.width, h };
+        let ev = reverso::eventos(video, p, roi, 1.0, 0.5, true)?;
+        let grupos: Vec<Grupo> = ev
+            .segmentos
+            .iter()
+            .filter(|s| !s.vazio)
+            .map(|s| {
+                let ws: Vec<&Word> = words.iter().filter(|w| w.start >= s.t0 - 0.6 && w.start < s.t1).collect();
+                Grupo {
+                    de: s.de,
+                    ate: s.ate,
+                    t0: s.t0,
+                    t1: s.t1,
+                    palavras: ws.iter().map(|w| w.word.trim()).collect::<Vec<_>>().join(" "),
+                    lead_s: ws.first().map(|w| ((s.t0 - w.start) * 1000.0).round() / 1000.0),
+                }
+            })
+            .collect();
+        let mut leads: Vec<f64> = grupos.iter().filter_map(|g| g.lead_s).collect();
+        let lead = (!leads.is_empty()).then(|| median(&mut leads));
+        let ppg: Vec<f64> = grupos.iter().filter(|g| !g.palavras.is_empty()).map(|g| g.palavras.split_whitespace().count() as f64).collect();
+        let ppg = (!ppg.is_empty()).then(|| (ppg.iter().sum::<f64>() / ppg.len() as f64 * 10.0).round() / 10.0);
+        let tpm = (ev.eventos.len() as f64 / (dur / 60.0).max(1e-9) * 10.0).round() / 10.0;
+        md += &format!(
+            "- Faixa {:.2}-{:.2} da altura · {} grupos com texto · {} trocas/min · palavras por grupo {} · lead da legenda contra a voz (mediana) {}\n",
+            fx[0],
+            fx[1],
+            grupos.len(),
+            tpm,
+            ppg.map(|v| v.to_string()).unwrap_or("—".into()),
+            lead.map(|l| format!("{l:+.3} s ({} frames)", (l * fps).round())).unwrap_or("— (sem transcrição)".into())
+        );
+        write_json(&out.join("legendas.json"), &Legendas { faixa: fx, roi, trocas_por_min: tpm, lead_mediano_s: lead, palavras_por_grupo: ppg, grupos, eventos: ev })?;
+    } else {
+        md += "- Nenhuma legenda gravada detectada (texto branco recorrente). Se houver legenda de outra cor, rode `vf eventos <vídeo> --roi x,y,w,h`.\n";
+    }
+    md += "\n## Pontos de qualidade (`pontos.json`)\n\n";
+    md += &pontos::resumo(&pts);
+    md += "\n";
+    Ok(Medicoes { md })
 }

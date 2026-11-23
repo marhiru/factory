@@ -106,7 +106,7 @@ Vocabulário comum para pedir, escrever e checar efeitos. Use os termos em ingl�
 | **Mickey-mousing** | som/música que imita cada movimento | comédia; usar com moderação |
 
 ## 7. Catálogo do estilo estudado (com receitas)
-Visto em 4 shorts de 6,5-35M views (bonecos 2D em mundo 3D; evidências em `skills/analise/referencias/rickclips.md`).
+Visto em 4 shorts de 6,5-35M views (bonecos 2D em mundo 3D; evidências em `skills/analise/SKILL.md#evidências-canal-de-shorts-história-absurda--mecanismo`).
 Use pela gramática: o momento do roteiro, por que funciona e como fazer na fábrica.
 
 | Momento | FX | Por que funciona | Receita (cutout `scene`/mygo · `remotion-three`) |

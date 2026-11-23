@@ -1,0 +1,10 @@
+import { SUSTO, estadoEm, caminhada, mola, piscada, cascata } from "./atuacao.ts";
+const ok = (c: boolean, m: string) => { if (!c) { console.error("FALHOU:", m); process.exit(1); } console.log("ok", m); };
+ok(estadoEm(SUSTO, 100, 100 - 2).expr === "neutral" && estadoEm(SUSTO, 100, 100 + 3).expr === "cetico", "reação antecipa a palavra em 2 f e dá hold");
+ok(SUSTO.length >= 9 && SUSTO.at(-1)!.f <= 30, "≥ 9 trocas em ~30 f (ritmo medido ~12 em 38 f)");
+const c = Array.from({ length: 13 }, (_, i) => caminhada(i).pernaA);
+ok(Math.abs(c[0] - c[12]) < 1e-9 && Math.abs(c[6]) < 1e-9, "ciclo de 12 f fecha e a passagem é no meio");
+ok(mola(0, 1.25) === 1 && Math.abs(mola(40, 1.25) - 1.25) < 1e-9 && Math.max(...Array.from({ length: 30 }, (_, i) => mola(i, 1.25))) > 1.25, "mola chega ao alvo com overshoot");
+const pc = Array.from({ length: 300 }, (_, i) => piscada(i, 3)); const n = pc.filter((v, i) => v === 0.5 && (pc[i + 1] === 1)).length;
+ok(n >= 3 && n <= 14, `piscadas em 10 s: ${n} (0,5-2,3 s de intervalo)`);
+ok(cascata(3, 100).every((v, i, a) => i === 0 || (v - a[i - 1] >= 2 && v - a[i - 1] <= 6)), "cascata com 3-6 f entre reações");

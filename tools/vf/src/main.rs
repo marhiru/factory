@@ -1,9 +1,11 @@
 mod agenda;
 mod align;
 mod analyze;
+mod cortes;
 mod auth;
 mod init;
 mod kv;
+mod lote;
 mod net;
 mod platform;
 mod decode;
@@ -11,6 +13,9 @@ mod export;
 mod formats;
 mod mix;
 mod frames;
+mod perfis;
+mod pontos;
+mod reverso;
 mod probe;
 mod relatorio;
 mod qa;
@@ -144,6 +149,76 @@ enum Cmd {
         #[command(flatten)]
         w: WhisperArgs,
     },
+    /// Folha de frames CONSECUTIVOS rotulados fN (timing de 1-3 frames, entradas, dissolves, flashes)
+    Faixa {
+        input: PathBuf,
+        #[arg(long)]
+        de: usize,
+        #[arg(long)]
+        ate: usize,
+        /// região x,y,w,h em px do original
+        #[arg(long)]
+        roi: Option<reverso::Roi>,
+        /// células no máximo (acima disso pula frames e avisa)
+        #[arg(long, default_value_t = 16)]
+        max: usize,
+        #[arg(short, long)]
+        out: Option<PathBuf>,
+    },
+    /// Trocas dentro de uma região, frame a frame (legenda entra/sai, elemento aparece) -> eventos.json
+    Eventos {
+        input: PathBuf,
+        #[arg(long)]
+        roi: reverso::Roi,
+        /// legenda branca: compara só a máscara de tinta branca (ignora o fundo que se mexe)
+        #[arg(long)]
+        branco: bool,
+        /// troca: diff médio 0-255 (padrão 6) ou, com --branco, % de pixels da máscara que mudaram (padrão 1)
+        #[arg(long)]
+        limiar: Option<f32>,
+        /// sem tinta: desvio de luma (padrão 8) ou, com --branco, % de tinta (padrão 0.5)
+        #[arg(long)]
+        vazio: Option<f32>,
+        #[arg(short, long, default_value = "eventos.json")]
+        out: PathBuf,
+    },
+    /// Caixa da tinta (texto/desenho) numa região: tamanho e peso de texto pela tinta, não a olho
+    Tinta {
+        input: PathBuf,
+        #[arg(long)]
+        t: Option<f64>,
+        #[arg(long)]
+        roi: reverso::Roi,
+        #[arg(long, default_value_t = 60)]
+        limiar: u8,
+    },
+    /// Original × nosso: tamanho/fps/frames, cortes faltando/sobrando/±1, offset do som, SSIM, piores momentos, lado a lado
+    Diff {
+        original: PathBuf,
+        nosso: PathBuf,
+        /// só estes instantes (s), ex.: 1.5,4.2; com still (PNG) passe um só
+        #[arg(long, value_delimiter = ',')]
+        at: Vec<f64>,
+        /// grava o lado a lado (original | nosso) dos piores momentos
+        #[arg(long)]
+        sbs: bool,
+        /// SSIM abaixo disso marca trecho ruim
+        #[arg(long, default_value_t = 0.6)]
+        ruim: f64,
+        #[arg(long, default_value_t = 6)]
+        piores: usize,
+        #[arg(short, long, default_value = "diff")]
+        out: PathBuf,
+        #[command(flatten)]
+        d: DecodeArgs,
+    },
+    /// Pontos de qualidade de uma pasta já analisada (vf analyze/frames): transições, vida, arco de luz, faixa da legenda
+    Pontos {
+        dir: PathBuf,
+        /// vídeo (padrão: source.* da pasta)
+        #[arg(long)]
+        video: Option<PathBuf>,
+    },
     /// QA do vídeo final contra o formato de entrega
     Qa {
         input: PathBuf,
@@ -248,9 +323,24 @@ enum Cmd {
         formats: Option<PathBuf>,
     },
     /// Inicializa a pasta atual como projeto da fábrica: vf init type="short,long" platform="yt,tiktok"
-    /// [motor=... idioma=pt duracao=60 canal=<pasta> dir=<pasta> --install --offline]
+    /// [perfil=cartoon-3d motor=... idioma=pt duracao=60 canal=<pasta> dir=<pasta> --install --offline]
     Init {
         #[arg(trailing_var_arg = true, allow_hyphen_values = true, value_name = "CHAVE=VALOR")]
+        args: Vec<String>,
+    },
+    /// Cortes de live/podcast (perfil cortes): vf cortes preparar | achar "<assunto>" | ouvir "<link>" | conferir lives/<id> | cortar lives/<id>
+    Cortes {
+        #[command(subcommand)]
+        c: cortes::Cmd,
+    },
+    /// Lote diário (vários canais, 20+ vídeos/dia): vf lote init | dia [canais=a,b n=] | pagina | aprovar ok=1-3 refaz=4 nota4="..." | proximo | marca <id> <estado|inicio> | status
+    Lote {
+        #[arg(trailing_var_arg = true, allow_hyphen_values = true, value_name = "ARGS")]
+        args: Vec<String>,
+    },
+    /// Perfis (o que cada tipo de vídeo usa, lê e trava): vf perfil | resolve "<pedido>" | set <perfil> [dir=] | leitura [etapa=] | travas [etapa=]
+    Perfil {
+        #[arg(trailing_var_arg = true, allow_hyphen_values = true, value_name = "ARGS")]
         args: Vec<String>,
     },
     /// Contas nas plataformas (OAuth, várias por plataforma): vf auth platform=yt [account=<apelido>] [client=<json baixado>] | vf auth status | vf auth use platform=yt account=<apelido> | vf auth logout platform=yt account=<apelido>
@@ -417,6 +507,32 @@ fn real_main() -> Result<()> {
             let tr = (!no_transcribe).then(|| w.opts());
             analyze::analyze(&input, &out, &analyze::AnalyzeOpts { frames: d.opts(0), transcribe: tr, keyframe_side: side })?;
         }
+        Cmd::Faixa { input, de, ate, roi, max, out } => {
+            let p = probe::probe(&input)?;
+            let out = out.unwrap_or_else(|| PathBuf::from(format!("faixa_{de}-{ate}.jpg")));
+            let (o, step) = reverso::faixa(&input, &p, de, ate, roi, max, &out)?;
+            println!("{}: frames {de}-{ate}{}", o.display(), if step == 1 { String::new() } else { format!(" a cada {step}  AVISO: não são consecutivos; estreite o intervalo ou suba --max") });
+        }
+        Cmd::Eventos { input, roi, branco, limiar, vazio, out } => {
+            let p = probe::probe(&input)?;
+            let e = reverso::eventos(&input, &p, roi, limiar.unwrap_or(if branco { 1.0 } else { 6.0 }), vazio.unwrap_or(if branco { 0.5 } else { 8.0 }), branco)?;
+            util::write_json(&out, &e)?;
+            println!("{}: {} trocas, {} segmentos com tinta", out.display(), e.eventos.len(), e.segmentos.iter().filter(|s| !s.vazio).count());
+            for s in e.segmentos.iter().take(60) {
+                println!("  f{:>6}-{:<6} {:>10.6} → {:<10.6} {}", s.de, s.ate, s.t0, s.t1, if s.vazio { "·" } else { "TEXTO" });
+            }
+        }
+        Cmd::Tinta { input, t, roi, limiar } => println!("{}", serde_json::to_string(&reverso::tinta(&input, t, roi, limiar)?)?),
+        Cmd::Diff { original, nosso, at, sbs, ruim, piores, out, d } => {
+            let o = reverso::DiffOpts { at, sbs, ruim, piores, frames: d.opts(0) };
+            let r = reverso::diff(&original, &nosso, &out, &o)?;
+            reverso::print_diff(&r, &out);
+        }
+        Cmd::Pontos { dir, video } => {
+            let p = pontos::de_pasta(&dir, video.as_deref())?;
+            util::write_json(&dir.join("pontos.json"), &p)?;
+            print!("{}", pontos::resumo(&p));
+        }
         Cmd::Qa { input, formato, out, plan, freeze, sheet_every, lenient, strict: _, factory, voice, formats: fp, d } => {
             util::ensure_dir(&out)?;
             let fmt = formats::get(fp.as_deref(), &formato)?;
@@ -480,6 +596,9 @@ fn real_main() -> Result<()> {
         }
         Cmd::Sheet { dir, out, cols, rows, side, min_w } => sheet_dir(&dir, out, cols, rows, side, min_w)?,
         Cmd::Init { args } => init::run(&args)?,
+        Cmd::Perfil { args } => perfis::run(&args)?,
+        Cmd::Lote { args } => lote::run(&args)?,
+        Cmd::Cortes { c } => cortes::run(c)?,
         Cmd::Auth { args } => auth::run(&args)?,
         Cmd::Publish { args } => platform::publish(&args)?,
         Cmd::Meta { args } => platform::meta(&args)?,

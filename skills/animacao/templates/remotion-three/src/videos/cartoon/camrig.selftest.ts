@@ -1,0 +1,15 @@
+import { glide, orbit, whip, picoGlide, durMinima, pxPorGrau, type Cam } from "./camrig.ts";
+const ok = (c: boolean, m: string) => { if (!c) { console.error("FALHOU:", m); process.exit(1); } console.log("ok", m); };
+ok(glide(0) === 0 && glide(1) === 1 && Math.abs(glide(0.5) - 0.5) < 1e-9, "glide simétrico 0→1");
+ok(Math.abs(picoGlide(300, 28) - 20.1) < 0.2, "glide de 300 px em 28 f ≈ 20 px/f (teto do estilo)");
+ok(durMinima(300) === 29, "300 px pedem ≥ 29 f no teto 20 px/f");
+const o0 = orbit({ alvo: [0, 1, 0], r0: 6, az0: 0, az1: 40, h0: 1 }, 0), o1 = orbit({ alvo: [0, 1, 0], r0: 6, az0: 0, az1: 40, h0: 1 }, 1);
+ok(Math.abs(Math.hypot(o1.pos[0], o1.pos[2]) - 6) < 1e-9 && o1.pos[0] > 3.8, "orbit mantém raio e gira 40°");
+const A: Cam = { pos: [0, 1.5, -6], look: [0, 1.5, 0], fov: 38, roll: 0 }, B: Cam = { pos: [4, 3, -5], look: [0, 1, 0], fov: 30, roll: 0 };
+const w = Array.from({ length: 13 }, (_, i) => whip(A, B, i, { dur: 12, picoPx: 50 }));
+ok(w[0].blur.px === 0 && w[5].mostraB === false && w[6].mostraB === true, "whip: corta no meio (frame 6 de 12)");
+ok(Math.max(...w.map((x) => x.blur.px)) > 70, "whip: blur de pico ~1,5× 50 px");
+const yaw = (c: Cam) => Math.atan2(c.look[0] - c.pos[0], c.look[2] - c.pos[2]) * 180 / Math.PI;
+const pk = Math.max(...w.slice(1).map((x, i) => (x.mostraB !== w[i].mostraB ? 0 : Math.abs(yaw(x.cam) - yaw(w[i].cam)))));
+console.log("yaw máx/frame (graus):", pk.toFixed(2), "≈", (pk * pxPorGrau(38)).toFixed(0), "px/f");
+ok(Math.abs(pk * pxPorGrau(38) - 50) < 12, "whip: pico de yaw ≈ 50 px/f (medido 48-54)");

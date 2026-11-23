@@ -2,7 +2,7 @@
 
 Guia completo da CLI da fábrica: o que cada comando faz, todas as opções, exemplos, o que sai e os cuidados.
 Resumo rápido no [README](README.md#vf); detalhes de contas e plataformas em
-[plataformas.md](skills/edicao/references/plataformas.md). `vf <comando> --help` mostra a ajuda curta de cada um.
+[Plataformas: autorização, publicação, agenda e analíticos](skills/edicao/SKILL.md#plataformas-autorização-publicação-agenda-e-analíticos). `vf <comando> --help` mostra a ajuda curta de cada um.
 
 **Sumário**
 - [Convenções](#convenções)
@@ -65,8 +65,9 @@ de FX), `uv` (`vf voz`). Também diz quantos modelos whisper estão em `~/.cache
 ### `vf init`
 Transforma a pasta atual (ou `dir=`) num projeto da fábrica. **Nunca sobrescreve** arquivos que já existem.
 ```bash
-vf init type=short platform="yt,tiktok"
-vf init type=long platform=yt motor=estatico duracao=720
+vf init type=short platform="yt,tiktok"            # perfil cartoon-3d (padrão de short)
+vf init type=short platform=yt perfil=2d           # apelido -> cartoon-2d
+vf init type=long platform=yt duracao=720          # perfil estatico (padrão de long)
 vf init type="short,long" platform="yt,tiktok" idioma=pt canal=~/Projects/canais/historia --install
 vf init skills                     # recopia as skills da fábrica para .claude/skills (depois de atualizar a fábrica)
 ```
@@ -74,7 +75,8 @@ vf init skills                     # recopia as skills da fábrica para .claude/
 |---|---|---|---|
 | `type=` | `short` · `long` · `"short,long"` | obrigatório | tipo de vídeo |
 | `platform=` | `yt` · `tiktok` · `"yt,tiktok"` | `yt` | onde o vídeo vai |
-| `motor=` | `cutout-2d` · `estatico` · `kenburns` · `remotion-2d` · `remotion-three` · `ia-video` · `mapas-3d` | `estatico` com long; `cutout-2d` sem | como o vídeo é feito. `estatico` só para longo; `blender-3d` ainda não implementado |
+| `perfil=` | `cartoon-3d` · `cartoon-2d` · `estatico` · `motion` · `ia-video` · `mapas-3d` · `cortes` · `fotos` (ou apelido: `2d`, `3d`, `live`, `fotos`…) | o do `canal=`; senão `cartoon-3d` (short) / `estatico` (long) | decide motor, roteiro, leituras obrigatórias e travas de cada etapa (`vf perfil`) |
+| `motor=` | `cutout-2d` · `estatico` · `kenburns` · `remotion-2d` · `remotion-three` · `ia-video` · `mapas-3d` | o do perfil | override fino do motor (vira `custom.motor`) |
 | `idioma=` / `lang=` | `pt`, `en`… | `pt` | idioma da narração e do vídeo |
 | `duracao=` | segundos | alvo do formato | duração alvo |
 | `canal=` | pasta do canal | — | aplica o kit do canal (`canal.yaml`: voz, elenco, marcas) |
@@ -86,10 +88,50 @@ vf init skills                     # recopia as skills da fábrica para .claude/
 `type` × `platform` → formatos: long+yt = `yt-long`; short+yt = `yt-short`; short+tiktok = `tiktok`. Longo só
 existe no YouTube; com `tiktok`, o TikTok recebe cortes.
 
-**O que cria:** o esqueleto do projeto (`factory.yaml`, `SCRIPT.md`, `roteiro/`, `assets/`, `public/`, `data/`,
+**O que cria:** o esqueleto do projeto (`factory.yaml` com o bloco do perfil: `perfil`, `estilo`, `roteiro_template`,
+`leitura` e `travas`, `SCRIPT.md`, `roteiro/`, `assets/`, `public/`, `data/`,
 `out/`…), os templates do motor, o som procedural em `audio/procedural/`, `ref/fx/pixelfx` e
-`ref/fx/pixel-splats`, as **8 skills da fábrica em `.claude/skills/`** (com o caminho real da fábrica no lugar
+`ref/fx/pixel-splats`, as **9 skills da fábrica em `.claude/skills/`** (com o caminho real da fábrica no lugar
 de `${CLAUDE_PLUGIN_ROOT}`) e um `CLAUDE.md` curto. Depois: `vf auth` (opcional) e `claude` na pasta.
+
+### `vf perfil`
+Perfis da fábrica (`perfis.yaml`): o que cada tipo de vídeo usa, o que cada etapa **lê** (obrigatório) e o que **trava**.
+```bash
+vf perfil                                  # lista (com o padrão de short e de long)
+vf perfil resolve "quero em 2D"            # pedido -> perfil (cartoon-2d)
+vf perfil leitura etapa=animacao           # leituras obrigatórias da etapa no projeto atual (perfil= sem projeto)
+vf perfil travas [etapa=edicao]            # o que bloqueia `feito`
+vf perfil set cartoon-2d [dir=] [canal=] [motor=]   # grava/troca o bloco do perfil no factory.yaml
+vf perfil padrao short|long · vf perfil campo <perfil> motor · vf perfil canal <pasta>
+```
+
+### `vf lote`
+Produção diária de vários canais (20+ vídeos/dia) com **uma** aprovação de roteiros. Config em
+`~/.config/vf/fabrica.yaml` (canais + limites); fila em `~/.cache/vf/fila/<data>.json`.
+```bash
+vf lote init                               # cria fabrica.yaml
+vf lote dia [canais=a,b] [n=3]             # projetos do dia pela pauta (nota >= 7) de cada canal com entrevista feita
+vf lote proximo                            # próximos passos dentro dos limites (roteiros, produções, renders)
+vf lote marca 4 inicio                     # começou o estado atual do #4
+vf lote marca 4 aprovacao                  # roteiro pronto (estados: roteiro aprovacao producao render qa entregue descartado falhou)
+vf lote pagina                             # aprovacao.html com todos os roteiros + gerador do comando abaixo
+vf lote aprovar ok=1-7,9 refaz=8 nota8="gancho fraco"   # refazer volta ao roteiro uma vez; a 2ª reprova descarta
+vf lote status                             # fila, render medido por perfil, previsão do dia e cota do Flow
+```
+
+### `vf cortes`
+Cortes de live, podcast ou vídeo longo (perfil `cortes`, skill `cortes`). Tudo em Rust: whisper.cpp com VAD, rosto
+YuNet (ONNX), legenda com fonte TTF, enquadramento pelo ffmpeg.
+```bash
+vf cortes preparar [--conferir]                    # ffmpeg/yt-dlp/whisper-cli + modelos (rosto, VAD, fonte) em ~/.cache/vf/models
+vf cortes achar "gta 6" --quando hoje              # maiores lives que já terminaram (semana|mes, --lingua pt|en|es) -> lives-achadas.json
+vf cortes ouvir "<link ou arquivo>"                # só o áudio -> lives/<id>/: transcricao, sinais (volume, chat), janelas/, resumo.md
+vf cortes conferir lives/<id> --manter 3           # momentos.json -> momentos-conferidos.json (começo/fim nas frases, avisos)
+vf cortes cortar lives/<id> [--so 2] [--camera x,y,l,a] [--modo facecam|cheia|sem]   # cortes/NN-titulo.mp4/.txt/-conferir.jpg
+vf qa lives/<id>/cortes/01-*.mp4 -f corte          # QA estrito no formato corte (15-65 s, até 12 Mb/s, plano contínuo)
+```
+`ouvir`: `--cookies chrome` (login/idade), `--lingua pt`, `--sem-chat`, `--janela 12`. Retomável por bloco de 10 min.
+`cortar`: `lives/<id>/estilo.json` muda o visual; `comentarios/NN-abre.m4a` e `NN-fecha.m4a` geram `NN-titulo-comentado.mp4`.
 
 ---
 
@@ -118,8 +160,27 @@ vf analyze video.mp4 -o ref/meu --no-transcribe --threshold 0.3
 | `--dtw` | — | tempos por token mais precisos (um pouco mais lento) |
 | `--threads` | `8` | threads do whisper |
 
-**Saída:** `analysis.md` (specs, ritmo, gancho, tabela de planos com a fala), `analysis.json`, `keyframes/`,
-`sheets/shots_*.jpg`, `transcript.txt`, `source.*` (quando é URL). Leia o `.md` e **abra as sheets**.
+**Saída:** `analysis.md` (specs, ritmo, gancho, cortes exatos, legendas, pontos, tabela de planos com a fala),
+`analysis.json`, `keyframes/`, `sheets/shots_*.jpg`, `transcript.txt`, `source.*` (quando é URL), e sempre as
+medições quadro a quadro: `cortes.json` (frame exato + candidatos a jump cut), `faixas/corte_*.jpg` (±3 frames em
+cada corte), `legendas.json` (trocas pelos pixels, palavras, lead contra a voz) e `pontos.json` (transições, vida,
+arco de luz, faixa da legenda). Leia o `.md` e **abra as sheets**.
+
+### `vf faixa <vídeo> --de A --ate B`
+Folha de frames **consecutivos** rotulados `fN` (`--roi x,y,w,h`, `--max 16`, `-o`). Avisa se pulou frames.
+
+### `vf eventos <vídeo> --roi x,y,w,h`
+Frames em que a região troca + segmentos com/sem tinta (`--branco` compara só tinta branca; `--limiar`, `--vazio`, `-o`).
+
+### `vf tinta <imagem|vídeo> --roi x,y,w,h [--t s]`
+Caixa da tinta em px da fonte, cobertura e peso: tamanho e peso de texto medidos, não a olho.
+
+### `vf diff <original> <nosso>`
+Tamanho/fps/frames, cortes faltando/sobrando/±1, offset do som, SSIM por segundo, trechos ruins e piores momentos
+(`--sbs` grava o lado a lado original | nosso; `--at 1.5,4.2` só nesses instantes, aceita still PNG com um `--at`).
+
+### `vf pontos <pasta>`
+Recalcula `pontos.json` de uma pasta do `vf frames`/`analyze` (`--video` quando não há `source.*`).
 
 ### `vf probe <arquivo>`
 Specs do arquivo em JSON: duração, resolução, fps, codec, pix_fmt, bitrate, tamanho, áudio.
@@ -318,7 +379,7 @@ vf auth logout platform=yt account=meu-canal                     # apaga o token
 | `direct=1` | TikTok: pede também `video.publish` (post direto) |
 
 Logar de novo na mesma conta só atualiza o token. Contas do YouTube autorizadas antes da permissão de edição
-precisam logar de novo para usar `vf meta`. Passo a passo das credenciais: [plataformas.md](skills/edicao/references/plataformas.md#credenciais-do-app-uma-vez-por-máquina).
+precisam logar de novo para usar `vf meta`. Passo a passo das credenciais: [Credenciais do app (uma vez por máquina)](skills/edicao/SKILL.md#credenciais-do-app-uma-vez-por-máquina).
 
 ---
 
@@ -349,7 +410,7 @@ vf publish out/final_yt-short.mp4 platform=yt,tiktok account=canal-a,canal-b at=
 | `idioma=` / `lang=` | `pt`… | idioma do vídeo e do áudio (padrão: `factory.yaml > idioma`) |
 | `thumb=` | jpg/png | thumbnail (YouTube; canal verificado por telefone) |
 | `formato=` | `yt-long` · `yt-short` · `tiktok` | padrão: detectado (vertical e ≤ 3 min = Short) |
-| `ia=0` | | não marcar mídia sintética (padrão marca) |
+| `ia=1` | | marcar como mídia sintética / conteúdo de IA. **Padrão: nunca marca** (regra da fábrica); só com pedido explícito do usuário |
 | `kids=1` | | feito para crianças |
 | `comentarios=0` `duet=0` `stitch=0` | | TikTok direto: desliga interações |
 | `capa_ms=` | ms | TikTok direto: frame da capa |

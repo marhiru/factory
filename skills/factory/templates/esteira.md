@@ -5,9 +5,11 @@ A fábrica produz como um estúdio de animação: **passes incrementais** sobre 
 ## 1. Postos da esteira
 | # | Posto | Quem | Entrada → Saída | Trava |
 |---|---|---|---|---|
-| 0 | Pauta | orquestrador + `canal` | `canal.yaml` + banco de ideias → tema escolhido | nota ≥ 7 na pauta |
+| 0 | **Entrevista do canal** (uma vez) | **produtor** (skill `canal`, `entrevista.yaml`) | 7 etapas × 5-6 sugestões → `canal.yaml` (`perfil` + `custom`) + kit | `canal.yaml > etapas.entrevista: feito` e `etapas.kit: feito` |
+| 0b | **Briefing** (por vídeo) | orquestrador | pauta (5-6 temas com nota) + "igual ao perfil" ou customizar → projeto com `perfil`, `leitura`, `travas` | `factory.yaml > etapas.briefing: feito`; no lote, a pauta escolhe sozinha |
+| 0c | Leituras do perfil | todo posto | `vf perfil leitura etapa=<etapa>` → arquivos lidos antes do 1º passo | obrigatório em todo posto e briefing de sub-agente |
 | 1 | Pesquisa | sub-agente **pesquisador** | tema → fatos com fonte no `SCRIPT.md` | toda afirmação com fonte |
-| 2 | Roteiro | orquestrador | fatos → `roteiro.txt` + `beats.json` | `roteiro-check` (longo) + **aprovação humana** |
+| 2 | Roteiro | orquestrador (ou 1 sub-agente por vídeo no lote) | fatos → `roteiro.txt` + `beats.json` | `roteiro-check` + **aprovação humana em lote** (`vf lote aprovar`) |
 | 3 | Voz | orquestrador | `roteiro.txt` → `voice.wav` → `words.json` → `vf align` | `CONFERIR` = 0 |
 | 4 | Cartões | orquestrador | `scripts/planos.mjs` → `roteiro/planos/sNN.json` | todo cartão com janela ≥ 0,5 s |
 | 5 | Elenco | sub-agente **elenco** | lista de personagens/props dos cartões → `public/sprites/` | mínimo de estados por personagem |
@@ -21,7 +23,7 @@ A fábrica produz como um estúdio de animação: **passes incrementais** sobre 
 | 9 | Revisão | sub-agente **revisor** (nunca quem fez) | stills + folha densa + cartões → lista de defeitos por cartão | 0 defeitos bloqueantes |
 | 10 | Render/QA/entrega | orquestrador | `edl.json` → MP4 → `vf qa` | QA estrito código 0 |
 
-Postos 5, 6 e 8 rodam **em paralelo** depois do 4. O posto 7 começa quando os sprites e plates dos cartões do lote existem. O 7a roda uma vez sobre o vídeo inteiro (continuidade de câmera entre lotes); 7b e 7c rodam em paralelo depois do passe de animação. O 8b entra sempre que houver correção pedida.
+Os postos 0 e 0b são de alto nível: sem eles nenhum outro começa, e o briefing de cada sub-agente inclui a lista de `vf perfil leitura etapa=<etapa>` do seu posto. Postos 5, 6 e 8 rodam **em paralelo** depois do 4. O posto 7 começa quando os sprites e plates dos cartões do lote existem. O 7a roda uma vez sobre o vídeo inteiro (continuidade de câmera entre lotes); 7b e 7c rodam em paralelo depois do passe de animação. O 8b entra sempre que houver correção pedida.
 
 ## 2. Passes incrementais (cada cartão sobe de passe; o vídeo inteiro sempre renderiza)
 | Passe | O que existe no plano | Render de conferência |
@@ -46,7 +48,7 @@ Regra: **o vídeo nunca quebra**. Cartão sem cena do passe atual usa a do passe
 ## 3b. Um agente por responsabilidade de qualidade
 
 Cada ponto de qualidade tem dono. Quem faz não aprova; o revisor confere pela etapa indicada do
-[QA visual](../../edicao/references/qa-cinco-etapas.md).
+[QA visual](../../edicao/SKILL.md#qa-visual-em-cinco-etapas--luz-e-fx).
 
 | Responsabilidade | Agente dono | Regra | Etapa do QA |
 |---|---|---|---|
@@ -68,7 +70,7 @@ Briefings específicos (acrescente ao padrão abaixo):
   ease in-out). Mudando o ângulo no mesmo lugar: dissolve de 0,2-0,3 s com a câmera andando no mesmo sentido,
   chicote, atravessar porta ou cortina de poeira. Corte seco em no máximo 25 % das transições. Corte só onde muda lugar, tempo ou assunto. Escreva só
   `camera` nos cartões e a lista de junções em `notas`."
-- **iluminador:** "Leia `${PLUGIN}/skills/animacao/references/luz-fx-shaders.md` (inclui as receitas medidas).
+- **iluminador:** "Leia `${PLUGIN}/skills/animacao/SKILL.md#luz-de-cenário-fx-e-shaders` (inclui as receitas medidas).
   Escreva primeiro o arco de temperatura por ato; depois o rig de cada cenário (chave, preenchimento, rim,
   práticos, ar), presos ao mundo e iguais em todos os ângulos; depois os cues `luz:` por cartão, cada um numa
   palavra, com ênfase quente sobre ambiente frio. Noite com luma ≥ 0,26. Entregue stills
@@ -83,8 +85,9 @@ Briefings específicos (acrescente ao padrão abaixo):
 ```
 Você é <papel> na esteira da video-factory, projeto <pasta absoluta>.
 Cartões: <lista de caminhos roteiro/planos/sNN.json>.
-Leia antes: assets/style-bible.md, ${PLUGIN}/skills/animacao/templates/glossario-fx.md,
-${PLUGIN}/skills/animacao/templates/edl.schema.md, <referência de estilo, se houver>.
+Perfil do projeto: <perfil> (factory.yaml). Leia antes, TODOS: assets/style-bible.md e cada arquivo de
+`${PLUGIN}/bin/vf perfil leitura etapa=<etapa do posto> dir=<pasta>` (cole a lista aqui). Travas do posto:
+`vf perfil travas etapa=<etapa>`.
 Disponível: sprites em public/sprites/ (estados em cada sprite.json), plates em public/img/plates/.
 Escreva SÓ: <caminhos de saída>. Não edite nenhum outro arquivo.
 Para cada cartão: <o que fazer no passe N>. Toda ação cai numa palavra (w(i) com os índices de `palavras`).
@@ -94,6 +97,10 @@ Responda: arquivos escritos, saída das checagens, caminho dos stills e o que fi
 ```
 
 ## 5. Ritmo da esteira (cadência de canal)
-- Um short por dia é viável com a esteira: pesquisa + roteiro de manhã, voz + cartões, postos 5-8 em paralelo, revisão e render.
-- Trabalhe **2-3 vídeos em estágios diferentes** ao mesmo tempo (um no roteiro, um na animação, um no QA): a esteira nunca fica parada esperando aprovação humana.
+- **Volume (20+/dia, vários canais):** o `vf lote` (fluxo `lote` da `factory`) cria os vídeos do dia de todos os canais
+  pela pauta, gera os roteiros em paralelo, junta numa página de aprovação única e depois avança a fila respeitando os
+  limites de `~/.config/vf/fabrica.yaml` (renders, sub-agentes, vozes, cota do Flow). Condições: entrevista e kit
+  `feito` em cada canal, e um perfil rápido o bastante para a cadência (`vf lote status` mostra a previsão).
+- Trabalhe vários vídeos em estágios diferentes ao mesmo tempo (roteiro, animação, QA): a esteira nunca fica parada
+  esperando aprovação humana; a aprovação é uma vez por lote.
 - A cota de imagens do Flow (20 prompts/dia) é compartilhada: o orquestrador distribui os lotes entre os vídeos da semana.

@@ -158,6 +158,59 @@ pub fn transcribe(input: &Path, out_dir: &Path, o: &TranscribeOpts) -> Result<Ve
     Ok(segments_to_words(&j))
 }
 
+/// Frase com tempo (segmento do whisper), para transcrever horas de áudio em blocos.
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
+pub struct Frase {
+    pub s: f64,
+    pub e: f64,
+    pub t: String,
+}
+
+/// Transcreve [ini, ini+dur) de `input` em frases (sem `-ml 1`), com tempos absolutos. `lang` "auto" detecta.
+/// Devolve as frases e a língua detectada (quando o whisper informa).
+pub fn frases(input: &Path, tmp: &Path, ini: f64, dur: f64, o: &TranscribeOpts) -> Result<(Vec<Frase>, Option<String>)> {
+    let bin = whisper_bin()?;
+    let model = resolve_model(&o.model)?;
+    std::fs::create_dir_all(tmp)?;
+    let wav = tmp.join(format!(".vf_frases_{}.wav", std::process::id()));
+    run(Command::new(ffmpeg())
+        .args(["-hide_banner", "-loglevel", "error", "-nostdin", "-y", "-ss", &format!("{ini:.3}"), "-t", &format!("{dur:.3}"), "-i"])
+        .arg(input)
+        .args(["-vn", "-ac", "1", "-ar", "16000", "-c:a", "pcm_s16le"])
+        .arg(&wav))?;
+    let base = tmp.join(format!(".vf_frases_{}", std::process::id()));
+    let mut cmd = Command::new(bin);
+    cmd.arg("-m").arg(&model).arg("-f").arg(&wav);
+    cmd.args(["-l", &o.lang, "-t", &o.threads.to_string(), "-oj", "-np", "-mc", "0"]);
+    // VAD (Silero): sem ele o whisper engole o silêncio no começo do segmento e inventa frase no silêncio
+    let vad = model.parent().map(|d| d.join("ggml-silero-v5.1.2.bin")).filter(|p| p.is_file());
+    if let Some(v) = &vad {
+        cmd.arg("--vad").arg("-vm").arg(v);
+    }
+    if let Some(p) = &o.prompt {
+        cmd.args(["--prompt", p]);
+    }
+    cmd.arg("-of").arg(&base);
+    run(&mut cmd)?;
+    let jpath = base.with_extension("json");
+    let raw = std::fs::read(&jpath)?;
+    let j: Value = serde_json::from_str(&String::from_utf8_lossy(&raw))?;
+    let _ = std::fs::remove_file(&wav);
+    let _ = std::fs::remove_file(&jpath);
+    let lingua = j["result"]["language"].as_str().map(String::from);
+    let mut out = Vec::new();
+    for s in j["transcription"].as_array().into_iter().flatten() {
+        let t = s["text"].as_str().unwrap_or("").trim().to_string();
+        if t.is_empty() || (t.starts_with('[') && t.ends_with(']')) || (t.starts_with('(') && t.ends_with(')')) {
+            continue;
+        }
+        let a = s["offsets"]["from"].as_f64().unwrap_or(0.0) / 1000.0;
+        let b = s["offsets"]["to"].as_f64().unwrap_or(0.0) / 1000.0;
+        out.push(Frase { s: ((ini + a) * 100.0).round() / 100.0, e: ((ini + b.max(a)) * 100.0).round() / 100.0, t });
+    }
+    Ok((out, lingua))
+}
+
 /// Legendas: quebra em pontuação final, pausa > 0,6 s ou `max_words` palavras.
 pub fn to_srt(words: &[Word], max_words: usize) -> String {
     let mut out = String::new();

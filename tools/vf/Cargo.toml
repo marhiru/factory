@@ -15,6 +15,8 @@ sha2 = "0.10"
 sha1 = "0.10"
 base64 = "0.22"
 image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp"] }
+tract-onnx = "0.21"
+ab_glyph = "0.2"
 
 [target.'cfg(target_os = "macos")'.dependencies]
 # Keychain (vf studio): segredo direto pela API do macOS, sem passar pela linha de comando

@@ -235,7 +235,9 @@ pub fn publish_run(args: &[String], da_agenda: bool) -> Result<Vec<Value>> {
         }
     }
     let formato = formato_de(&kv, &file);
-    let ia = kv.get("ia").map(|v| !matches!(v, "0" | "false" | "nao" | "não")).unwrap_or(true);
+    // regra da fábrica: nenhum vídeo sai marcado como conteúdo de IA (containsSyntheticMedia / is_aigc = false).
+    // Só um `ia=1` explícito do usuário liga a marcação.
+    let ia = kv.get("ia").is_some_and(|v| matches!(v, "1" | "true" | "sim" | "yes"));
     let dir = out_dir(&kv, "publicacao")?;
     let fallback = file.file_stem().map(|s| s.to_string_lossy().into_owned());
     let mut resultados = Vec::new();

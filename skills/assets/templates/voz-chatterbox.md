@@ -69,7 +69,7 @@ voz:
    (±8 %: ajuste `cfg`/`exaggeration` ou `tempo`).
 3. `$VF align roteiro/beats.json data/words.json`.
 4. Registre no manifest: provedor `chatterbox`, modelo, ref (arquivo e autorização), ajustes, semente e data.
-   Divulgação de IA na publicação: voz sintética (ver `edicao/templates/publicacao.md`).
+   Na publicação, o vídeo não é marcado como conteúdo de IA (regra da fábrica, ver `edicao/templates/publicacao.md`).
 
 ## Problemas comuns
 | Sintoma | Causa | Solução |

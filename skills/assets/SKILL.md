@@ -5,14 +5,21 @@ description: "Templates para fabricar os assets de um vídeo da fábrica: style 
 
 # Assets e voz (etapa 2 da fábrica)
 
-Ferramental JS/TS: siga [Bun e tsgo/tsrs](../factory/references/ferramental.md) ao executar ou alterar scripts e templates.
+## Antes de qualquer passo: leituras e travas do perfil
+`$VF perfil leitura etapa=assets` (o mesmo que `factory.yaml > leitura.assets`): leia **todos** os arquivos listados antes de
+começar. Não são opcionais e não dependem de o usuário pedir: o perfil (`cartoon-3d` por padrão em short, `estatico` em
+long) já decidiu. A etapa só vira `feito` com as travas de `$VF perfil travas etapa=assets` satisfeitas. Sem projeto
+(fora de uma pasta com `factory.yaml`), use `$VF perfil leitura etapa=assets perfil=<perfil do canal ou padrão>`.
+
+
+Ferramental JS/TS: siga [Bun e tsgo/tsrs](../factory/SKILL.md#ferramental-javascript-e-typescript) ao executar ou alterar scripts e templates.
 
 Entrada: `roteiro/beats.json` aprovado e `factory.yaml`. Saída: todo arquivo em `public/`, registrado em `assets/manifest.yaml`, mais `data/words.json`.
 
 `VF=${CLAUDE_PLUGIN_ROOT}/bin/vf`
 
 ## Assets cartoon
-Para elenco, texturas, voz alinhada e trilha sintetizada, leia [assets e som cartoon](references/cartoon-assets-som.md). Os templates MIT em `templates/audio-procedural/` trazem DSP, instrumentos, partitura, SFX, timeline e mix; adapte a história antes de executar.
+Nos perfis `cartoon-*`, [assets e som cartoon](#assets-voz-e-som-para-cartoon-2d3d) está incorporado a esta skill (apêndice: elenco, texturas, voz alinhada e trilha sintetizada). Os templates MIT em `templates/audio-procedural/` trazem DSP, instrumentos, partitura, SFX, timeline e mix; adapte a história antes de executar.
 
 ## Ordem
 1. **Style bible** (`assets/style-bible.md`, template em `templates/style-bible.md`): paleta, tipografia, tratamento de imagem, personagens e o que nunca fazer. Escreva uma vez por canal e reaproveite entre vídeos.
@@ -47,7 +54,7 @@ Para elenco, texturas, voz alinhada e trilha sintetizada, leia [assets e som car
 
 ## Qualidade dos modelos e assets visuais
 
-Ao produzir elenco/props, aplique as etapas 1 e 4 do [QA visual em cinco etapas](../edicao/references/qa-cinco-etapas.md).
+Ao produzir elenco/props, aplique as etapas 1 e 4 do [QA visual em cinco etapas](../edicao/SKILL.md#qa-visual-em-cinco-etapas--luz-e-fx).
 Confira silhueta/volume isolados e detalhes funcionais no tamanho de exibição: ponteiros,
 rótulos, transparência e frente/verso. Assets em 3D precisam de vistas úteis, não apenas
 um hero frame com DOF. Registre a evidência; a integração de posicionamento é revista na animação.
@@ -57,15 +64,56 @@ um hero frame com DOF. Registre a evidência; a integração de posicionamento �
 - `ref/fx/pixelfx` (MIT) e `ref/fx/pixel-splats` (Apache-2.0) chegam com o `vf init`. Todo FX importado ou
   gerado (`fx-pack.mjs`, `FxSheet`) entra em `assets/manifest.yaml` com fonte e licença (o pack traz `ORIGEM.json`).
 - A style bible registra o rig de luz de cada cenário (direção/cor da chave, preenchimento, práticos) e a paleta
-  dos FX; o iluminador e o artista de FX leem dali ([luz-fx-shaders.md](../animacao/references/luz-fx-shaders.md)).
+  dos FX; o iluminador e o artista de FX leem dali ([Luz de cenário, FX e shaders](../animacao/SKILL.md#luz-de-cenário-fx-e-shaders)).
 - Sons prontos: `audio/procedural/` (cópia de `templates/audio-procedural/`, MIT) no projeto.
 
 ## Posicionamento e identidade estável
 
 - Todo asset é posto com coesão no cenário construído: apoiado no suporte certo, em escala e
   perspectiva do plate, sem quebrar a harmonia (luz, paleta, estilo) e sem tapar o assunto,
-  a ação, a legenda ou a safe zone. Mal posicionado reprova ([etapa 3](../edicao/references/qa-cinco-etapas.md)).
+  a ação, a legenda ou a safe zone. Mal posicionado reprova ([etapa 3](../edicao/SKILL.md#qa-visual-em-cinco-etapas--luz-e-fx)).
 - Pedido de correção (ex.: "o personagem está dentro do sofá") muda só a posição/pose do
   **mesmo** asset, mesmo pack e mesmo id no manifest. Nunca substitua por um asset parecido
   ou regenerado do zero; se faltar uma pose, gere-a da mesma referência fixa e confira antes ×
-  depois lado a lado ([etapa 3b](../edicao/references/qa-cinco-etapas.md)).
+  depois lado a lado ([etapa 3b](../edicao/SKILL.md#qa-visual-em-cinco-etapas--luz-e-fx)).
+
+---
+
+# Referências incorporadas (base permanente desta skill)
+
+Estas seções eram arquivos soltos em `references/`; agora fazem parte da base e valem **sempre**, sem o usuário precisar pedir.
+Em conflito com o texto acima, vale a seção mais específica e mais recente (reversos medidos > regra genérica).
+
+## Assets, voz e som para cartoon 2D/3D
+
+Leia na produção de elenco, texturas ou áudio procedural. Desenhos e material visual: `skills/animacao/SKILL.md#desenho-e-atuação-cartoon-2d` e `2d-in-3d-world.md`.
+
+### Kit visual
+
+Registre na style bible proporções, roupa/paleta, tinta do elenco e do mundo, luz dia/golden, sombra de contato, fog, DOF e exemplos de enquadramento. Monte folhas de expressão/ciclo, props de piada, FX e cenários sem elenco. Estilo de referência informa qualidade e gramática; personagens e identidade pertencem ao canal.
+
+Texturas Canvas2D HD pintam juntas como tons escuros, sem linhas pretas em toda superfície. Albedo e iluminação têm responsabilidades separadas: não tente corrigir sombra marrom com grade azul global. Kits Kenney precisam de recoloração e registro CC0; os modelos não acompanham o template importado. Não copie os frames privados do estudo para assets do vídeo.
+
+### Voz como régua
+
+Tom estável e andamento ~3,5–4,1 palavras/s são opções do formato, não obrigação de voz/idioma. Use a configuração do canal. Transcreva/alinha antes de animar e confira manualmente palavras de disparo, nomes próprios e pausas. Corrija tempos errados em `data/words.json` sem mudar arbitrariamente o áudio. Todas as reações usam essa mesma régua.
+
+### Áudio procedural reutilizável
+
+Fontes MIT em `templates/audio-procedural/`:
+
+| Arquivo | Responsabilidade |
+|---|---|
+| `timeline.py` | frames, eventos, fases e tempo físico |
+| `dsp.py` | WAV, envelopes, filtros, loudness e true peak |
+| `sfx_gen.py`, `sfx.py` | síntese de efeitos e tabela de cues |
+| `instruments.py`, `music.py` | instrumentos e partitura original por seção |
+| `mix.py` | stems, automação, ducking, limiter e relatório |
+
+Copie os `.py` e `LICENSE` para `audio/` do projeto se usar esse motor; requer Python, numpy, scipy e ffmpeg/ffprobe. O exemplo continua com tempos da ponte: refaça `timeline.py`, eventos e partitura para o vídeo novo antes de gerar som. Os caminhos adaptados leem `public/voice/voice.wav` e `data/words.json`; escrevem stems, cache e `cues.md` em `audio/`.
+
+Trave os tempos da imagem antes de gerar a trilha. Mudança de câmera, impacto, passo ou duração exige regenerar os cues afetados e invalidar o cache correspondente em `audio/_cache/`; para física periódica, derive passos/balanço do mesmo tempo `tau` usado pela imagem. Não mantenha uma segunda timeline divergente.
+
+Produza WAV 48 kHz, duração exata e stems separados. Voz permanece sem EQ/compressão/pitch; ajuste a cama e SFX ao redor. Os ganhos “música +3/SFX -6” e master -15 do exemplo são históricos: o padrão da fábrica continua música ~10 LU abaixo da voz, SFX conforme beat e export em -14 LUFS/-1 dBTP. Use `vf mix` com stems ou o mix procedural pronto, nunca some o mesmo áudio duas vezes. Copie o mix escolhido para `public/audio/mix.wav`; `vf export --audio` e QA validam o arquivo final.
+
+Registre no manifest tanto as fontes sintetizadas quanto bibliotecas/modelos externos e atribuições aplicáveis. Não marque assets completos só porque o código do sintetizador foi copiado: os arquivos usados no vídeo precisam existir e ter sido ouvidos.

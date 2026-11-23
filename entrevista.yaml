@@ -1,0 +1,90 @@
+# Entrevista do canal: posto 0 da esteira (skill `canal`, fluxo `novo`). Roda UMA vez por canal.
+# Cada etapa tem 5-6 sugestões; a 1 é sempre a recomendada. O usuário responde só com números ("1, 3, 2, 1, 4, 1, 2")
+# ou texto livre. Cada opção diz o que grava no canal.yaml (`grava:`; chaves com ponto = caminho no yaml).
+# `gerar: true` = a IA escreve as 5-6 opções na hora (a partir do tema/nicho do usuário), seguindo `como:`.
+# Depois da entrevista: canal.yaml completo, `perfil` + `custom` (só o que diverge do perfil), etapas.entrevista: feito.
+
+ordem: [nicho, perfil, roteiro, visual, voz, som, cortes, publicacao]
+# so_se: a etapa só entra para esses perfis; pula_se: some para esses perfis (o canal de cortes não tem roteiro nem voz)
+
+etapas:
+  nicho:
+    pergunta: "Qual é o canal? (nicho + promessa de todo vídeo)"
+    gerar: true
+    como: >
+      5-6 propostas de nicho + promessa numa frase cada, a partir do que o usuário disse (ou de 6 nichos de short
+      que funcionam em pt-BR se ele não disse nada). Cada uma com público e um exemplo de título.
+    grava: [nicho, promessa, publico]
+
+  perfil:
+    pergunta: "Como os vídeos são feitos?"
+    opcoes:
+      - { rotulo: "Cartoon 2D em mundo 3D", como: "personagens desenhados num mundo 3D com nanquim, luz e DOF; o mais bonito; render mais lento", grava: { perfil: cartoon-3d, formatos.principal: yt-short, formatos.derivados: [tiktok] } }
+      - { rotulo: "Cartoon 2D cutout", como: "sprites com expressões e piscada sobre cenários; render em segundos, ótimo para volume", grava: { perfil: cartoon-2d, formatos.principal: yt-short, formatos.derivados: [tiktok] } }
+      - { rotulo: "Motion graphics", como: "texto cinético, gráficos e diagramas que se constroem; bom para dados e listas", grava: { perfil: motion, formatos.principal: yt-short, formatos.derivados: [tiktok] } }
+      - { rotulo: "Vídeo IA", como: "planos gerados por IA a partir do elenco; visual realista/cinematográfico", grava: { perfil: ia-video, formatos.principal: yt-short, formatos.derivados: [tiktok] } }
+      - { rotulo: "Longo ilustrado (10-15 min)", como: "imagens do Flow com zoom leve e cards; shorts saem como cortes", grava: { perfil: estatico, formatos.principal: yt-long, formatos.derivados: [yt-short, tiktok] } }
+      - { rotulo: "Cortes de live / podcast", como: "os melhores momentos de lives e podcasts de outros canais, na vertical; o maior volume por dia", grava: { perfil: cortes, formatos.principal: yt-short, formatos.derivados: [tiktok], formatos.duracao_alvo: 35 } }
+    # mapas-3d, fotos e outros perfis: o usuário pode responder com o nome (vf perfil resolve "<texto>")
+
+  roteiro:
+    pula_se: [cortes]
+    pergunta: "Que tipo de história?"
+    opcoes:
+      - { rotulo: "História absurda + mecanismo", como: "caso real inacreditável, depois a explicação (física, psicologia, história); 45-70 s", grava: { custom.roteiro: short-historia-mecanismo } }
+      - { rotulo: "Causa e efeito com analogia", como: "escalada, ruptura, analogia do dia a dia e callback irônico", grava: { custom.roteiro: short-historia-mecanismo, custom.leitura.roteiro: [skills/roteiro/templates/cartoon-causa-efeito.md] } }
+      - { rotulo: "Lista / curiosidades", como: "N fatos em sequência, um por plano, gancho com número", grava: { custom.roteiro: short } }
+      - { rotulo: "POV / tendência", como: "formato nativo de TikTok, segunda pessoa, loop no fim", grava: { custom.roteiro: tiktok } }
+      - { rotulo: "Explicativo de 9 beats", como: "fórmula validada da skill roteiro-short-explicativo (30-70 s)", grava: { custom.roteiro: roteiro-short-explicativo } }
+      - { rotulo: "Documentário longo com capítulos", como: "hook rate, re-hooks e capítulos (só perfil estatico)", grava: { custom.roteiro: yt-long-estatico } }
+
+  visual:
+    pergunta: "Qual o visual?"
+    pula_se: [cortes]
+    gerar: true
+    como: >
+      5-6 combinações de paleta (3-5 cores hex) + luz padrão + legenda, coerentes com o perfil escolhido. Ex.: "golden hour
+      pêssego/violeta, legenda pop 1 palavra branca com contorno", "noite azul neon, legenda bloco 3 palavras amarela",
+      "pastel diurno, sem legenda". Se o canal já tem kit, renderize um still de cada (Remotion still / mygo -still).
+    grava: [visual.paleta, visual.luz_padrao, visual.legenda]
+
+  voz:
+    pula_se: [cortes]
+    pergunta: "Qual a voz?"
+    opcoes:
+      - { rotulo: "Chatterbox com a sua voz (local, sem custo)", como: "clona kit/voz-ref.wav (10-20 s seus); pt-BR", grava: { voz.provedor: chatterbox } }
+      - { rotulo: "ElevenLabs: narrador grave", como: "voz masculina grave e calma", grava: { voz.provedor: elevenlabs, voz.perfil: "narrador grave" } }
+      - { rotulo: "ElevenLabs: narradora enérgica", como: "voz feminina rápida e expressiva", grava: { voz.provedor: elevenlabs, voz.perfil: "narradora energica" } }
+      - { rotulo: "ElevenLabs: contador de causo", como: "voz informal, sotaque leve, humor", grava: { voz.provedor: elevenlabs, voz.perfil: "contador de causo" } }
+      - { rotulo: "Ritmo rápido (240 wpm)", como: "combina com qualquer voz acima: mais densidade, mais retenção em short", grava: { roteiro.wpm: 240 } }
+      - { rotulo: "Ritmo calmo (190 wpm)", como: "combina com qualquer voz acima: explicação mais respirada", grava: { roteiro.wpm: 190 } }
+    multipla: true
+
+  som:
+    pula_se: [cortes]
+    pergunta: "Trilha, efeitos e final?"
+    opcoes:
+      - { rotulo: "Trilha procedural + SFX em cada ação, final em loop", como: "som gerado localmente sob a voz, SFX nos impactos; o fim emenda no começo", grava: { som.trilha: procedural, som.sfx: denso, som.final: loop } }
+      - { rotulo: "Trilha procedural + SFX só nos picos, CTA no fim", como: "mais limpo; termina pedindo para seguir", grava: { som.trilha: procedural, som.sfx: picos, som.final: cta } }
+      - { rotulo: "Música CC0 + SFX densos, corte seco", como: "trilhas CC0 por clima, corte seco no payoff", grava: { som.trilha: cc0, som.sfx: denso, som.final: corte-seco } }
+      - { rotulo: "Só voz + SFX", como: "sem música; foco total na história", grava: { som.trilha: nenhuma, som.sfx: denso, som.final: loop } }
+      - { rotulo: "Trilha épica crescente", como: "música sobe até o payoff; bom para história/mistério", grava: { som.trilha: procedural-epica, som.sfx: picos, som.final: loop } }
+
+  cortes:
+    so_se: [cortes]
+    pergunta: "De onde vêm os cortes e como ficam?"
+    gerar: true
+    como: >
+      5-6 opções de FONTE a partir do nicho: streamers ou canais fixos (com link), um jogo/assunto para `achar.py`
+      (ex.: "as maiores lives de GTA 6 do dia"), podcasts. Junto, 5-6 opções de VISUAL do `estilo.json` (cor de destaque,
+      palavras por legenda, título sim/não, maiúsculas) e quantos cortes por live (2, 3 ou 5).
+    grava: [cortes.fontes, cortes.por_live, cortes.estilo]
+
+  publicacao:
+    pergunta: "Cadência e publicação?"
+    opcoes:
+      - { rotulo: "2 por dia, rascunho", como: "você revisa no Studio e publica", grava: { cadencia.por_dia: 2, publicacao.modo: rascunho } }
+      - { rotulo: "1 por dia, agendado no melhor horário", como: "agenda sozinho nos horários do público", grava: { cadencia.por_dia: 1, publicacao.modo: agendado } }
+      - { rotulo: "3 por dia, agendado", como: "volume alto; exige kit pronto e perfil rápido", grava: { cadencia.por_dia: 3, publicacao.modo: agendado } }
+      - { rotulo: "5 por dia, agendado", como: "volume máximo; recomendado só com cartoon-2d ou motion", grava: { cadencia.por_dia: 5, publicacao.modo: agendado } }
+      - { rotulo: "1 por dia, rascunho", como: "ritmo de piloto", grava: { cadencia.por_dia: 1, publicacao.modo: rascunho } }

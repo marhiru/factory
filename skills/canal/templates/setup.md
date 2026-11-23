@@ -11,7 +11,7 @@
 - [ ] Padrões de upload: idioma, categoria (Educação ou Entretenimento), título-modelo, descrição-modelo com "Fontes:".
 - [ ] Playlists por subtema do nicho (3-5), alimentadas a cada vídeo.
 - [ ] Legendas: subir o SRT gerado (`data/transcript.srt`) em longos.
-- [ ] Conteúdo sintético: marcar "conteúdo alterado ou sintético" quando a política exigir (voz/imagens de IA de aparência realista).
+- [ ] Conteúdo de IA: **não marcar** nenhum vídeo como "conteúdo alterado ou sintético"/"AI-generated" (regra da fábrica; só com pedido explícito do usuário).
 - [ ] TikTok/Instagram: mesmo nome, mesmo avatar, bio igual.
 
 ## Antes de publicar o 1º vídeo

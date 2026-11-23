@@ -12,7 +12,7 @@ const FX_REFS: &[(&str, &str, &str)] = &[
     ("pixel-splats", "https://github.com/patch-gg/pixel-splats", "Apache-2.0"),
 ];
 
-pub const KNOWN: &[&str] = &["type", "types", "platform", "platforms", "motor", "idioma", "lang", "duracao", "canal", "dir", "install", "offline", "plugin"];
+pub const KNOWN: &[&str] = &["type", "types", "platform", "platforms", "perfil", "motor", "idioma", "lang", "duracao", "canal", "dir", "install", "offline", "plugin"];
 
 /// Raiz do plugin: $VF_ROOT, $CLAUDE_PLUGIN_ROOT ou <bin/vf>/.. (o link em ~/.local/bin é resolvido).
 pub fn plugin_root() -> Result<PathBuf> {
@@ -82,7 +82,16 @@ pub fn run(args: &[String]) -> Result<()> {
         eprintln!("aviso: type=long com tiktok — o TikTok só recebe cortes verticais; adicionei o formato tiktok como derivado do longo");
         formatos.push("tiktok");
     }
-    let motor = kv.get("motor").unwrap_or(if long { "estatico" } else { "cutout-2d" });
+    // perfil: pedido > canal > padrão do tipo (perfis.yaml). `motor=` é só override fino.
+    let ps = crate::perfis::load()?;
+    let perfil = match kv.get("perfil") {
+        Some(p) => ps.resolve(p).with_context(|| format!("perfil '{p}' desconhecido (vf perfil)"))?,
+        None => match kv.get("canal").map(|c| crate::perfis::do_canal(Path::new(c))).transpose()?.flatten() {
+            Some((n, _)) => n,
+            None => ps.padrao_para(long),
+        },
+    };
+    let motor = kv.get("motor").map(String::from).unwrap_or_else(|| ps.perfis[&perfil].motor.clone());
 
     let dir = match kv.get("dir") {
         Some(d) => PathBuf::from(d),
@@ -97,9 +106,12 @@ pub fn run(args: &[String]) -> Result<()> {
     let mut cmd = Command::new(root.join("scripts/novo.sh"));
     cmd.arg(&dir)
         .args(["--formato", &formatos.join(",")])
-        .args(["--motor", motor])
+        .args(["--perfil", &perfil])
         .args(["--plataformas", &plats.join(",")])
         .arg("--existente");
+    if let Some(m) = kv.get("motor") {
+        cmd.args(["--motor", m]);
+    }
     if let Some(i) = kv.get("idioma").or(kv.get("lang")) {
         cmd.args(["--idioma", i]);
     }
@@ -125,7 +137,9 @@ pub fn run(args: &[String]) -> Result<()> {
     }
 
     println!("\npronto: {}", dir.display());
-    println!("  tipo: {} · plataformas: {} · formatos: {} · motor: {motor}", types.join(","), plats.join(","), formatos.join(","));
+    println!("  tipo: {} · plataformas: {} · formatos: {} · perfil: {perfil} · motor: {motor}", types.join(","), plats.join(","), formatos.join(","));
+    println!("  {}", ps.perfis[&perfil].descricao);
+    println!("  leituras e travas do perfil: vf perfil leitura · vf perfil travas  (trocar: vf perfil set <perfil>)");
     println!("próximos passos:");
     println!("  1. vf auth platform=\"{}\"   (opcional: rascunho na plataforma e analíticos)", plats.join(","));
     println!("  2. claude   (nesta pasta) e peça: \"vamos começar o vídeo sobre <tema>\" — a skill factory conduz o resto");
@@ -226,10 +240,12 @@ fn claude_wiring(root: &Path, dir: &Path, como_plugin: bool) -> Result<()> {
 const CLAUDE_MD: &str = r#"# Projeto video-factory
 
 Este vídeo é gerenciado pela video-factory (fábrica em `__ROOT__`). Estado em `factory.yaml`.
-Skills da fábrica em `.claude/skills/` (factory, roteiro, assets, animacao, edicao, analise, canal, metricas);
+Skills da fábrica em `.claude/skills/` (factory, roteiro, assets, animacao, edicao, analise, canal, metricas, cortes);
 para atualizar depois de atualizar a fábrica: `vf init skills`.
 
 - Comece e continue sempre pela skill `factory`: ela lê `factory.yaml` e conduz as etapas com a esteira de agentes.
+- O **perfil** (`factory.yaml > perfil`, `vf perfil`) já decidiu motor, roteiro, leituras e travas: em cada etapa,
+  leia todos os arquivos de `vf perfil leitura etapa=<etapa>` antes de começar. Trocar: `vf perfil set <perfil>`.
 - Plataformas e formatos estão em `factory.yaml > plataformas/formatos`. Publicação: rascunho por padrão
   (`vf publish`), só depois do QA estrito aprovado e com o OK do usuário; postar/agendar só se ele pedir.
 - Analíticos: `vf analytics platform=<p>` grava em `out/analytics/`; a skill `metricas` analisa e sugere metadata.

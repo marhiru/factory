@@ -1,19 +1,21 @@
 ---
 name: factory
-description: "Skill principal da fábrica de vídeo com IA: cria e conduz um projeto de vídeo para YouTube (longo ou Shorts) e TikTok, do tema à entrega. Shorts/TikTok ANIMADOS (cutout 2D, mygo); vídeo longo de 10-15 min ESTÁTICO com tema (imagens do Google Flow/Nano Banana via MCP, zoom leve, cards, HyperFrames) com esquemática de hook rate. Travas automáticas: roteiro-check, edl-check e QA estrito. Use quando o usuário quiser começar um vídeo novo, continuar um projeto da fábrica (factory.yaml), ver o status, ou gerar shorts a partir de um vídeo longo."
-argument-hint: "novo <nome> --formato yt-long|yt-short|tiktok[,...] --motor <motor> | status | continuar"
+description: "Skill principal da fábrica de vídeo com IA: cria e conduz vídeos para YouTube (longo ou Shorts) e TikTok, do tema à entrega, um a um ou em LOTE diário (20+ vídeos, vários canais, aprovação de roteiros numa página só). Tudo vem do PERFIL (perfis.yaml, `vf perfil`): short padrão = cartoon 2D em mundo 3D (remotion-three), longo padrão = estático com tema (Flow + HyperFrames), e há o perfil `cortes` (cortes de live/podcast pela skill cortes); o perfil decide motor, roteiro, leituras obrigatórias e travas de cada etapa, sem o usuário precisar especificar. Travas automáticas: roteiro-check, edl-check, QA visual e QA estrito. Use quando o usuário quiser começar um vídeo novo, produzir o lote do dia, continuar um projeto da fábrica (factory.yaml), ver o status, ou gerar shorts a partir de um vídeo longo."
+argument-hint: "novo <nome> [--formato yt-short,...] [--perfil <perfil>] | lote [canais=a,b] | status | continuar"
 ---
 
 # Video Factory — skill principal
 
-Ferramental JS/TS: siga [Bun e tsgo/tsrs](../factory/references/ferramental.md) ao executar ou alterar scripts e templates.
+Ferramental JS/TS: siga [Bun e tsgo/tsrs](#ferramental-javascript-e-typescript) ao executar ou alterar scripts e templates.
 
 Você é o diretor de produção. Esta skill abre o projeto, decide qual skill de etapa usar e mantém `factory.yaml` em dia. As etapas vivem em skills irmãs do plugin, e você as carrega quando chegar a vez delas:
 
 | Etapa | Skill | Saída principal |
 |---|---|---|
 | Canal (uma vez + semanal) | `video-factory:canal` | `canal.yaml`, pauta com nota, kit (voz, elenco, cenários), métricas |
-| 0. Referência (opcional) | `video-factory:analise` | `ref/<slug>/analysis.md` + sheets |
+| 0. Entrevista do canal (uma vez) | `video-factory:canal` | `canal.yaml` com `perfil` + `custom`, kit (posto 0 da esteira) |
+| 0b. Briefing (por vídeo) | esta skill | `factory.yaml` com `perfil`, `leitura`, `travas` |
+| 0c. Referência (opcional) | `video-factory:analise` | `ref/<slug>/analysis.md` + sheets |
 | 1. Roteiro | `video-factory:roteiro` | `SCRIPT.md`, `roteiro/roteiro.txt`, `roteiro/beats.json` |
 | 2. Assets + voz | `video-factory:assets` | `assets/manifest.yaml`, `public/…`, `data/words.json` |
 | 2b. Imagens do Flow (motor `estatico`) | `video-factory:assets` | lotes de 24 imagens via MCP `google-flow` → curadoria → `public/img/planos/` |
@@ -41,8 +43,8 @@ vf auth platform="yt,tiktok"                   # opcional: rascunho na plataform
 claude                                         # e pede o vídeo; esta skill assume daqui
 ```
 - `type` × `platform` → `formatos`: long+yt = `yt-long`; short+yt = `yt-short`; short+tiktok = `tiktok`.
-  Longo só no YouTube; com tiktok, o TikTok recebe cortes. Motor padrão: `estatico` com longo, `cutout-2d` sem.
-  Opções: `motor=`, `idioma=`, `duracao=`, `canal=`, `dir=`, `--install`, `--offline`.
+  Longo só no YouTube; com tiktok, o TikTok recebe cortes. Perfil padrão: `estatico` com longo, `cartoon-3d` sem (`perfil=` troca; `vf perfil`).
+  Opções: `perfil=`, `motor=`, `idioma=`, `duracao=`, `canal=`, `dir=`, `--install`, `--offline`.
 - O `vf init` roda o `novo.sh --existente` (nunca sobrescreve arquivos do usuário), grava `plataformas` no
   `factory.yaml`, copia o som procedural para `audio/procedural/`, liga `ref/fx/pixelfx` e `ref/fx/pixel-splats`
   copia as skills da fábrica para `.claude/skills/` do projeto (com o caminho real no lugar de
@@ -53,21 +55,43 @@ claude                                         # e pede o vídeo; esta skill ass
 
 ## Comandos
 
-### `novo <nome>`
-0. Se o vídeo é de um canal da fábrica, leia o `canal.yaml` (formato, motor, voz, template de roteiro, marcas próprias) e use a ideia de maior nota da `pauta.md`. Sem canal definido para uma série, sugira a skill `canal` primeiro.
-1. Pergunte só o que falta, numa única pergunta: **formato(s)** (`yt-long`, `yt-short`, `tiktok`; dá para combinar, ex. `yt-short,tiktok`), **tema** e **motor** (ver tabela abaixo). Se o usuário já disse, não pergunte.
-2. Crie o projeto:
+### `novo <nome>`: briefing (posto 0b, uma pergunta só)
+0. **Canal:** com canal, leia o `canal.yaml`. Se `etapas.entrevista` não for `feito`, rode antes a entrevista
+   (skill `canal`, `novo`): ela é o posto 0 da esteira. Sem canal (vídeo avulso), o perfil é o padrão do tipo
+   (`$VF perfil padrao short|long`) ou o que o pedido disser (`$VF perfil resolve "<pedido>"`: "em 2D" → `cartoon-2d`).
+1. **Uma pergunta**, como lista numerada no texto:
+   - 1-6: os 6 temas de maior nota da `pauta.md` (ou 6 temas que você propõe para o nicho, se não houver pauta),
+     cada um com a nota e o gancho em uma linha;
+   - e no fim: "**igual ao perfil** (padrão)" ou "**customizar**: diga a etapa (roteiro, visual, voz, som)".
+   Se o usuário já deu tema e não pediu mudança, **não pergunte nada**. Customizar reabre só aquela etapa da
+   entrevista (lista 1-6 do `entrevista.yaml`) e grava no `custom:` do vídeo.
+2. Crie o projeto (o perfil vem do canal ou do padrão; `--perfil` só se o usuário pediu):
    ```
-   ${CLAUDE_PLUGIN_ROOT}/scripts/novo.sh ~/Projects/<nome> --formato <f1,f2> --motor <motor> --idioma pt [--canal ~/Projects/canais/<canal>] --install
+   ${CLAUDE_PLUGIN_ROOT}/scripts/novo.sh ~/Projects/<nome> --formato <f1,f2> [--perfil <p>] --idioma pt [--canal <pasta>]
    ```
-   O motor padrão é `cutout-2d`, e o `novo.sh` já copia o exportador de sprites e escolhe `renderer: mygo` quando `bin/vf-mygo` existe. O `--install` (Bun) é necessário para exportar sprites (Remotion headless) e para o renderer Remotion.
-3. Preencha `estilo`, `publico` e `handle` no `factory.yaml` com o que souber (com canal, venha do `canal.yaml`) e siga para a etapa 0 ou 1.
+   O `novo.sh` grava no `factory.yaml` o bloco do perfil (`perfil`, `estilo`, `roteiro_template`, `leitura`,
+   `travas`) e roda `bun install` quando o perfil pede.
+3. Marque `etapas.briefing: feito` e siga para a etapa 0c ou 1. Diga numa linha: perfil, tema, formato.
 
 ### `status`
 Leia `factory.yaml` e mostre numa linha por etapa o estado e o próximo passo concreto.
 
 ### `continuar`
 Retome da primeira etapa `pendente` ou `em_andamento`, carregando a skill da etapa.
+
+### `lote` (20+ vídeos por dia, vários canais)
+Pré-condições: `~/.config/vf/fabrica.yaml` com os canais ativos; cada canal com `etapas.entrevista` e `etapas.kit` `feito`.
+1. `$VF lote dia [canais=a,b] [n=]`: cria os projetos do dia (`<canal>/videos/<data>-<slug>/`) pelas ideias de maior
+   nota de cada `pauta.md` (n = `cadencia.por_dia` do canal), com o perfil do canal, e grava a fila.
+2. **Roteiros em paralelo:** um sub-agente por vídeo (skill `roteiro`, com as leituras do perfil no briefing), até
+   `limites.subagentes`. `roteiro-check` obrigatório. Cada um marca `etapas.roteiro: feito`.
+3. **Aprovação em lote:** `$VF lote pagina` gera `aprovacao.html` com todos os roteiros do dia (gancho, roteiro, beats,
+   nota, perfil) e um campo aprovar/reprovar/comentário por vídeo; publique como artifact (ou abra o arquivo) e dê o
+   link ao usuário. Ele responde de uma vez (na página ou em texto: `ok 1-7, 9; refaz 8: <comentário>`), e
+   `$VF lote aprovar <data> ok=1-7,9 refaz=8 nota8="<comentário>"` grava. Reprovado volta ao roteiro uma vez.
+4. **Produção:** `$VF lote proximo` diz o próximo passo da fila respeitando os limites (renders, vozes, sub-agentes,
+   Flow); execute pela esteira e marque com `$VF lote marca <id> <estado>`. `$VF lote status` mostra a fila, os tempos
+   medidos por perfil e a previsão do dia. Entrega: rascunho/agenda pelo `publicacao` do canal.
 
 ### `recorte` (longo → shorts)
 Depois de entregue um `yt-long`, carregue `video-factory:edicao` e siga `templates/recorte.md`. Cada corte entra em `derivados` no `factory.yaml`.
@@ -82,18 +106,25 @@ Para shorts com 12+ planos, vídeos longos, ou vários vídeos na semana, produz
 
 Referências de vocabulário para os briefings: `skills/animacao/templates/glossario-fx.md` e `skills/roteiro/templates/glossario-roteiro.md`.
 
-## Motores
+## Perfis (fonte: `${CLAUDE_PLUGIN_ROOT}/perfis.yaml`, ou `$VF perfil`)
+O perfil decide motor, renderer, template de roteiro, **leituras obrigatórias por etapa** e **travas por etapa**.
+Ninguém precisa pedir "faz em cartoon 2D com luz e QA visual": o perfil já carrega tudo. Trocar = uma palavra.
 
-| Motor | Quando | Como renderiza |
-|---|---|---|
-| **`cutout-2d`** (padrão) | qualquer vídeo animado com personagens e props: explicativos, histórias, curiosidades | sprites (expressões, piscada, ciclos) sobre plates, em cenas `scene` no `edl.json`, com mygo |
-| **`estatico`** (padrão do `yt-long`) | vídeo longo de 10-15 min com tema: imagens caprichadas, zoom-in leve, cards, acabamento de filme | imagens do Google Flow (MCP) + `estatico.py` → `edl.json` perfil `estatico` → **HyperFrames** |
-| `remotion-2d` | motion graphics, texto cinético, infográficos, combinado com cutout | template Remotion/mygo orientado a `data/edl.json` |
-| `ia-video` | planos gerados por Veo/Kling/Runway etc. (image-to-video a partir do elenco e dos plates) | prompts por plano (`data/shots.yaml`) → clipes `video` |
-| `kenburns` | **só** quando o usuário pede um vídeo de fotos (documentário de arquivo) | clipes `image` com `motion`; não é animação |
-| `remotion-three` | personagens 2D cartoon em mundo 3D com nanquim | template local `skills/animacao/templates/remotion-three/`, Remotion + three.js; guia `skills/animacao/references/2d-in-3d-world.md` |
-| `blender-3d` (planejado) | **só `yt-short`/`tiktok`**: elenco cutout em cards num mundo 3D PBR (estilo de alta qualidade estudado) | especificação em `skills/animacao/templates/mundo-3d-blender.md`; nunca em `yt-long` |
-| `mapas-3d` | curiosidades de geografia/história em mapa de satélite 3D | **delegue à skill `mapas-3d-videos-virais`** |
+| Perfil | Padrão de | Motor | Quando |
+|---|---|---|---|
+| **`cartoon-3d`** | **short** | `remotion-three` | personagens 2D cartoon num mundo 3D com nanquim, luz e DOF |
+| `cartoon-2d` | — | `cutout-2d` (mygo) | cartoon cutout; render em segundos, bom para volume |
+| **`estatico`** | **long** | `estatico` (HyperFrames) | longo de 10-15 min com tema: imagens do Flow, zoom leve, cards |
+| `motion` | — | `remotion-2d` | motion graphics, texto cinético, infográficos |
+| `ia-video` | — | `ia-video` | planos gerados (Veo/Kling) a partir do elenco e dos plates |
+| `cortes` | — | `cortes` (skill **`cortes`**) | cortes verticais de live, podcast ou vídeo longo de outros canais; o maior volume por dia |
+| `mapas-3d` | — | `mapas-3d` | **delegue à skill `mapas-3d-videos-virais`** |
+| `fotos` | só se pedido | `kenburns` | vídeo de fotos (documentário de arquivo); não é animação |
+
+- `$VF perfil resolve "<pedido>"` traduz o pedido ("em 2D", "infográfico", "fotos") em perfil.
+- `$VF perfil set <perfil>` troca o perfil de um projeto; `custom:` (canal ou vídeo) muda só o que diverge.
+- Em toda etapa: `$VF perfil leitura etapa=<etapa>` (leia tudo antes) e `$VF perfil travas etapa=<etapa>`.
+- `blender-3d` segue planejado (`skills/animacao/templates/mundo-3d-blender.md`).
 
 O renderer é plugável: roteiro, assets e edição só trocam arquivos neutros (`beats.json`, `words.json`, `edl.json`). Há três renderers prontos para o `edl.json`:
 - **`mygo`** (`bin/vf-mygo`, Go + Metal): **padrão para `cutout-2d`, `remotion-2d` e `ia-video`**. Cerca de 5x mais rápido que o Remotion e ~40x menos CPU. Exemplo: um short animado (110 s, 33 cenas, 141 atores) renderiza em 30 s em 2K.
@@ -104,7 +135,9 @@ Comparação e limites na skill `animacao`. Um motor novo só precisa ler o `edl
 ## Fluxo e regras
 
 1. **Referência** (se o usuário mandou links ou citou um canal): rode `video-factory:analise` em 1-3 vídeos e anote em `factory.yaml > referencias` o que copiar de **fórmula** (ritmo, gancho, estrutura). Nunca copie roteiro, personagens, marca ou planos.
-2. **Roteiro**: gere com `video-factory:roteiro`. No `yt-long`, o `roteiro-check.mjs` precisa sair 0 **antes** de mostrar ao usuário (esquemática de hook rate). Depois **pare para aprovação**. É o único gate humano obrigatório (`etapas.aprovacao_roteiro`).
+2. **Roteiro**: gere com `video-factory:roteiro`. No `yt-long`, o `roteiro-check.mjs` precisa sair 0 **antes** de mostrar ao usuário (esquemática de hook rate). A aprovação é o único gate humano obrigatório (`etapas.aprovacao_roteiro`): **em lote** (página única, `vf lote aprovar`) quando houver lote; vídeo avulso, pare e peça.
+2a. **Travas do perfil:** nenhuma etapa vira `feito` sem todas as travas de `$VF perfil travas etapa=<etapa>`. Nomes: `roteiro-check`, `aprovacao_lote`, `edl-check`, `folha-stills` (folha de stills conferida), `camera-medida` (só cartoon-3d: `python3 -I skills/analise/scripts/camera.py out/<video>.mp4 --confere` com código 0), `qa-visual` (`out/qa_visual_<formato>.md` pelas cinco etapas), `vf-qa-estrito`; no perfil `cortes`: `momentos-conferidos` (sem avisos no `conferir.py`), `folha-cortes` (cada `-conferir.jpg` olhado), `vf-qa-corte` (`vf qa <corte> -f corte`, estrito).
+2c. **Perfil `cortes`:** não passa por roteiro, assets nem animação: o fluxo inteiro é a skill `cortes` com `vf cortes` (ouvir → escolher → conferir → cortar).
 2b. **Animação de verdade (trava obrigatória):** o vídeo precisa ser animado. Elenco em sprites, cenários e cenas `scene` com ações amarradas às palavras, pela skill `animacao`. `etapas.animacao` só vira `feito` quando:
    - `bun ${CLAUDE_PLUGIN_ROOT}/skills/animacao/scripts/edl-check.mjs data/edl.json` sai com código 0 (≥ 70% do tempo com animação real, nenhum trecho > 6 s sem);
    - a folha de stills de todas as cenas foi conferida.
@@ -116,7 +149,7 @@ Comparação e limites na skill `animacao`. Um motor novo só precisa ler o `edl
 3b. **Cota do Google Flow** (motor `estatico`): 20 prompts/dia, **sempre 24 imagens por prompt** (480/dia). Controle global em `~/.cache/vf/flow-cota.json` pelo `flow-lotes.mjs`. Cota esgotada = `etapas.assets: aguardando_cota` + data de retomada em `notas`, e pare. O `continuar` retoma no outro dia.
 4. **Ao fim de cada etapa**: atualize `etapas.<etapa>` em `factory.yaml`, salve tudo em disco, **faça um commit no repositório do projeto** (`git add -A && git commit -m "<etapa>: <o que ficou pronto>"`; o `.gitignore` do projeto já deixa de fora renders e node_modules) e diga numa linha o que ficou pronto.
 5. **Multi-formato**: um roteiro só por formato principal. Shorts e TikTok podem dividir o mesmo vídeo vertical, mas exporte e rode o QA por formato (safe zones e durações diferem). Um yt-long nunca vira short por reenquadramento cego: use `recorte`.
-6b. **Publicação/analíticos**: com `plataformas` e `vf auth` feitos, pergunte uma vez **como** subir: rascunho (padrão), postar agora ou agendar (data/hora), e em qual conta (`vf publish`, ver `skills/edicao/references/plataformas.md`). Postar ou agendar só com resposta explícita do usuário. Antes de subir, a skill `metricas` (fluxo `metadata`) pode revisar título/descrição/tags. Depois de publicado, a skill `metricas` (fluxos `upload` e `retencao`) alimenta `analiticos`, o próximo roteiro e a pauta do canal.
+6b. **Publicação/analíticos**: com `plataformas` e `vf auth` feitos, pergunte uma vez **como** subir: rascunho (padrão), postar agora ou agendar (data/hora), e em qual conta (`vf publish`, ver `skills/edicao/SKILL.md#plataformas-autorização-publicação-agenda-e-analíticos`). Postar ou agendar só com resposta explícita do usuário. **Nenhum vídeo é marcado como "conteúdo de IA"**: o `vf publish` manda `containsSyntheticMedia`/`is_aigc` = false, e título, descrição, legenda e tags não dizem "feito com IA"; marcar só se o usuário pedir explicitamente (`ia=1`). Antes de subir, a skill `metricas` (fluxo `metadata`) pode revisar título/descrição/tags. Depois de publicado, a skill `metricas` (fluxos `upload` e `retencao`) alimenta `analiticos`, o próximo roteiro e a pauta do canal.
 6. **Entrega**: só com `edl-check` aprovado e `vf qa` (estrito, o padrão) saindo com código 0. WARN também reprova; a única saída é uma `qa_excecoes` com motivo concreto. Registre em `entregas` o arquivo e o resultado do QA, e entregue o caminho absoluto do MP4 junto do resumo do QA.
 
 ## MCP
@@ -142,7 +175,25 @@ O plugin declara o servidor MCP `google-flow` (Google Flow / Nano Banana, `.mcp.
 ## QA visual por etapa
 
 Para vídeos animados com personagens/props ou composição 3D, conduza as revisões de
-[QA visual](../edicao/references/qa-cinco-etapas.md): modelagem, animação/contato, posicionamento,
+[QA visual](../edicao/SKILL.md#qa-visual-em-cinco-etapas--luz-e-fx): modelagem, animação/contato, posicionamento,
 identidade estável após correções (3b), integridade dos assets, câmera e luz/FX (6). Inicie-as na produção e consolide a evidência antes da entrega.
 Mantenha seus estados separados do QA técnico: ausência de preto/freeze não aprova contato,
 modelo ou enquadramento. Retome defeitos concretos sem exigir nova aprovação do usuário.
+
+---
+
+# Referências incorporadas (base permanente desta skill)
+
+Estas seções eram arquivos soltos em `references/`; agora fazem parte da base e valem **sempre**, sem o usuário precisar pedir.
+Em conflito com o texto acima, vale a seção mais específica e mais recente (reversos medidos > regra genérica).
+
+## Ferramental JavaScript e TypeScript
+
+- Use **Bun** para executar JavaScript/TypeScript (`bun arquivo.mjs`, `bun arquivo.ts`), instalar dependências (`bun install`, `bun add`, `bun add -d`) e executar scripts (`bun run --bun <script>`).
+- Para CLIs já instaladas no projeto, use `bun run --bun <binário> ...`: se faltar a dependência, instale-a explicitamente. Para executar um pacote externo, use `bunx --bun <pacote> ...`.
+- Para checar/compilar TypeScript, use **tsgo ou tsrs**. O template da fábrica escolhe **tsgo**, fornecido por `@typescript/native-preview`, com `bun run --bun typecheck` → `tsgo --noEmit`. Se o projeto já usa tsrs, preserve essa escolha e suas opções documentadas; não suponha que suas flags sejam iguais às do tsgo.
+- Bun executa TypeScript, mas não verifica tipos. Rode o checker antes de aceitar mudanças em código TS/TSX.
+- Preserve os imports `node:fs`, `node:path` etc.: são APIs compatíveis com Bun. Uma dependência transitiva de Node/TypeScript não muda o ferramental do projeto.
+- Preserve `bun.lock` gerado pela instalação. Não gere lockfiles de outros gerenciadores.
+
+Referências para manutenção: [Bun run](https://bun.sh/docs/runtime), [bunx](https://bun.sh/docs/pm/bunx), [tsgo](https://github.com/microsoft/typescript-go).
