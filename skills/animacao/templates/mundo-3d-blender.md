@@ -2,7 +2,7 @@
 
 > **Escopo: só shorts (`yt-short` e `tiktok`).** O motor `blender-3d` nunca é usado em `yt-long`: o vídeo longo da fábrica é o motor `estatico` (imagens + HyperFrames). Motivo: custo de render e de produção de cena por minuto; no short, o mundo 3D é o diferencial que segura o polegar.
 
-Objetivo: o nível de cenário do estilo estudado (evidências em `skills/analise/SKILL.md#evidências-canal-de-shorts-história-absurda--mecanismo`): mundo PBR estilizado com luz de cinema, câmera sempre em movimento, personagens 2D de traço preto em cards dentro do 3D. Status: **especificação**. O motor `blender-3d` ainda não foi implementado nem testado na fábrica (o Blender não estava instalado quando isto foi escrito).
+Objetivo: o nível de cenário do estilo estudado (evidências em `skills/analise/escopos/cartoon.md#evidências-canal-de-shorts-história-absurda--mecanismo`): mundo PBR estilizado com luz de cinema, câmera sempre em movimento, personagens 2D de traço preto em cards dentro do 3D. Status: **especificação**. O motor `blender-3d` ainda não foi implementado nem testado na fábrica (o Blender não estava instalado quando isto foi escrito).
 
 ## Como o estilo de referência é feito (leitura de quadros 1080x1920)
 - **Personagens 2D em cards dentro de um mundo 3D:** traço preto, preenchimento chapado, sem sombreamento próprio,
@@ -37,7 +37,7 @@ Objetivo: o nível de cenário do estilo estudado (evidências em `skills/analis
 ## Regras de look (medidas no estilo estudado)
 - Câmera **sempre** em movimento: vida mediana ~0,12 no `vf frames` (4x o nosso cutout). Glides longos e lentos; 1 plano pode ter 3-4 enquadramentos por movimento de câmera.
 - Luma média 0,43-0,51 por vídeo; por plano 0,26-0,70. Noite ≥ 0,26 (azul-acinzentado com luzes quentes, nunca preto).
-- **Arco de temperatura por ato** (ex.: dia quente → pôr do sol → noite fria → manhã quente na resolução); golden hour é um dos climas, não o padrão. Perspectiva aérea forte, céu com nuvens volumétricas. Receitas em `skills/animacao/SKILL.md#luz-de-cenário-fx-e-shaders`.
+- **Arco de temperatura por ato** (ex.: dia quente → pôr do sol → noite fria → manhã quente na resolução); golden hour é um dos climas, não o padrão. Perspectiva aérea forte, céu com nuvens volumétricas. Receitas em `skills/animacao/escopos/cartoon.md#luz-de-cenário-fx-e-shaders`.
 - Personagens sem sombreamento próprio, com **rim light** do mundo e sombra de contato: leitura imediata no celular.
 - O mundo "brilha": glints, partículas no ar, lâmpadas e reflexos.
 

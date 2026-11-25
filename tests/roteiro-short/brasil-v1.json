@@ -1,0 +1,55 @@
+{
+ "formato": "yt-short",
+ "wpm": 167,
+ "beats": [
+  {
+   "id": 1,
+   "tipo": "gancho",
+   "texto": "E se o Brasil parasse de vender comida para o mundo?",
+   "visual": "mapa da América do Sul, Brasil verde"
+  },
+  {
+   "id": 2,
+   "tipo": "contexto",
+   "texto": "Hoje o país é o maior exportador de soja, café, açúcar e carne.",
+   "visual": "mapa da América do Sul, Brasil verde"
+  },
+  {
+   "id": 3,
+   "tipo": "escalada",
+   "texto": "Três de cada quatro grãos de soja que a China importa saem daqui.",
+   "visual": "bandeira do Brasil sobre o mapa",
+   "texto_tela": "Nº 1 do mundo"
+  },
+  {
+   "id": 4,
+   "tipo": "escalada",
+   "texto": "E quase três quartos do suco de laranja do planeta sumiriam.",
+   "visual": "laranjas"
+  },
+  {
+   "id": 5,
+   "tipo": "virada",
+   "texto": "Mas o maior prejuízo seria nosso, 169 bilhões de dólares.",
+   "visual": "cifra"
+  },
+  {
+   "id": 6,
+   "tipo": "payoff",
+   "texto": "Porque a comida brasileira alimenta quase uma em cada dez pessoas no mundo.",
+   "visual": "globo"
+  },
+  {
+   "id": 7,
+   "tipo": "pergunta",
+   "texto": "Você acha que o mundo aguentaria?",
+   "visual": "globo"
+  },
+  {
+   "id": 8,
+   "tipo": "fecho",
+   "texto": "Comenta aí!",
+   "visual": "globo"
+  }
+ ]
+}

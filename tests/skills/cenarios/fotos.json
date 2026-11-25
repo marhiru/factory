@@ -1,0 +1,17 @@
+{
+ "tipo": "short",
+ "formato": "yt-short",
+ "w": 1080,
+ "h": 1920,
+ "tema": "Linha do tempo de uma ponte em fotos de arquivo",
+ "briefing": "Vídeo de fotos de 10 s (Ken Burns permitido neste perfil): 4 fotos de arquivo de domínio público da construção da Ponte Golden Gate, narração curta, legendas e transições suaves, movimentos de câmera diferentes em cada foto.",
+ "termos": [
+  "ponte",
+  "golden gate"
+ ],
+ "perfil": "fotos",
+ "duracao": 10,
+ "bloqueado": null,
+ "visual_copia_esperada": false,
+ "camera_confere": false
+}

@@ -1,0 +1,19 @@
+{
+ "tipo": "short",
+ "formato": "yt-short",
+ "w": 1080,
+ "h": 1920,
+ "tema": "Por que pinguim não congela o pé",
+ "briefing": "Short de 10 s em cutout 2D: um pinguim cartoon mostra que o sangue que desce para os pés cede calor ao sangue que sobe (troca em contracorrente), então o pé fica perto de zero grau sem perder calor. Atuação com expressões trocando na palavra e gesto de braço.",
+ "termos": [
+  "pinguim",
+  "sangue",
+  "pé",
+  "calor"
+ ],
+ "perfil": "cartoon-2d",
+ "duracao": 10,
+ "bloqueado": null,
+ "visual_copia_esperada": false,
+ "camera_confere": false
+}

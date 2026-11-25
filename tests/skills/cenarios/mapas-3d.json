@@ -1,0 +1,19 @@
+{
+ "tipo": "short",
+ "formato": "yt-short",
+ "w": 1080,
+ "h": 1920,
+ "tema": "O lago que muda de cor no Senegal",
+ "briefing": "Short de 10 s em mapa 3D de satélite sobre o Lago Retba (Senegal), que é rosa por causa de algas que produzem pigmento no sal. Voo de câmera do continente até o lago, rótulo de lugar e um dado.",
+ "termos": [
+  "retba",
+  "rosa",
+  "sal",
+  "senegal"
+ ],
+ "perfil": "mapas-3d",
+ "duracao": 10,
+ "bloqueado": null,
+ "visual_copia_esperada": false,
+ "camera_confere": false
+}

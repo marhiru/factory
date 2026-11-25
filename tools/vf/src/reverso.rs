@@ -1,5 +1,5 @@
 //! Medições quadro a quadro para estudar/reverter um vídeo e conferir a reconstrução contra o original.
-//! (Port do `reverse-any-video` do HyperFrames, ver skills/analise/SKILL.md#origem-reverse-any-video-hyperframes.)
+//! (Port do `reverse-any-video` do HyperFrames, ver skills/analise/escopos/origem.md.)
 //!
 //! - `cortes`: cortes com frame e tempo exatos + candidatos a jump cut/punch-in/flash que o histograma perde
 //! - `eventos`: trocas dentro de uma região (legenda entra/sai) e segmentos com/sem tinta

@@ -353,6 +353,21 @@ pub fn run_qa(fa: &FrameAnalysis, fmt_name: &str, fmt: &Format, o: &QaOpts, out:
         "gancho visual",
         format!("primeiros {} s: {} corte(s), movimento máx {:.3} (precisa corte ou movimento ≥ 0,02)", q.hook_s, fa.cuts.iter().filter(|&&c| c <= hook_f).count(), hook_mv),
     );
+    if q.first_change_s > 0.0 {
+        // primeira mudança forte depois do frame 0: corte, movimento de pixel ou troca de histograma (overlay/legenda)
+        let first = (1..f.len()).find(|&i| f[i].motion >= 0.02 || f[i].hdiff >= 0.02 || fa.cuts.contains(&i)).map(|i| f[i].t);
+        ck(
+            match first {
+                Some(t) if t <= q.first_change_s => Level::OK,
+                _ => Level::WARN,
+            },
+            "abertura parada",
+            match first {
+                Some(t) => format!("primeira mudança forte em {t:.2} s (máx {} s). Só pega abertura estática; zoom lento conta como mudança, então confira o frame 0 nas sheets", q.first_change_s),
+                None => format!("vídeo parado: nenhuma mudança forte (máx {} s)", q.first_change_s),
+            },
+        );
+    }
     if q.repeat_window_s > 0.0 {
         let mut rep = Vec::new();
         for (i, a) in fa.shots.iter().enumerate() {

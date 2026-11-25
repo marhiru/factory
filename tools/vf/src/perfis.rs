@@ -450,8 +450,8 @@ mod tests {
         let (_, p) = ps.efetivo("cartoon-3d", &c, Path::new("/r")).unwrap();
         assert_eq!(p.estilo, "noir");
         assert!(p.leitura["edicao"].contains(&"/r/x.md".to_string()));
-        assert!(p.leitura["edicao"].iter().any(|f| f.ends_with("qa-cinco-etapas.md")));
-        assert!(p.leitura["edicao"][0].ends_with("plataformas.md"), "comum vem primeiro");
+        assert!(p.leitura["edicao"].iter().any(|f| f.ends_with("qa-visual.md")));
+        assert!(p.leitura["edicao"][0].ends_with("SKILL.md"), "comum vem primeiro");
     }
 
     #[test]

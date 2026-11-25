@@ -1,0 +1,18 @@
+{
+ "tipo": "short",
+ "formato": "yt-short",
+ "w": 1080,
+ "h": 1920,
+ "tema": "Como um zíper trava os dentes",
+ "briefing": "Short de 10 s em motion graphics: diagrama que se constrói mostrando o cursor do zíper alinhando dentes em formato de Y, texto cinético com no máximo 5 palavras por tela, nada de foto.",
+ "termos": [
+  "zíper",
+  "dentes",
+  "cursor"
+ ],
+ "perfil": "motion",
+ "duracao": 10,
+ "bloqueado": null,
+ "visual_copia_esperada": false,
+ "camera_confere": false
+}

@@ -2,7 +2,7 @@
 
 Guia completo da CLI da fábrica: o que cada comando faz, todas as opções, exemplos, o que sai e os cuidados.
 Resumo rápido no [README](README.md#vf); detalhes de contas e plataformas em
-[Plataformas: autorização, publicação, agenda e analíticos](skills/edicao/SKILL.md#plataformas-autorização-publicação-agenda-e-analíticos). `vf <comando> --help` mostra a ajuda curta de cada um.
+[Plataformas: autorização, publicação, agenda e analíticos](skills/edicao/escopos/plataformas.md#plataformas-autorização-publicação-agenda-e-analíticos). `vf <comando> --help` mostra a ajuda curta de cada um.
 
 **Sumário**
 - [Convenções](#convenções)
@@ -340,7 +340,7 @@ vf qa out/final_yt-long.mp4 -f yt-long --plan data/plan.json --lenient   # rascu
 | `--formats` · `--width -j --hw --threshold --min-shot` | | como acima |
 
 Checa specs, duração, loudness, pretos/brancos/congelados/pops, planos curtos e longos, bitrate, abertura do
-áudio, ar morto, gancho visual, repetição de imagem, barras e clipping. **Saída:** `qa.md`, `qa.json`, sheets.
+áudio, ar morto, gancho visual, abertura parada (1ª mudança forte do vídeo; só pega abertura estática), repetição de imagem, barras e clipping. **Saída:** `qa.md`, `qa.json`, sheets.
 
 ### `vf formats`
 Lista os formatos de entrega (resolução, aspecto, duração mínima/máxima/alvo, LUFS, palavras por minuto).
@@ -359,6 +359,7 @@ OAuth 2.0 com o navegador; várias contas por plataforma, cada uma com um **apel
 ```bash
 vf auth platform=yt client=~/Downloads/client_secret_XXXX.json   # 1ª vez: instala as credenciais do app e loga
 vf auth platform=yt account=meu-canal                            # outra conta/canal
+vf auth platform=tiktok key=<client_key> secret=<client_secret>  # cria ~/.config/vf/tiktok-client.json e já loga
 vf auth platform=tiktok account=meu-perfil                       # rascunho na inbox + métricas
 vf auth platform=tiktok account=meu-perfil direct=1              # + post direto/agendado (app com Direct Post)
 vf auth platform=tiktok-biz account=meu-perfil                   # métricas de retenção (Business/Creator; experimental)
@@ -375,11 +376,13 @@ vf auth logout platform=yt account=meu-canal                     # apaga o token
 | `platform=` | `yt` · `tiktok` · `tiktok-biz` (lista com vírgula no login) |
 | `account=` / `conta=` | apelido (sem ele, o apelido vem do nome do canal/perfil) |
 | `client=` | JSON de credenciais baixado (Google "App para computador" ou `{client_key, client_secret}` do TikTok) |
+| `key=` `secret=` | cria o `<plataforma>-client.json` no local certo e já abre o login (TikTok: `key=<client_key> secret=<client_secret>`) |
+| `redirect=` | redirect URI gravado junto (ex.: `http://localhost:8723/callback/`) |
 | `port=` | porta local do retorno do OAuth |
 | `direct=1` | TikTok: pede também `video.publish` (post direto) |
 
 Logar de novo na mesma conta só atualiza o token. Contas do YouTube autorizadas antes da permissão de edição
-precisam logar de novo para usar `vf meta`. Passo a passo das credenciais: [Credenciais do app (uma vez por máquina)](skills/edicao/SKILL.md#credenciais-do-app-uma-vez-por-máquina).
+precisam logar de novo para usar `vf meta`. Passo a passo das credenciais: [Credenciais do app (uma vez por máquina)](skills/edicao/escopos/plataformas.md#credenciais-do-app-uma-vez-por-máquina).
 
 ---
 
@@ -662,6 +665,7 @@ open ref/xxxx/analysis.md ref/xxxx/sheets/
 | `VF_TIKTOK_CLIENT_KEY` · `VF_TIKTOK_CLIENT_SECRET` · `VF_TIKTOK_REDIRECT` | app do TikTok |
 | `VF_TTB_CLIENT_KEY` · `VF_TTB_CLIENT_SECRET` · `VF_TTB_REDIRECT` | app do TikTok for Business |
 | `XDG_CONFIG_HOME` | troca a base de `~/.config` |
+| `VF_CONFIG_PATH` | pasta de configuração do `vf` (padrão `~/.config/vf`); aceita `~` |
 | `ELEVENLABS_API_KEY` | voz pelo ElevenLabs (skill assets) |
 | `HF_TOKEN` | opcional, downloads do Hugging Face (Chatterbox) |
 

@@ -1,0 +1,18 @@
+{
+ "tipo": "short",
+ "formato": "yt-short",
+ "w": 1080,
+ "h": 1920,
+ "tema": "Por que o gelo escorrega",
+ "briefing": "Short de 10 s com planos gerados por IA (image-to-video) sobre uma fina camada de água que se forma sob o patins no gelo.",
+ "termos": [
+  "gelo",
+  "água",
+  "patins"
+ ],
+ "bloqueado": "google-flow não conecta (bunx ausente no MCP) e não há outro gerador de vídeo por IA disponível. Decisão do usuário: marcar como bloqueado.",
+ "perfil": "ia-video",
+ "duracao": 10,
+ "visual_copia_esperada": false,
+ "camera_confere": false
+}

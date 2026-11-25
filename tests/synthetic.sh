@@ -84,3 +84,33 @@ for v, need in [("congelado", "congelados"), ("silencio", "ar morto"), ("barras"
 print("OK: vídeo bom aprovado no QA estrito")
 PY
 "$VF" export "$T/synth.mp4" -f yt-short -o "$T/short.mp4" --fit blur --fast && "$VF" probe "$T/short.mp4" | grep -E '"(width|height)"'
+
+# ---- medições quadro a quadro (vf analyze grava cortes/pontos/legendas/faixas; faixa, eventos, tinta, diff)
+FONT=/System/Library/Fonts/Supplemental/Arial.ttf; [ -f "$FONT" ] || FONT=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf
+T_(){ echo "drawtext=fontfile=${FONT}:text='$1':fontsize=70:fontcolor=white:x=(w-tw)/2:y=650:enable='between(n,$2,$3)'"; }
+ffmpeg -hide_banner -loglevel error -y -f lavfi -i "mandelbrot=s=540x960:r=30,trim=end_frame=270" -f lavfi -i "sine=f=300:d=6" \
+  -filter_complex "[0]select='lt(n\,90)+gte(n\,180)',setpts=N/30/TB,eq=brightness=-0.2,$(T_ UM 0 29),$(T_ 'DOIS TRES' 30 59),$(T_ QUATRO 60 89),$(T_ 'CINCO SEIS' 90 119),$(T_ SETE 120 179)[v]" \
+  -map "[v]" -map 1:a -c:v libx264 -pix_fmt yuv420p -shortest "$T/leg.mp4"
+"$VF" analyze "$T/leg.mp4" -o "$T/an" --no-transcribe >/dev/null 2>&1
+"$VF" faixa "$T/synth.mp4" --de 55 --ate 64 -o "$T/faixa.jpg" >/dev/null
+# render com o 2º corte 6 frames adiantado (frame 144 em vez de 150)
+ffmpeg -hide_banner -loglevel error -y -i "$T/synth.mp4" -vf "select='lt(n\,144)+gte(n\,150)',setpts=N/30/TB,tpad=stop_mode=clone:stop_duration=0.2" -c:v libx264 -an "$T/nosso.mp4"
+"$VF" diff "$T/synth.mp4" "$T/nosso.mp4" -o "$T/diff" >/dev/null
+python3 - "$T" <<'PY'
+import json, sys, struct
+t = sys.argv[1]
+c = json.load(open(f"{t}/an/cortes.json"))
+assert [x["frame"] for x in c["cortes"]] == [90], c
+l = json.load(open(f"{t}/an/legendas.json"))
+assert [(g["de"], g["ate"]) for g in l["grupos"]] == [(0, 29), (30, 59), (60, 89), (90, 119), (120, 179)], l["grupos"]
+assert json.load(open(f"{t}/an/pontos.json"))["legenda_faixa"], "faixa da legenda"
+import os; assert os.path.exists(f"{t}/an/faixas/corte_000090.jpg")
+# faixa respeita --ate: 10 células = 8x2 -> largura de 8 colunas
+w, h = None, None
+b = open(f"{t}/faixa.jpg", "rb").read()
+i = b.find(b"\xff\xc0"); h, w = struct.unpack(">HH", b[i+5:i+9])
+assert w > h, (w, h)
+d = json.load(open(f"{t}/diff/diff.json"))
+assert [x["frame"] for x in d["cortes"]["faltando"]] == [150, 240] and [x["frame"] for x in d["cortes"]["sobrando"]] == [144, 234], d["cortes"]
+print("OK: cortes, legendas (frames 30/60/90/120), faixas, diff (falta 150/240, sobra 144/234)")
+PY

@@ -20,7 +20,7 @@ import numpy as np, cv2
 ap = argparse.ArgumentParser()
 ap.add_argument("video"); ap.add_argument("-o"); ap.add_argument("--cortes")
 ap.add_argument("--w", type=int, default=270)
-ap.add_argument("--confere", action="store_true", help="compara com os alvos cartoon-3d (skills/animacao/SKILL.md#câmera-3d-transições-e-detalhamento-reverso-de-duas-referências); sai 1 se reprovar")
+ap.add_argument("--confere", action="store_true", help="compara com os alvos cartoon-3d (skills/animacao/escopos/cartoon-3d.md); sai 1 se reprovar")
 a = ap.parse_args()
 
 cap = cv2.VideoCapture(a.video)

@@ -1,9 +1,10 @@
 //! `vf auth platform="yt,tiktok"`: OAuth 2.0 com PKCE e redirect de loopback (o navegador abre, você autoriza,
 //! o `vf` recebe o código em 127.0.0.1). Tokens em ~/.config/vf/auth/<plataforma>.json (modo 600).
 //!
-//! Credenciais do app (uma vez por máquina; ver skills/edicao/SKILL.md, seção "Plataformas"):
+//! Credenciais do app (uma vez por máquina; ver skills/edicao/escopos/plataformas.md):
 //!   YouTube: VF_YT_CLIENT_ID + VF_YT_CLIENT_SECRET, ou ~/.config/vf/yt-client.json (o JSON "Desktop app" baixado do Google Cloud)
 //!   TikTok:  VF_TIKTOK_CLIENT_KEY + VF_TIKTOK_CLIENT_SECRET, ou ~/.config/vf/tiktok-client.json {client_key, client_secret, redirect_uri}
+//!            ou vf auth platform=tiktok key=<client_key> secret=<client_secret>
 use crate::kv::{self, Kv};
 use crate::net::{self, Body};
 use anyhow::{bail, Context, Result};
@@ -78,8 +79,24 @@ fn now() -> u64 {
 }
 
 pub fn cfg_dir() -> PathBuf {
+    if let Ok(p) = std::env::var("VF_CONFIG_PATH") {
+        let p = p.trim();
+        if !p.is_empty() {
+            return expand_home(p);
+        }
+    }
     let base = std::env::var("XDG_CONFIG_HOME").map(PathBuf::from).unwrap_or_else(|_| PathBuf::from(std::env::var("HOME").unwrap_or_default()).join(".config"));
     base.join("vf")
+}
+
+/// aceita `~` e `~/...` (o VF_CONFIG_PATH costuma vir com til)
+fn expand_home(p: &str) -> PathBuf {
+    let home = || PathBuf::from(std::env::var("HOME").unwrap_or_default());
+    match p.strip_prefix("~/") {
+        Some(rest) => home().join(rest),
+        None if p == "~" => home(),
+        None => PathBuf::from(p),
+    }
 }
 
 // ---------------- várias contas por plataforma ----------------
@@ -195,7 +212,7 @@ pub fn client(p: &str) -> Result<Client> {
     let raw = match std::fs::read(&f) {
         Ok(r) => r,
         Err(_) => {
-            let doc = crate::init::plugin_root().map(|r| r.join("skills/edicao/SKILL.md").display().to_string()).unwrap_or_else(|_| "skills/edicao/SKILL.md".into());
+            let doc = crate::init::plugin_root().map(|r| r.join("skills/edicao/escopos/plataformas.md").display().to_string()).unwrap_or_else(|_| "skills/edicao/escopos/plataformas.md".into());
             let how = if p == "ttb" {
                 "1. business-api.tiktok.com → My Apps → crie um app com acesso a \"TikTok Accounts\" (dados de conta orgânica)\n  \
                  2. Permissões: dados do perfil, lista de posts e insights de vídeo (user.insights, video.insights)\n  \
@@ -211,7 +228,8 @@ pub fn client(p: &str) -> Result<Client> {
                 "1. developers.tiktok.com → crie um app com Login Kit (Desktop) e Content Posting API\n  \
                  2. Escopos: user.info.basic, user.info.stats, video.list, video.upload\n  \
                  3. Redirect URI: http://localhost:8723/callback/\n  \
-                 4. vf auth platform=tiktok client=<json com client_key e client_secret>"
+                 4. vf auth platform=tiktok client=<json com client_key e client_secret>\n  \
+                 (ou direto: vf auth platform=tiktok key=<client_key> secret=<client_secret>)"
             };
             anyhow::bail!(
                 "o {} ainda não tem um app autorizado nesta máquina (é uma vez só).\n  {how}\n  (ou defina {ki}/{ks})\n  passo a passo: {doc}",
@@ -253,6 +271,33 @@ fn install_client(p: &str, src: &str) -> Result<()> {
         std::fs::set_permissions(&dst, std::fs::Permissions::from_mode(0o600))?;
     }
     eprintln!("credenciais do app {} salvas em {} (pode apagar o arquivo baixado)", label(p), dst.display());
+    Ok(())
+}
+
+/// cria ~/.config/vf/<p>-client.json a partir de `key=` e `secret=` na linha de comando
+/// `vf auth platform=tiktok key=<client_key> secret=<client_secret> [redirect=<uri>]`
+fn write_client(p: &str, key: &str, secret: &str, redirect: Option<&str>) -> Result<()> {
+    let key = key.trim();
+    let secret = secret.trim();
+    if key.is_empty() || secret.is_empty() {
+        bail!("key e secret não podem ficar vazios");
+    }
+    let mut v = serde_json::Map::new();
+    // YouTube lê client_id; TikTok (e Business) leem client_key
+    v.insert(if p == "yt" { "client_id".into() } else { "client_key".into() }, key.into());
+    v.insert("client_secret".into(), secret.into());
+    if let Some(r) = redirect.map(str::trim).filter(|r| !r.is_empty()) {
+        v.insert("redirect_uri".into(), r.into());
+    }
+    let dst = cfg_dir().join(format!("{p}-client.json"));
+    std::fs::create_dir_all(dst.parent().unwrap())?;
+    std::fs::write(&dst, serde_json::to_vec_pretty(&serde_json::Value::Object(v))?)?;
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        std::fs::set_permissions(&dst, std::fs::Permissions::from_mode(0o600))?;
+    }
+    eprintln!("credenciais do app {} salvas em {}", label(p), dst.display());
     Ok(())
 }
 
@@ -356,7 +401,7 @@ pub fn run(args: &[String]) -> Result<()> {
         _ => ("login", args),
     };
     let kv = Kv::parse(rest, &[])?;
-    kv.check_known(&["platform", "platforms", "port", "client", "account", "conta", "direct", "direto"])?;
+    kv.check_known(&["platform", "platforms", "port", "client", "account", "conta", "direct", "direto", "key", "client_key", "client_id", "secret", "client_secret", "redirect", "redirect_uri"])?;
     let conta = kv.get("account").or(kv.get("conta"));
     let mut plats = kv::platforms(&kv)?;
     if plats.is_empty() {
@@ -412,6 +457,13 @@ pub fn run(args: &[String]) -> Result<()> {
             _ => {
                 if let Some(c) = kv.get("client") {
                     install_client(p, c)?;
+                }
+                let key = kv.get("key").or(kv.get("client_key")).or(kv.get("client_id"));
+                let secret = kv.get("secret").or(kv.get("client_secret"));
+                if key.is_some() || secret.is_some() {
+                    let k = key.context("diga a client key: vf auth platform=tiktok key=<client_key> secret=<client_secret>")?;
+                    let s = secret.context("diga a client secret: vf auth platform=tiktok key=<client_key> secret=<client_secret>")?;
+                    write_client(p, k, s, kv.get("redirect").or(kv.get("redirect_uri")))?;
                 }
                 login(p, conta, kv.get("port").and_then(|x| x.parse().ok()), kv.flag("direct") || kv.flag("direto"))?
             }

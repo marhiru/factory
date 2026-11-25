@@ -1,0 +1,101 @@
+{
+  "fps": 30.0,
+  "cortes": [
+    {
+      "frame": 24,
+      "t": 0.8,
+      "tipo": "dissolve 23-26"
+    },
+    {
+      "frame": 92,
+      "t": 3.066666,
+      "tipo": "seco"
+    },
+    {
+      "frame": 224,
+      "t": 7.466666,
+      "tipo": "dissolve 221-227"
+    },
+    {
+      "frame": 407,
+      "t": 13.566666,
+      "tipo": "dissolve 403-411"
+    },
+    {
+      "frame": 536,
+      "t": 17.866666,
+      "tipo": "dissolve 533-540"
+    },
+    {
+      "frame": 677,
+      "t": 22.566666,
+      "tipo": "dissolve 675-680"
+    },
+    {
+      "frame": 724,
+      "t": 24.133333,
+      "tipo": "dissolve 722-726"
+    },
+    {
+      "frame": 807,
+      "t": 26.9,
+      "tipo": "dissolve 804-811"
+    },
+    {
+      "frame": 892,
+      "t": 29.733333,
+      "tipo": "dissolve 889-896"
+    },
+    {
+      "frame": 956,
+      "t": 31.866666,
+      "tipo": "dissolve 952-960"
+    },
+    {
+      "frame": 994,
+      "t": 33.133333,
+      "tipo": "dissolve 990-998"
+    },
+    {
+      "frame": 1118,
+      "t": 37.266666,
+      "tipo": "dissolve 1115-1121"
+    },
+    {
+      "frame": 1169,
+      "t": 38.966666,
+      "tipo": "seco"
+    },
+    {
+      "frame": 1215,
+      "t": 40.5,
+      "tipo": "dissolve 1212-1218"
+    },
+    {
+      "frame": 1257,
+      "t": 41.9,
+      "tipo": "seco"
+    },
+    {
+      "frame": 1263,
+      "t": 42.1,
+      "tipo": "seco"
+    },
+    {
+      "frame": 1383,
+      "t": 46.1,
+      "tipo": "dissolve 1379-1387"
+    },
+    {
+      "frame": 1665,
+      "t": 55.5,
+      "tipo": "dissolve 1658-1672"
+    },
+    {
+      "frame": 1751,
+      "t": 58.366666,
+      "tipo": "dissolve 1749-1754"
+    }
+  ],
+  "candidatos": []
+}

@@ -37,12 +37,12 @@ perfis:
     precisa: [bun]
     render_s_por_s: 6.0          # estimativa inicial (s de render por s de vídeo no M4); a fila mede e atualiza
     leitura:
-      canal: [skills/canal/templates/cartoon-identidade.md]
+      canal: [skills/canal/templates/cartoon-identidade.md, skills/canal/escopos/cartoon.md]
       roteiro: [skills/roteiro/templates/short-historia-mecanismo.md, skills/roteiro/templates/cartoon-causa-efeito.md]
-      assets: [skills/assets/SKILL.md, skills/assets/templates/style-bible.md, skills/assets/templates/sfx-musica.md]
-      animacao: [skills/animacao/SKILL.md, skills/animacao/templates/glossario-fx.md, skills/animacao/templates/remotion-three.md]
-      edicao: [skills/edicao/SKILL.md]
-      analise: [skills/analise/SKILL.md, skills/animacao/SKILL.md]
+      assets: [skills/assets/SKILL.md, skills/assets/escopos/cartoon.md, skills/assets/templates/style-bible.md, skills/assets/templates/sfx-musica.md]
+      animacao: [skills/animacao/SKILL.md, skills/animacao/escopos/cartoon.md, skills/animacao/escopos/cartoon-3d.md, skills/animacao/templates/glossario-fx.md, skills/animacao/templates/remotion-three.md]
+      edicao: [skills/edicao/escopos/cartoon.md, skills/edicao/escopos/qa-visual.md]
+      analise: [skills/analise/SKILL.md, skills/analise/escopos/cartoon.md]
     travas:
       roteiro: [aprovacao_lote]
       animacao: [edl-check, folha-stills, camera-medida]
@@ -58,12 +58,12 @@ perfis:
     precisa: [bun]
     render_s_por_s: 0.3
     leitura:
-      canal: [skills/canal/templates/cartoon-identidade.md]
+      canal: [skills/canal/templates/cartoon-identidade.md, skills/canal/escopos/cartoon.md]
       roteiro: [skills/roteiro/templates/short-historia-mecanismo.md, skills/roteiro/templates/cartoon-causa-efeito.md]
-      assets: [skills/assets/SKILL.md, skills/assets/templates/style-bible.md, skills/assets/templates/sfx-musica.md]
-      animacao: [skills/animacao/SKILL.md, skills/animacao/templates/glossario-fx.md, skills/animacao/templates/edl.schema.md]
-      edicao: [skills/edicao/SKILL.md]
-      analise: [skills/analise/SKILL.md]
+      assets: [skills/assets/SKILL.md, skills/assets/escopos/cartoon.md, skills/assets/templates/style-bible.md, skills/assets/templates/sfx-musica.md]
+      animacao: [skills/animacao/SKILL.md, skills/animacao/escopos/cartoon.md, skills/animacao/escopos/cartoon-2d.md, skills/animacao/templates/glossario-fx.md, skills/animacao/templates/edl.schema.md]
+      edicao: [skills/edicao/escopos/cartoon.md, skills/edicao/escopos/qa-visual.md]
+      analise: [skills/analise/SKILL.md, skills/analise/escopos/cartoon.md]
     travas:
       roteiro: [aprovacao_lote]
       animacao: [edl-check, folha-stills]
@@ -81,8 +81,8 @@ perfis:
     flow_prompts: 6              # prompts de 24 imagens por vídeo (cota global: 20 prompts/dia)
     leitura:
       roteiro: [skills/roteiro/templates/yt-long-estatico.md]
-      assets: [skills/assets/templates/style-bible-tema.md, skills/assets/templates/mcp-google-flow.md, skills/assets/templates/prompt-nano-banana.md, skills/assets/templates/sfx-musica.md]
-      animacao: [skills/animacao/templates/estatico.md]
+      assets: [skills/assets/escopos/estatico.md, skills/assets/templates/style-bible-tema.md, skills/assets/templates/mcp-google-flow.md, skills/assets/templates/prompt-nano-banana.md, skills/assets/templates/sfx-musica.md]
+      animacao: [skills/animacao/escopos/estatico.md, skills/animacao/templates/estatico.md]
       edicao: [skills/edicao/templates/recorte.md]
     travas:
       roteiro: [roteiro-check, aprovacao_lote]
@@ -101,8 +101,8 @@ perfis:
     leitura:
       roteiro: [skills/roteiro/templates/short.md]
       assets: [skills/assets/templates/style-bible.md, skills/assets/templates/sfx-musica.md]
-      animacao: [skills/animacao/templates/glossario-fx.md, skills/animacao/templates/edl.schema.md]
-      edicao: [skills/edicao/SKILL.md]
+      animacao: [skills/animacao/escopos/motion.md, skills/animacao/templates/glossario-fx.md, skills/animacao/templates/edl.schema.md]
+      edicao: [skills/edicao/escopos/qa-visual.md]
     travas:
       roteiro: [aprovacao_lote]
       animacao: [edl-check]
@@ -120,8 +120,8 @@ perfis:
     leitura:
       roteiro: [skills/roteiro/templates/short.md]
       assets: [skills/assets/templates/style-bible.md, skills/assets/templates/prompt-nano-banana.md]
-      animacao: [skills/animacao/templates/ia-video.md, skills/analise/SKILL.md]
-      edicao: [skills/edicao/SKILL.md]
+      animacao: [skills/animacao/escopos/ia-video.md, skills/animacao/templates/ia-video.md, skills/analise/escopos/pessoas.md]
+      edicao: [skills/edicao/escopos/qa-visual.md]
     travas:
       roteiro: [aprovacao_lote]
       animacao: [edl-check]
@@ -153,7 +153,7 @@ perfis:
     render_s_por_s: 0.6          # por segundo de corte (download do trecho + montagem); ouvir a live é à parte
     sem_comum: [roteiro, analise]
     leitura:
-      roteiro: [skills/cortes/SKILL.md]
+      roteiro: [skills/cortes/SKILL.md, skills/cortes/escopos/como-escolher.md]
       edicao: [skills/cortes/SKILL.md]
     travas:
       roteiro: [momentos-conferidos, aprovacao_lote]
@@ -169,7 +169,7 @@ perfis:
     precisa: []
     render_s_por_s: 0.2
     leitura:
-      animacao: [skills/animacao/templates/kenburns.md]
+      animacao: [skills/animacao/escopos/fotos.md, skills/animacao/templates/kenburns.md]
     travas:
       roteiro: [aprovacao_lote]
       edicao: [vf-qa-estrito]

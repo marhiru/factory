@@ -1,5 +1,5 @@
 // Vocabulário de câmera 3D do perfil cartoon-3d, medido por fluxo óptico em dois shorts de referência
-// (ref: skills/animacao/SKILL.md#câmera-3d-transições-e-detalhamento-reverso-de-duas-referências). Funções PURAS (sem three): devolvem {pos, look, fov, roll}
+// (ref: skills/animacao/escopos/cartoon-3d.md). Funções PURAS (sem three): devolvem {pos, look, fov, roll}
 // em função de um progresso 0..1 já suavizado; a composição escolhe frames, `pos` mundo em metros, `fov` vertical em graus.
 // Mesma convenção de story.ts (Cam). Rode `node --experimental-strip-types camrig.selftest.ts` para conferir os números.
 export type V3 = [number, number, number];

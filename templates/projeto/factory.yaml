@@ -36,7 +36,7 @@ etapas:                           # pendente | em_andamento | feito | pulado
   cenarios: pendente              # plates sem personagens (public/img/plates)
   cartoes: pendente               # roteiro/planos/sNN.json (factory/scripts/planos.mjs): unidade de trabalho da esteira
   animacao: pendente              # cenas `scene` no edl.json; só "feito" com edl-check aprovado
-  iluminacao: pendente            # rig de luz por cenário + cues de destaque (skills/animacao/SKILL.md#luz-de-cenário-fx-e-shaders)
+  iluminacao: pendente            # rig de luz por cenário + cues de destaque (skills/animacao/escopos/cartoon.md#luz-de-cenário-fx-e-shaders)
   fx: pendente                    # FX de alta qualidade (shaders/pixelfx) por cartão
   edicao: pendente
   qa: pendente

@@ -1,0 +1,19 @@
+{
+ "tipo": "short",
+ "formato": "yt-short",
+ "w": 1080,
+ "h": 1920,
+ "tema": "Por que o farol gira em vez de piscar",
+ "briefing": "Short de 10 s: um faroleiro cartoon explica que a lente de Fresnel concentra a luz num feixe que gira, então o navio enxerga o farol de longe sem gastar mais lâmpada. Mundo 3D de costa ao entardecer, câmera com orbit em volta da lente e um whip para o mar, mecanismo mostrado como overlay no mundo.",
+ "termos": [
+  "farol",
+  "lente",
+  "feixe",
+  "navio"
+ ],
+ "camera_confere": true,
+ "perfil": "cartoon-3d",
+ "duracao": 10,
+ "bloqueado": null,
+ "visual_copia_esperada": false
+}

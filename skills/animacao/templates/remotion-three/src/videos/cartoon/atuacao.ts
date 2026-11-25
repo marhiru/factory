@@ -1,5 +1,5 @@
 // Atuação dos personagens 2D (expressão, gesto, caminhada) medida/lida quadro a quadro em dois shorts de referência
-// (skills/animacao/SKILL.md#atuação-dos-personagens-gesto-fluidez-e-expressão-reverso-de-duas-referências). Funções puras e determinísticas (render fora de ordem
+// (skills/animacao/escopos/cartoon.md). Funções puras e determinísticas (render fora de ordem
 // dá o mesmo quadro). As expressões usam os nomes de `Expr` do toon.ts; as marcadas "NOVA" precisam ser desenhadas
 // em FACE (ver doc, seção 3) e entram aqui como string para o desenhista cobrir.
 // Convenção: f = frames a 30 fps RELATIVOS à palavra-âncora (0 = início da palavra no words.json).

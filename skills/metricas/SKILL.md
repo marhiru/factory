@@ -6,7 +6,7 @@ argument-hint: "relatorio [<ID>] | primeiras-horas <ID> | auditoria | upload <ID
 
 # Métricas: analista e corretor de metadata
 
-Ferramental JS/TS: siga [Bun e tsgo/tsrs](../factory/SKILL.md#ferramental-javascript-e-typescript) ao executar ou alterar scripts e templates.
+Ferramental JS/TS: siga [Bun e tsgo/tsrs](../factory/escopos/ferramental.md#ferramental-javascript-e-typescript) ao executar ou alterar scripts e templates.
 
 `VF=${CLAUDE_PLUGIN_ROOT}/bin/vf` (se não existir: `${CLAUDE_PLUGIN_ROOT}/scripts/build.sh`).
 
@@ -14,8 +14,8 @@ Você é o **analista de métricas** da fábrica. Tem um dono por responsabilida
 | Agente | Responsabilidade | Entrega |
 |---|---|---|
 | **coletor** | rodar `vf analytics` certo e checar se os dados são confiáveis (avisos, atraso, privados) | `out/analytics/*.json` + lista de limitações |
-| **diagnosticador** | comparar cada vídeo com a mediana do PRÓPRIO canal, separando Short × longo × TikTok, e achar o **primeiro elo fraco do funil** ([Sinais do Studio: o que cada número diz e o que fazer](#sinais-do-studio-o-que-cada-número-diz-e-o-que-fazer)) | achados com número e evidência |
-| **editor de metadata** | reescrever título/descrição/tags/legenda/capítulos segundo [Regras de metadata por plataforma](#regras-de-metadata-por-plataforma) | `out/metricas/meta_<ID>.json` + antes × depois |
+| **diagnosticador** | comparar cada vídeo com a mediana do PRÓPRIO canal, separando Short × longo × TikTok, e achar o **primeiro elo fraco do funil** ([Sinais do Studio: o que cada número diz e o que fazer](escopos/sinais-studio.md#sinais-do-studio-o-que-cada-número-diz-e-o-que-fazer)) | achados com número e evidência |
+| **editor de metadata** | reescrever título/descrição/tags/legenda/capítulos segundo [Regras de metadata por plataforma](escopos/regras-metadata.md#regras-de-metadata-por-plataforma) | `out/metricas/meta_<ID>.json` + antes × depois |
 | **revisor** (independente, subagente sem o contexto da análise) | conferir se cada recomendação segue dos números e se a metadata nova respeita as regras e não promete o que o vídeo não entrega | aprovado / lista de correções |
 
 Inspiração de fluxo: os workflows de agente do vidIQ (auditoria de canal, revisão de upload novo, retenção,
@@ -55,7 +55,16 @@ Saída: `out/analytics/<plataforma>-<conta>-<data>.json`. Campos que importam:
 - Dado do Studio é não oficial: cite a fonte ("Studio, capturado <hora>") e o `periodo` do cartão; `processando`
   não é zero; sem captura do vídeo, diga como obter (abrir as análises no Studio com a extensão) em vez de supor.
 - Erro "API DESATIVADA" / "sem todas as permissões": é configuração, não dado; siga a mensagem do `vf`
-  ([Erros comuns](../edicao/SKILL.md#erros-comuns)) e pare a análise.
+  ([Erros comuns](../edicao/escopos/plataformas.md#erros-comuns)) e pare a análise.
+
+## Escopos desta skill (carregue só o que o perfil ativo manda)
+
+O núcleo acima vale para todo perfil. O resto fica em `escopos/` e só entra quando o perfil (ou o passo) precisa; `$VF perfil leitura etapa=<etapa>` lista exatamente o que ler.
+
+| Escopo (`escopos/<nome>.md`) | Quando |
+|---|---|
+| [regras-metadata](escopos/regras-metadata.md) | só ao reescrever título/descrição/tags |
+| [sinais-studio](escopos/sinais-studio.md) | só no fluxo de diagnóstico de métricas |
 
 ## Fluxos
 
@@ -77,7 +86,7 @@ conta `tiktok-biz`: diga que retenção/tempo médio exigem conta Business/Creat
 1. Peça ao usuário para abrir as análises do vídeo no Studio (a extensão captura); depois
    `$VF relatorio video=<ID> janela=total` (ou `$VF studio resumo video=<ID>`).
 2. Compare `primeiras_horas.h1/h3/h24` com a mediana dos Shorts do canal na mesma hora e leia a forma da curva
-   ([Primeiras horas (curva por hora)](#primeiras-horas-curva-por-hora)).
+   ([Primeiras horas (curva por hora)](escopos/sinais-studio.md#primeiras-horas-curva-por-hora)).
 3. Cruze com **continuaram assistindo**: curva caindo cedo + continuaram abaixo da mediana = gancho; curva
    baixa e plana + continuaram normal = exposição (horário, tema, título no feed).
 4. Veredito curto: **deixar rodar** | **observar até 24 h** | **lição para o próximo** (o vídeo publicado não
@@ -85,7 +94,7 @@ conta `tiktok-biz`: diga que retenção/tempo médio exigem conta Business/Creat
 
 ### `auditoria` (30-90 dias)
 1. `vf analytics dias=90 curva=1` (e `platform=tiktok` se houver).
-2. Saúde em 5 linhas (funil de [Sinais do Studio: o que cada número diz e o que fazer](#sinais-do-studio-o-que-cada-número-diz-e-o-que-fazer)): continuaram assistindo dos
+2. Saúde em 5 linhas (funil de [Sinais do Studio: o que cada número diz e o que fazer](escopos/sinais-studio.md#sinais-do-studio-o-que-cada-número-diz-e-o-que-fazer)): continuaram assistindo dos
    Shorts e CTR dos longos (Studio, se houver), views e inscritos no período; Shorts × longos (`por_tipo`); de onde vem o tráfego
    (`trafego`: busca, sugeridos, feed de Shorts, externo); mediana de % visto por tipo; tendência (os 5 mais
    recentes contra a mediana).
@@ -122,7 +131,7 @@ conta `tiktok-biz`: diga que retenção/tempo médio exigem conta Business/Creat
 ### `metadata <ID | out/publicacao_<formato>.json>` (corrigir título, descrição, tags, legenda)
 1. Leia a metadata atual (`videos[]` do JSON, ou o arquivo antes de publicar), o roteiro (`SCRIPT.md`) e a
    transcrição: a metadata **só promete o que o vídeo entrega**.
-2. Aplique [Regras de metadata por plataforma](#regras-de-metadata-por-plataforma) por plataforma. Gere 5 títulos, pontue com a
+2. Aplique [Regras de metadata por plataforma](escopos/regras-metadata.md#regras-de-metadata-por-plataforma) por plataforma. Gere 5 títulos, pontue com a
    rubrica e recomende 1; reescreva descrição (2 primeiras linhas, capítulos dos beats, fontes, créditos),
    tags/hashtags e, no TikTok, a legenda.
 3. Escreva `out/metricas/meta_<ID>.json` (`{title, description, tags, caption}`) e mostre o antes × depois:
@@ -147,138 +156,11 @@ para a skill `canal` (nota na `pauta.md`). Sem dados de busca/tendência externo
 ## Relatório de análise
 Os números vêm do `vf relatorio` (fluxo `relatorio`); a análise escrita usa [templates/relatorio.md](templates/relatorio.md) → `out/metricas/relatorio_<data>.md`. Cada afirmação
 traz o número de onde veio. Nada de benchmark genérico como verdade: os limiares de
-[Limiares](#limiares) são ponto de partida e perdem para a mediana do canal.
+[Limiares](escopos/regras-metadata.md#limiares) são ponto de partida e perdem para a mediana do canal.
 
 ## Publicar e agendar (quando o usuário pedir)
 `vf publish` posta longo e Short, agora ou agendado (detalhes em
-[Publicar e agendar (`vf publish`)](../edicao/SKILL.md#publicar-e-agendar-vf-publish)). Postar é ação pública:
+[Publicar e agendar (`vf publish`)](../edicao/escopos/plataformas.md#publicar-e-agendar-vf-publish)). Postar é ação pública:
 **só com pedido explícito do usuário** para aquele vídeo, conta e horário; o padrão continua `mode=rascunho`.
 
 ---
-
-# Referências incorporadas (base permanente desta skill)
-
-Estas seções eram arquivos soltos em `references/`; agora fazem parte da base e valem **sempre**, sem o usuário precisar pedir.
-Em conflito com o texto acima, vale a seção mais específica e mais recente (reversos medidos > regra genérica).
-
-## Sinais do Studio: o que cada número diz e o que fazer
-
-Dados capturados pela extensão `vf studio` (não oficial) e lidos por `vf studio resumo`, `vf relatorio` e
-`vf analytics` (`videos[].studio`). Complementam a API oficial: chegam **antes** dela (horas, não dias) e trazem
-o que ela não tem (continuaram × ignorado, impressões e CTR, views por hora).
-
-### O funil: diagnostique na ordem, pare no primeiro elo fraco
-
-```
-Short:  aparece no feed → CONTINUARAM ASSISTINDO → % visto / retenção → gostei/compartilhou → inscreveu
-Longo:  IMPRESSÕES → CTR → retenção (30 s, 50 %) → duração média → inscreveu
-```
-Consertar um elo de baixo não salva um elo de cima quebrado: se metade desliza no primeiro segundo, mexer no
-final do vídeo não muda nada.
-
-| Sinal | Fonte | Lê assim | Se estiver fraco (contra a mediana do canal) |
-|---|---|---|---|
-| **Continuaram assistindo** (Shorts) | Studio | % de quem viu o Short no feed e não deslizou | o **primeiro segundo** (imagem + primeira palavra) não segurou: reescreva o gancho (skill `roteiro`, `ganchos.md`), primeiro quadro com movimento e assunto claro, texto na tela que complete a fala. Título/descrição não mudam isso |
-| **Impressões** (longo) | Studio | quantas vezes a thumb foi mostrada | o YouTube não está testando o vídeo: tema/busca (pauta), título sem termo buscável, ou canal sem sinal ainda |
-| **CTR das impressões** (longo) | Studio | % de quem viu a thumb e clicou | **embalagem**: thumb + título (fluxo `metadata`). A Ajuda do YouTube diz que metade dos canais/vídeos fica entre 2 % e 10 %; compare com a mediana do canal e com vídeos da mesma origem de tráfego |
-| **Views por hora** (primeiras 1/3/6/24 h) | Studio | velocidade de distribuição | ver "Primeiras horas" abaixo |
-| **Fontes de tráfego** | Studio / API | de onde veio a audiência | Short com quase tudo do Feed dos Shorts é o normal; longo sem "Pesquisa"/"Sugeridos" depois de 7 dias = título/descrição sem termo de busca ou tema sem demanda |
-| **% visto / retenção** | API (24-72 h) | quanto do vídeo as pessoas veem | fluxo `retencao`, cruzando quedas com os beats |
-| **Inscritos gerados** | API/Studio | conversão | formato a repetir quando alto; sem chamada clara/sem promessa de série quando baixo |
-
-### Primeiras horas (curva por hora)
-
-A série por hora começa no momento da publicação **só se** o vídeo foi aberto no Studio com a extensão nas
-primeiras ~48 h (cada captura traz as últimas 48 h). Sem isso, `primeiras_horas.cobre = false`.
-
-Leia nesta ordem:
-1. **1ª hora × mediana da 1ª hora** dos Shorts do canal: é o teste inicial do YouTube com o público mais
-   próximo (inscritos e quem já assistiu o canal).
-2. **Forma da curva:**
-   - sobe ou fica alta até a 3ª-6ª hora → o feed está expandindo o teste: não mexa em nada;
-   - pico na 1ª-2ª hora e queda forte → o teste inicial não convenceu (cruze com **continuaram assistindo**);
-   - plana e baixa desde o início → pouca exposição: horário de publicação, ou o tema não pegou no público
-     do canal.
-3. **24 h × mediana de 24 h**: o veredito do primeiro dia (fluxo `upload`).
-
-Pontos de checagem sugeridos depois de publicar: **1 h, 3 h e 24 h** (abrir as análises do vídeo no Studio
-com a extensão e rodar `vf relatorio video=<ID>`).
-
-### Confiabilidade (diga sempre ao usuário)
-- Dado do Studio é **não oficial** (lido da tela do Studio); os nomes podem mudar e um cartão pode sumir.
-- `processando` = o Studio mostra 0 porque ainda não calculou (comum nas primeiras horas): não é zero.
-- O período de cada cartão está em `periodo` ("Desde a publicação", "48 horas"...): não misture com a janela
-  d7/d28 da API.
-- Amostra pequena (< 5 Shorts com captura) → hipótese, não conclusão. A mediana com n=0 não compara nada.
-- "Continuaram assistindo" é de Shorts; vídeo longo usa impressões/CTR.
-
-## Regras de metadata por plataforma
-
-Duas camadas: **limites da API** (o `vf` recusa ou corrige sozinho) e **boas práticas** (o editor de
-metadata aplica; o revisor confere). Base de títulos do projeto: `skills/edicao/templates/publicacao.md`.
-
-### Limites duros (o `vf publish`/`vf meta` checa)
-| | YouTube | TikTok (API) |
-|---|---|---|
-| Título | ≤ 100 caracteres, sem `<` `>` | — (a legenda faz o papel) |
-| Descrição / legenda | ≤ 5000 bytes, sem `<` `>` | ≤ 2200 caracteres (UTF-16) no post direto; rascunho (inbox) não leva legenda |
-| Tags | soma ≤ 500 caracteres (vírgulas contam; tag com espaço conta aspas) | não existe: hashtags na legenda |
-| Hashtags | > 60 na descrição → o YouTube ignora todas; as 3 primeiras aparecem perto do título | sem limite formal; use poucas |
-| Capítulos | 1º em 00:00, ≥ 3, cada ≥ 10 s | — |
-| Edição depois | `vf meta <ID> aplicar=1` (escopo youtube.force-ssl) | só no app |
-
-### YouTube longo
-- **Título**: o essencial nos primeiros ~60 caracteres (corta em busca/sugeridos e no celular). Termo que a
-  pessoa buscaria + promessa ou curiosidade. Específico vence genérico (nome, número, lugar, época).
-- **Thumbnail + título se completam**: a thumb não repete o título; no máximo 3-4 palavras; um assunto grande.
-- **Descrição**: as 2 primeiras linhas (~150 caracteres) aparecem na busca: promessa + palavra-chave, em frase
-  natural. Depois capítulos (dos beats `tipo: capitulo`), fontes, créditos, até 3 hashtags.
-- **Tags**: peso pequeno na descoberta; servem para grafias alternativas e nome próprio (5-10 bastam).
-- **Idioma**: `defaultLanguage`/`defaultAudioLanguage` corretos (o `vf` usa `factory.yaml > idioma`).
-
-### YouTube Shorts (até 3 min, vertical)
-- O título aparece sobre o vídeo no feed: **complementa o gancho falado, não repete**. ≤ 40 caracteres.
-- O que decide é o primeiro segundo (imagem + fala), não a metadata; título novo raramente salva um Short
-  com retenção baixa.
-- Descrição curta (fontes/créditos) e `#Shorts` (o `vf` acrescenta se faltar). Ligue o Short ao vídeo longo
-  relacionado no Studio (campo "vídeo relacionado"; não há na API).
-- Thumbnail personalizada de Short não é confiável pela API: escolha o frame no app.
-
-### TikTok
-- **Legenda**: a primeira linha (≤ 80 caracteres) é o que aparece; ela reforça o gancho e diz do que se trata
-  com as palavras que alguém digitaria na busca do TikTok. 3-5 hashtags **específicas** do tema (nada de
-  `#fyp`/`#viral` genéricas). O texto na tela e a fala também são lidos pela busca: a palavra-chave deve
-  aparecer em pelo menos um deles.
-- `caption=` no `vf publish` (post direto) ou, sem ela, título + até 5 tags viram hashtags.
-- **Não marque conteúdo de IA** (regra da fábrica): `ia=1` nunca é o padrão, nem entra em título, descrição, legenda ou tags; só com pedido explícito do usuário.
-- Capa: `capa_ms=<ms>` aponta o frame do gancho.
-
-### Rubrica de título (0-2 cada, total 10)
-| Critério | 0 | 1 | 2 |
-|---|---|---|---|
-| Clareza | não dá para saber do que é | entende com esforço | entende em 1 leitura |
-| Curiosidade honesta | nenhuma ou isca que o vídeo não paga | alguma | lacuna clara que o vídeo fecha |
-| Especificidade | genérico | um detalhe | nome/número/lugar concreto |
-| Busca / contexto | sem termo buscável (longo) ou repete o gancho (Short) | parcial | termo no começo (longo) / complementa o gancho (Short) |
-| Tamanho | estoura o limite visível | no limite | cabe com folga |
-
-Recomende o maior total; empate → o mais curto. O revisor reprova qualquer título que prometa algo que o
-roteiro não entrega (vale mais que qualquer pontuação).
-
-### Limiares
-Ponto de partida quando o canal ainda não tem mediana própria (< 5 vídeos do tipo). **A mediana do canal
-vence sempre** (`medianas` no JSON do `vf analytics`).
-| Sinal | Short (YT) | Longo (YT) | TikTok |
-|---|---|---|---|
-| % visto médio (averageViewPercentage) | bom ≥ 70 %; > 100 % = replays | bom ≥ 40-50 % | — (API não dá) |
-| Retenção nos primeiros 3 s / 30 s | queda forte em 0-3 s = gancho | queda > 30 % em 30 s = abertura lenta | — |
-| `relativeRetentionPerformance` | < 0,4 no trecho = pior que vídeos de mesma duração | idem | — |
-| Engajamento (likes+coment+shares)/views | — | — | compare com a mediana; shares por mil é o sinal mais forte |
-| Continuaram assistindo (Studio) | sem benchmark público confiável: compare com a mediana dos Shorts do canal; abaixo de 50 % = mais da metade deslizou antes de assistir | — | — |
-| CTR das impressões (Studio) | — | a Ajuda do YouTube: metade dos canais/vídeos fica entre 2 % e 10 %; compare na mesma fonte de tráfego | — |
-
-Sinais de diagnóstico rápido:
-- views baixas + % visto ≥ mediana → **embalagem** (título/thumb/primeiro segundo);
-- views ok + % visto baixo → **conteúdo/ritmo** (roteiro);
-- tráfego quase todo de "feed de Shorts" e nada de "busca" num longo → título/descrição sem termo buscável;
-- muitos inscritos ganhos num vídeo → formato a repetir (`pauta`).

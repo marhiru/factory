@@ -55,6 +55,10 @@ pub struct QaSpec {
     pub max_voice_gap_s: f64,
     /// a mesma imagem não pode voltar antes disso (s); 0 desliga
     pub repeat_window_s: f64,
+    /// a primeira mudança visual forte (overlay, corte ou movimento) precisa vir até aqui (s); 0 desliga.
+    /// Frame 0 parado = o espectador vê um cenário genérico enquanto decide se desliza.
+    #[serde(default)]
+    pub first_change_s: f64,
 }
 
 impl Default for QaSpec {
@@ -70,6 +74,7 @@ impl Default for QaSpec {
             max_silence_s: 1.0,
             max_voice_gap_s: 1.5,
             repeat_window_s: 0.0,
+            first_change_s: 0.0,
         }
     }
 }

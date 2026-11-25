@@ -9,7 +9,7 @@ Plugin do Claude Code para uma fábrica de vídeo com IA: **YouTube longo, YouTu
 
 ## Ferramental
 
-JavaScript/TypeScript usa **Bun** para execução, dependências e CLIs. TypeScript usa **tsgo ou tsrs**; o template Remotion inclui tsgo (`bun run --bun typecheck`). Instruções: [ferramental](skills/factory/SKILL.md#ferramental-javascript-e-typescript).
+JavaScript/TypeScript usa **Bun** para execução, dependências e CLIs. TypeScript usa **tsgo ou tsrs**; o template Remotion inclui tsgo (`bun run --bun typecheck`). Instruções: [ferramental](skills/factory/escopos/ferramental.md#ferramental-javascript-e-typescript).
 
 ## Instalar
 
@@ -32,7 +32,7 @@ Depois, na sessão: `/video-factory:factory novo meu-video --formato yt-short,ti
 ```bash
 mkdir meu-video && cd meu-video
 vf init type="short" platform="yt,tiktok"   # short | long | "short,long"
-vf auth platform="yt,tiktok"                # opcional: rascunho/postagem/agenda + analíticos (credenciais: skills/edicao/SKILL.md#plataformas-autorização-publicação-agenda-e-analíticos)
+vf auth platform="yt,tiktok"                # opcional: rascunho/postagem/agenda + analíticos (credenciais: skills/edicao/escopos/plataformas.md#plataformas-autorização-publicação-agenda-e-analíticos)
 claude                                      # as skills já estão em .claude/skills; peça o vídeo
 vf init skills                              # depois de atualizar a fábrica: recopia as skills no projeto
 ```
@@ -84,7 +84,7 @@ tests/synthetic.sh               # teste de integração (cortes em frames conhe
 
 ### Publicar, agendar, corrigir metadata e analisar
 
-O padrão de `vf publish` é **rascunho**. Postar ou agendar só quando você pedir. Credenciais, limites e erros comuns: [Plataformas: autorização, publicação, agenda e analíticos](skills/edicao/SKILL.md#plataformas-autorização-publicação-agenda-e-analíticos).
+O padrão de `vf publish` é **rascunho**. Postar ou agendar só quando você pedir. Credenciais, limites e erros comuns: [Plataformas: autorização, publicação, agenda e analíticos](skills/edicao/escopos/plataformas.md#plataformas-autorização-publicação-agenda-e-analíticos).
 
 **Autorizar contas** (uma vez por conta)
 ```bash
@@ -178,10 +178,10 @@ Cada relatório sai em `out/relatorios/` como `.md`, `.json` e `.html` (página 
 | ordem | `ordenar=views\|intencionais\|retencao\|avd\|pct\|horas\|inscritos\|likes\|comentarios\|shares\|engajamento\|publicado` · `ordem=desc\|asc` · `limite=N` · `max=200` (uploads lidos) |
 
 Limites do que a API entrega, avisados no próprio relatório:
-- **"Continuaram assistindo"** (Shorts: assistiram × deslizaram) não existe na API pública; o Studio calcula com dados internos do feed. Aparece como "—", a não ser quando há dados capturados pela extensão do Chrome `vf studio` (entram sozinhos, junto com impressões, CTR e a curva das primeiras horas; `studio=0` desliga) (não oficial; ver [YouTube Studio: extensão do Chrome (`vf studio`, não oficial)](skills/edicao/SKILL.md#youtube-studio-extensão-do-chrome-vf-studio-não-oficial)).
+- **"Continuaram assistindo"** (Shorts: assistiram × deslizaram) não existe na API pública; o Studio calcula com dados internos do feed. Aparece como "—", a não ser quando há dados capturados pela extensão do Chrome `vf studio` (entram sozinhos, junto com impressões, CTR e a curva das primeiras horas; `studio=0` desliga) (não oficial; ver [YouTube Studio: extensão do Chrome (`vf studio`, não oficial)](skills/edicao/escopos/plataformas.md#youtube-studio-extensão-do-chrome-vf-studio-não-oficial)).
 - A janela `dN` é por dia (a Analytics não tem hora): `d1` = dia da publicação. Vídeo mais novo que a janela sai "parcial" e fica fora da mediana.
 - A Analytics atrasa 24-72 h. Até lá, visualizações, gostei e comentários vêm em tempo real da Data API e o resto fica "—".
-- **TikTok**: visualizações, curtidas, comentários, compartilhamentos, duração e engajamento pela API normal. Tempo médio, **retenção média**, "assistiram até o fim", alcance e curva de retenção só com uma conta **TikTok Business** (Business ou Creator) autorizada em `vf auth platform=tiktok-biz` (experimental, ver [TikTok Business: retenção (experimental)](skills/edicao/SKILL.md#tiktok-business-retenção-experimental)).
+- **TikTok**: visualizações, curtidas, comentários, compartilhamentos, duração e engajamento pela API normal. Tempo médio, **retenção média**, "assistiram até o fim", alcance e curva de retenção só com uma conta **TikTok Business** (Business ou Creator) autorizada em `vf auth platform=tiktok-biz` (experimental, ver [TikTok Business: retenção (experimental)](skills/edicao/escopos/plataformas.md#tiktok-business-retenção-experimental)).
 
 **Skill `metricas`** (na sessão do Claude): `/video-factory:metricas relatorio [<ID>] | auditoria | upload <ID> | retencao <ID> | metadata <ID> | comentarios <ID> | pauta`. No fluxo `relatorio`, ela gera o relatório com `vf relatorio`, comenta os números e, se você pedir, publica o HTML como página privada para compartilhar. Ela roda o `vf analytics`, compara cada vídeo com a mediana do próprio canal e cruza as quedas de retenção com o roteiro (`skills/metricas/scripts/cruzar.py`). Também sugere título, descrição, tags e legenda com antes × depois, e só aplica com `vf meta aplicar=1` depois do seu OK.
 

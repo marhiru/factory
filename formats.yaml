@@ -52,6 +52,7 @@ yt-short:
     max_bitrate_mbps: 24           # 1440x2560 h264 crf 16 fica em ~10-18 Mb/s
     audio_start_s: 0.2
     hook_s: 2
+    first_change_s: 0.5            # abertura parada: 1ª mudança forte até aqui (amostra: 8 de 10 vídeos < 0,1 s; parados: 2,7 s e 5 s)
     max_silence_s: 0.6
     max_voice_gap_s: 1.0
     repeat_window_s: 0

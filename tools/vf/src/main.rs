@@ -343,7 +343,7 @@ enum Cmd {
         #[arg(trailing_var_arg = true, allow_hyphen_values = true, value_name = "ARGS")]
         args: Vec<String>,
     },
-    /// Contas nas plataformas (OAuth, várias por plataforma): vf auth platform=yt [account=<apelido>] [client=<json baixado>] | vf auth status | vf auth use platform=yt account=<apelido> | vf auth logout platform=yt account=<apelido>
+    /// Contas nas plataformas (OAuth, várias por plataforma): vf auth platform=yt [account=<apelido>] [client=<json baixado>] | vf auth platform=tiktok key=<client_key> secret=<client_secret> | vf auth status | vf auth use platform=yt account=<apelido> | vf auth logout platform=yt account=<apelido>
     Auth {
         #[arg(trailing_var_arg = true, allow_hyphen_values = true, value_name = "CHAVE=VALOR")]
         args: Vec<String>,

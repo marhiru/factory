@@ -6,7 +6,7 @@ argument-hint: "novo <nome> [--formato yt-short,...] [--perfil <perfil>] | lote 
 
 # Video Factory — skill principal
 
-Ferramental JS/TS: siga [Bun e tsgo/tsrs](#ferramental-javascript-e-typescript) ao executar ou alterar scripts e templates.
+Ferramental JS/TS: siga [Bun e tsgo/tsrs](escopos/ferramental.md#ferramental-javascript-e-typescript) ao executar ou alterar scripts e templates.
 
 Você é o diretor de produção. Esta skill abre o projeto, decide qual skill de etapa usar e mantém `factory.yaml` em dia. As etapas vivem em skills irmãs do plugin, e você as carrega quando chegar a vez delas:
 
@@ -29,11 +29,6 @@ Você é o diretor de produção. Esta skill abre o projeto, decide qual skill d
 
 Caminhos do plugin: `${CLAUDE_PLUGIN_ROOT}` (no shell, use o valor absoluto). A CLI fica em `VF=${CLAUDE_PLUGIN_ROOT}/bin/vf`. Se ela não existir, compile com `${CLAUDE_PLUGIN_ROOT}/scripts/build.sh` (precisa de Rust/cargo). Para usar fora do plugin (terminal do usuário), `${CLAUDE_PLUGIN_ROOT}/scripts/install.sh` põe `vf`, `vf-mygo`, `vf-novo` e `vf-render-hf` no PATH (`~/.local/bin`). Rode `$VF doctor` uma vez por sessão para checar ffmpeg, whisper-cli, yt-dlp e Bun.
 
-## Conceitos cartoon distribuídos por etapa
-O conteúdo de `cartoon-3d-short` foi integrado às skills da fábrica: análise de look (`analise`), história de causa/efeito (`roteiro`), desenho e som procedural (`assets`), cartoon 2D e cards em mundo 3D (`animacao`), revisão/render/QA (`edicao`) e identidade de canal (`canal`). Cada skill aponta para a referência de sua etapa; não depende de uma skill externa instalada.
-
-O template local é uma demonstração técnica da ponte: reutilize o motor e crie história, layout, elenco e tempos próprios. As preferências daquele exemplo (inglês, ausência de legendas, ganho de música e modelo de revisão) não substituem o `factory.yaml` nem pedidos do usuário. Origem e licença: `skills/animacao/templates/remotion-three/ORIGEM.md`.
-
 ## Entrada pelo terminal: `vf init` (fluxo do usuário)
 
 O usuário pode começar sem a sessão: dentro da pasta do projeto,
@@ -52,6 +47,15 @@ claude                                         # e pede o vídeo; esta skill ass
   de copiar) e cria um `CLAUDE.md` curto.
 - Se o projeto já tem `factory.yaml`, siga direto para `continuar`. Plataforma sem `vf auth` não bloqueia
   nada: só o rascunho e os analíticos ficam indisponíveis (`vf auth status`).
+
+## Escopos desta skill (carregue só o que o perfil ativo manda)
+
+O núcleo acima vale para todo perfil. O resto fica em `escopos/` e só entra quando o perfil (ou o passo) precisa; `$VF perfil leitura etapa=<etapa>` lista exatamente o que ler.
+
+| Escopo (`escopos/<nome>.md`) | Quando |
+|---|---|
+| [cartoon](escopos/cartoon.md) | perfis `cartoon-3d` e `cartoon-2d` |
+| [ferramental](escopos/ferramental.md) | só ao executar/alterar scripts JS/TS (Bun, tsgo) |
 
 ## Comandos
 
@@ -107,6 +111,8 @@ Para shorts com 12+ planos, vídeos longos, ou vários vídeos na semana, produz
 Referências de vocabulário para os briefings: `skills/animacao/templates/glossario-fx.md` e `skills/roteiro/templates/glossario-roteiro.md`.
 
 ## Perfis (fonte: `${CLAUDE_PLUGIN_ROOT}/perfis.yaml`, ou `$VF perfil`)
+
+**Escopos de contexto:** cada skill tem o núcleo no `SKILL.md` (vale para todo perfil) e o resto em `skills/<skill>/escopos/<escopo>.md` (`cartoon`, `cartoon-3d`, `cartoon-2d`, `estatico`, `motion`, `ia-video`, `fotos`, `qa-visual`, `plataformas`, `reverso`...). O perfil ativo decide quais escopos entram: leia **só** o que `$VF perfil leitura etapa=<etapa>` listar, nunca escopos de outros perfis (evita estourar o contexto). Escopos sob demanda (`plataformas`, `reverso`, `pessoas`, `animado`, `origem`, `sinais-studio`, `regras-metadata`, `ferramental`) são lidos só no passo que os pede.
 O perfil decide motor, renderer, template de roteiro, **leituras obrigatórias por etapa** e **travas por etapa**.
 Ninguém precisa pedir "faz em cartoon 2D com luz e QA visual": o perfil já carrega tudo. Trocar = uma palavra.
 
@@ -149,8 +155,12 @@ Comparação e limites na skill `animacao`. Um motor novo só precisa ler o `edl
 3b. **Cota do Google Flow** (motor `estatico`): 20 prompts/dia, **sempre 24 imagens por prompt** (480/dia). Controle global em `~/.cache/vf/flow-cota.json` pelo `flow-lotes.mjs`. Cota esgotada = `etapas.assets: aguardando_cota` + data de retomada em `notas`, e pare. O `continuar` retoma no outro dia.
 4. **Ao fim de cada etapa**: atualize `etapas.<etapa>` em `factory.yaml`, salve tudo em disco, **faça um commit no repositório do projeto** (`git add -A && git commit -m "<etapa>: <o que ficou pronto>"`; o `.gitignore` do projeto já deixa de fora renders e node_modules) e diga numa linha o que ficou pronto.
 5. **Multi-formato**: um roteiro só por formato principal. Shorts e TikTok podem dividir o mesmo vídeo vertical, mas exporte e rode o QA por formato (safe zones e durações diferem). Um yt-long nunca vira short por reenquadramento cego: use `recorte`.
-6b. **Publicação/analíticos**: com `plataformas` e `vf auth` feitos, pergunte uma vez **como** subir: rascunho (padrão), postar agora ou agendar (data/hora), e em qual conta (`vf publish`, ver `skills/edicao/SKILL.md#plataformas-autorização-publicação-agenda-e-analíticos`). Postar ou agendar só com resposta explícita do usuário. **Nenhum vídeo é marcado como "conteúdo de IA"**: o `vf publish` manda `containsSyntheticMedia`/`is_aigc` = false, e título, descrição, legenda e tags não dizem "feito com IA"; marcar só se o usuário pedir explicitamente (`ia=1`). Antes de subir, a skill `metricas` (fluxo `metadata`) pode revisar título/descrição/tags. Depois de publicado, a skill `metricas` (fluxos `upload` e `retencao`) alimenta `analiticos`, o próximo roteiro e a pauta do canal.
+6b. **Publicação/analíticos**: com `plataformas` e `vf auth` feitos, pergunte uma vez **como** subir: rascunho (padrão), postar agora ou agendar (data/hora), e em qual conta (`vf publish`, ver `skills/edicao/escopos/plataformas.md#plataformas-autorização-publicação-agenda-e-analíticos`). Postar ou agendar só com resposta explícita do usuário. **Nenhum vídeo é marcado como "conteúdo de IA"**: o `vf publish` manda `containsSyntheticMedia`/`is_aigc` = false, e título, descrição, legenda e tags não dizem "feito com IA"; marcar só se o usuário pedir explicitamente (`ia=1`). Antes de subir, a skill `metricas` (fluxo `metadata`) pode revisar título/descrição/tags. Depois de publicado, a skill `metricas` (fluxos `upload` e `retencao`) alimenta `analiticos`, o próximo roteiro e a pauta do canal.
 6. **Entrega**: só com `edl-check` aprovado e `vf qa` (estrito, o padrão) saindo com código 0. WARN também reprova; a única saída é uma `qa_excecoes` com motivo concreto. Registre em `entregas` o arquivo e o resultado do QA, e entregue o caminho absoluto do MP4 junto do resumo do QA.
+
+## Revisão de falhas e melhoria contínua
+
+Para os canais `history-in-minutes` e `principal`, siga [a revisão de implementações](escopos/revisao-implementacoes.md) em qualquer etapa. Registre cada falha ou perda observada, confirme o impacto e envie para a revisão do Diretor principal. O Diretor mantém a prevenção verificável nesta skill e alinha a checagem na etapa que a executa.
 
 ## MCP
 O plugin declara o servidor MCP `google-flow` (Google Flow / Nano Banana, `.mcp.json`). Instalação, login e loop de geração: `skills/assets/templates/mcp-google-flow.md`. Se as ferramentas `flow_*` não estiverem disponíveis, peça ao usuário para rodar o login (`! bunx --bun @park-sang-gwon/google-flow-mcp@0.3.1 doctor`) e recarregar a sessão. Não troque para outro gerador sem perguntar.
@@ -175,25 +185,11 @@ O plugin declara o servidor MCP `google-flow` (Google Flow / Nano Banana, `.mcp.
 ## QA visual por etapa
 
 Para vídeos animados com personagens/props ou composição 3D, conduza as revisões de
-[QA visual](../edicao/SKILL.md#qa-visual-em-cinco-etapas--luz-e-fx): modelagem, animação/contato, posicionamento,
+[QA visual](../edicao/escopos/qa-visual.md#qa-visual-em-cinco-etapas--luz-e-fx): modelagem, animação/contato, posicionamento,
 identidade estável após correções (3b), integridade dos assets, câmera e luz/FX (6). Inicie-as na produção e consolide a evidência antes da entrega.
 Mantenha seus estados separados do QA técnico: ausência de preto/freeze não aprova contato,
 modelo ou enquadramento. Retome defeitos concretos sem exigir nova aprovação do usuário.
 
+Para personagens em mundo 3D, a revisão deve anexar o teste de limites dos cartões de assets, a regressão de contatos de todos os quadros e sequências antes/depois das ações com roupa, apoio e interação. Execute-os nas skills `assets` e `animacao`; os verificadores precisam reprovar um caso anterior conhecido e passar após a correção. Registre limites da geometria de colisão: zero violações numéricas não substitui a leitura do movimento. Reabra animação, edição e QA quando o usuário apontar atravessamento ou recorte no export aprovado. Antes de retomar, confira se os caminhos de `leitura` existem e alinhe leituras e travas do projeto com `vf perfil leitura` e `vf perfil travas`, preservando `custom`. Só conclua a entrega após repetir a revisão visual e técnica no novo export.
+
 ---
-
-# Referências incorporadas (base permanente desta skill)
-
-Estas seções eram arquivos soltos em `references/`; agora fazem parte da base e valem **sempre**, sem o usuário precisar pedir.
-Em conflito com o texto acima, vale a seção mais específica e mais recente (reversos medidos > regra genérica).
-
-## Ferramental JavaScript e TypeScript
-
-- Use **Bun** para executar JavaScript/TypeScript (`bun arquivo.mjs`, `bun arquivo.ts`), instalar dependências (`bun install`, `bun add`, `bun add -d`) e executar scripts (`bun run --bun <script>`).
-- Para CLIs já instaladas no projeto, use `bun run --bun <binário> ...`: se faltar a dependência, instale-a explicitamente. Para executar um pacote externo, use `bunx --bun <pacote> ...`.
-- Para checar/compilar TypeScript, use **tsgo ou tsrs**. O template da fábrica escolhe **tsgo**, fornecido por `@typescript/native-preview`, com `bun run --bun typecheck` → `tsgo --noEmit`. Se o projeto já usa tsrs, preserve essa escolha e suas opções documentadas; não suponha que suas flags sejam iguais às do tsgo.
-- Bun executa TypeScript, mas não verifica tipos. Rode o checker antes de aceitar mudanças em código TS/TSX.
-- Preserve os imports `node:fs`, `node:path` etc.: são APIs compatíveis com Bun. Uma dependência transitiva de Node/TypeScript não muda o ferramental do projeto.
-- Preserve `bun.lock` gerado pela instalação. Não gere lockfiles de outros gerenciadores.
-
-Referências para manutenção: [Bun run](https://bun.sh/docs/runtime), [bunx](https://bun.sh/docs/pm/bunx), [tsgo](https://github.com/microsoft/typescript-go).

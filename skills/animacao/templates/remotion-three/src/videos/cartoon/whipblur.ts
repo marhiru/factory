@@ -1,7 +1,7 @@
 // Borrão direcional de whip (câmera que esconde o corte). Passe de CONVOLUÇÃO, vai depois do lens e antes do bloom:
 // ink → lens pre → lens main → WHIP → bloom → tone → grade. `len` em px a 1080x1920 (escala por altura/1920), `ang` em rad
 // (0 = horizontal). 24 taps fixos, kernel caixa simétrico (obturador largo: 360-720° nos shorts de referência; estimativa
-// visual, ver skills/animacao/SKILL.md#câmera-3d-transições-e-detalhamento-reverso-de-duas-referências). Sem ruído por pixel: nenhum tremor entre frames. len < 0,5 = desligado.
+// visual, ver skills/animacao/escopos/cartoon-3d.md). Sem ruído por pixel: nenhum tremor entre frames. len < 0,5 = desligado.
 // Bônus `zoom` (0..1): componente radial (whip com zoom, atravessar a moldura), borrão cresce com a distância ao centro.
 import { Effect, EffectAttribute, BlendFunction } from "postprocessing";
 import { Uniform } from "three";

@@ -406,7 +406,7 @@ pub fn ouvir(o: &OuvirOpts) -> Result<()> {
     }
     std::fs::write(destino.join("resumo.md"), r.join("\n") + "\n")?;
     println!("\nPronto: {}", destino.display());
-    println!("Agora leia resumo.md e cada arquivo de janelas/, e escreva momentos.json (skills/cortes/SKILL.md#como-escolher-os-momentos).");
+    println!("Agora leia resumo.md e cada arquivo de janelas/, e escreva momentos.json (skills/cortes/escopos/como-escolher.md#como-escolher-os-momentos).");
     let gasto = tempos.get("baixar_audio") + tempos.get("ouvir");
     println!("Baixar e ouvir levou {} ({:.0} vezes mais rápido que assistir)", duracao_falada(gasto), len / gasto.max(1.0));
     Ok(())

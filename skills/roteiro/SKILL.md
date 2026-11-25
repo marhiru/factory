@@ -14,7 +14,7 @@ long) já decidiu. A etapa só vira `feito` com as travas de `$VF perfil travas 
 (fora de uma pasta com `factory.yaml`), use `$VF perfil leitura etapa=roteiro perfil=<perfil do canal ou padrão>`.
 
 
-Ferramental JS/TS: siga [Bun e tsgo/tsrs](../factory/SKILL.md#ferramental-javascript-e-typescript) ao executar ou alterar scripts e templates.
+Ferramental JS/TS: siga [Bun e tsgo/tsrs](../factory/escopos/ferramental.md#ferramental-javascript-e-typescript) ao executar ou alterar scripts e templates.
 
 Entrada: tema, formato principal (`factory.yaml`) e, se houver, a análise de referência (`ref/*/analysis.md`).
 Saídas, sempre as três:
@@ -46,6 +46,7 @@ O template vem de `factory.yaml > roteiro_template` (do perfil ou do `custom:` d
 5. **Conte as palavras** e divida pelo `wpm_alvo` do `factory.yaml` (Shorts/TikTok: 3,7 palavras/s; longo: ~160 wpm). Ajuste até caber na faixa do formato (`$VF formats`).
 6. Escreva números por extenso **só** no `roteiro.txt` que vai para a voz ("mil oitocentos e oitenta e nove"). No `SCRIPT.md` e em `texto_tela`, use algarismos.
 7. **Trava do longo:** `bun ${CLAUDE_PLUGIN_ROOT}/skills/roteiro/scripts/roteiro-check.mjs roteiro/beats.json` precisa sair 0 (gancho sem preparação, promessa e loop até 0:40, re-hooks, capítulos fechando com loop, payoff, fecho, densidade de visuais). Para um piloto de 2-4 min, use `--piloto`. Se reprovar, reescreva: o usuário só vê roteiro aprovado na trava.
+7b. **Trava do Short:** `bun ${CLAUDE_PLUGIN_ROOT}/skills/roteiro/scripts/roteiro-check-short.mjs roteiro/beats.json` (também depois do `vf align`). Só erros de estrutura reprovam; os avisos são hipóteses (o Brasil estourou com 8) e viram lista de testes A/B. Confere 1ª frase (≤ 14 palavras, número/consequência, sem data+cena), frame 0 (`visual` com ação, `texto_tela`), costura do beat 2 (não descrever, imagem nova), ritmo/duração, fecho (pergunta de dois lados, CTA ≥ 2 s, callback do gancho). Regressão: `tests/roteiro-short/run.sh`.
 8. **Aprovação.** Em lote (padrão, `vf lote`): grave o roteiro e marque `etapas.roteiro: feito`; a aprovação vem da página do lote (`aprovacao_roteiro` é marcado pelo `vf lote aprovar`). Vídeo avulso: mostre promessa, roteiro e duração estimada e **pare para aprovação**; ao aprovar, marque `aprovacao_roteiro: feito`.
 
 ## Depois da voz

@@ -48,7 +48,7 @@ Regra: **o vídeo nunca quebra**. Cartão sem cena do passe atual usa a do passe
 ## 3b. Um agente por responsabilidade de qualidade
 
 Cada ponto de qualidade tem dono. Quem faz não aprova; o revisor confere pela etapa indicada do
-[QA visual](../../edicao/SKILL.md#qa-visual-em-cinco-etapas--luz-e-fx).
+[QA visual](../../edicao/escopos/qa-visual.md#qa-visual-em-cinco-etapas--luz-e-fx).
 
 | Responsabilidade | Agente dono | Regra | Etapa do QA |
 |---|---|---|---|
@@ -70,7 +70,7 @@ Briefings específicos (acrescente ao padrão abaixo):
   ease in-out). Mudando o ângulo no mesmo lugar: dissolve de 0,2-0,3 s com a câmera andando no mesmo sentido,
   chicote, atravessar porta ou cortina de poeira. Corte seco em no máximo 25 % das transições. Corte só onde muda lugar, tempo ou assunto. Escreva só
   `camera` nos cartões e a lista de junções em `notas`."
-- **iluminador:** "Leia `${PLUGIN}/skills/animacao/SKILL.md#luz-de-cenário-fx-e-shaders` (inclui as receitas medidas).
+- **iluminador:** "Leia `${PLUGIN}/skills/animacao/escopos/cartoon.md#luz-de-cenário-fx-e-shaders` (inclui as receitas medidas).
   Escreva primeiro o arco de temperatura por ato; depois o rig de cada cenário (chave, preenchimento, rim,
   práticos, ar), presos ao mundo e iguais em todos os ângulos; depois os cues `luz:` por cartão, cada um numa
   palavra, com ênfase quente sobre ambiente frio. Noite com luma ≥ 0,26. Entregue stills

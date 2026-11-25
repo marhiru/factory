@@ -1,0 +1,4126 @@
+{
+  "faixa": [
+    0.69,
+    0.72
+  ],
+  "roi": {
+    "x": 0,
+    "y": 1324,
+    "w": 1080,
+    "h": 58
+  },
+  "trocas_por_min": 188.8,
+  "lead_mediano_s": 0.45,
+  "palavras_por_grupo": 3.3,
+  "grupos": [
+    {
+      "de": 0,
+      "ate": 3,
+      "t0": 0.0,
+      "t1": 0.133333,
+      "palavras": "He put",
+      "lead_s": -0.02
+    },
+    {
+      "de": 4,
+      "ate": 9,
+      "t0": 0.133333,
+      "t1": 0.333333,
+      "palavras": "He put a",
+      "lead_s": 0.113
+    },
+    {
+      "de": 10,
+      "ate": 20,
+      "t0": 0.333333,
+      "t1": 0.7,
+      "palavras": "He put a bronze",
+      "lead_s": 0.313
+    },
+    {
+      "de": 21,
+      "ate": 21,
+      "t0": 0.7,
+      "t1": 0.733333,
+      "palavras": "put a bronze",
+      "lead_s": 0.57
+    },
+    {
+      "de": 22,
+      "ate": 22,
+      "t0": 0.733333,
+      "t1": 0.766666,
+      "palavras": "a bronze",
+      "lead_s": 0.413
+    },
+    {
+      "de": 23,
+      "ate": 25,
+      "t0": 0.766666,
+      "t1": 0.866666,
+      "palavras": "a bronze ball",
+      "lead_s": 0.447
+    },
+    {
+      "de": 26,
+      "ate": 36,
+      "t0": 0.866666,
+      "t1": 1.233333,
+      "palavras": "a bronze ball in a dragon's",
+      "lead_s": 0.547
+    },
+    {
+      "de": 37,
+      "ate": 51,
+      "t0": 1.233333,
+      "t1": 1.733333,
+      "palavras": "ball in a dragon's",
+      "lead_s": 0.463
+    },
+    {
+      "de": 52,
+      "ate": 52,
+      "t0": 1.733333,
+      "t1": 1.766666,
+      "palavras": "a dragon's mouth",
+      "lead_s": 0.573
+    },
+    {
+      "de": 53,
+      "ate": 63,
+      "t0": 1.766666,
+      "t1": 2.133333,
+      "palavras": "dragon's mouth and",
+      "lead_s": 0.547
+    },
+    {
+      "de": 64,
+      "ate": 64,
+      "t0": 2.133333,
+      "t1": 2.166666,
+      "palavras": "mouth and",
+      "lead_s": 0.393
+    },
+    {
+      "de": 65,
+      "ate": 71,
+      "t0": 2.166666,
+      "t1": 2.4,
+      "palavras": "mouth and told",
+      "lead_s": 0.427
+    },
+    {
+      "de": 72,
+      "ate": 78,
+      "t0": 2.4,
+      "t1": 2.633333,
+      "palavras": "and told the",
+      "lead_s": 0.27
+    },
+    {
+      "de": 79,
+      "ate": 95,
+      "t0": 2.633333,
+      "t1": 3.2,
+      "palavras": "and told the Emperor,",
+      "lead_s": 0.503
+    },
+    {
+      "de": 96,
+      "ate": 100,
+      "t0": 3.2,
+      "t1": 3.366666,
+      "palavras": "Emperor,",
+      "lead_s": 0.44
+    },
+    {
+      "de": 101,
+      "ate": 116,
+      "t0": 3.366666,
+      "t1": 3.9,
+      "palavras": "if this ever",
+      "lead_s": -0.053
+    },
+    {
+      "de": 117,
+      "ate": 125,
+      "t0": 3.9,
+      "t1": 4.2,
+      "palavras": "if this ever falls",
+      "lead_s": 0.48
+    },
+    {
+      "de": 126,
+      "ate": 135,
+      "t0": 4.2,
+      "t1": 4.533333,
+      "palavras": "ever falls out,",
+      "lead_s": 0.5
+    },
+    {
+      "de": 136,
+      "ate": 144,
+      "t0": 4.533333,
+      "t1": 4.833333,
+      "palavras": "out, run.",
+      "lead_s": 0.293
+    },
+    {
+      "de": 145,
+      "ate": 146,
+      "t0": 4.833333,
+      "t1": 4.9,
+      "palavras": "out, run.",
+      "lead_s": 0.593
+    },
+    {
+      "de": 147,
+      "ate": 153,
+      "t0": 4.9,
+      "t1": 5.133333,
+      "palavras": "run.",
+      "lead_s": 0.26
+    },
+    {
+      "de": 154,
+      "ate": 156,
+      "t0": 5.133333,
+      "t1": 5.233333,
+      "palavras": "run. The whole",
+      "lead_s": 0.493
+    },
+    {
+      "de": 157,
+      "ate": 179,
+      "t0": 5.233333,
+      "t1": 6.0,
+      "palavras": "run. The whole court burst",
+      "lead_s": 0.593
+    },
+    {
+      "de": 180,
+      "ate": 192,
+      "t0": 6.0,
+      "t1": 6.433333,
+      "palavras": "court burst out laughing.",
+      "lead_s": 0.51
+    },
+    {
+      "de": 193,
+      "ate": 197,
+      "t0": 6.433333,
+      "t1": 6.6,
+      "palavras": "out laughing.",
+      "lead_s": 0.323
+    },
+    {
+      "de": 198,
+      "ate": 213,
+      "t0": 6.6,
+      "t1": 7.133333,
+      "palavras": "out laughing.",
+      "lead_s": 0.49
+    },
+    {
+      "de": 214,
+      "ate": 217,
+      "t0": 7.133333,
+      "t1": 7.266666,
+      "palavras": "You see,",
+      "lead_s": -0.107
+    },
+    {
+      "de": 218,
+      "ate": 226,
+      "t0": 7.266666,
+      "t1": 7.566666,
+      "palavras": "You see, there",
+      "lead_s": 0.027
+    },
+    {
+      "de": 227,
+      "ate": 233,
+      "t0": 7.566666,
+      "t1": 7.8,
+      "palavras": "You see, there",
+      "lead_s": 0.327
+    },
+    {
+      "de": 234,
+      "ate": 238,
+      "t0": 7.8,
+      "t1": 7.966666,
+      "palavras": "You see, there were",
+      "lead_s": 0.56
+    },
+    {
+      "de": 239,
+      "ate": 247,
+      "t0": 7.966666,
+      "t1": 8.266666,
+      "palavras": "there were eight",
+      "lead_s": 0.447
+    },
+    {
+      "de": 248,
+      "ate": 263,
+      "t0": 8.266666,
+      "t1": 8.8,
+      "palavras": "were eight dragons",
+      "lead_s": 0.427
+    },
+    {
+      "de": 264,
+      "ate": 275,
+      "t0": 8.8,
+      "t1": 9.2,
+      "palavras": "dragons coiled",
+      "lead_s": 0.39
+    },
+    {
+      "de": 276,
+      "ate": 284,
+      "t0": 9.2,
+      "t1": 9.5,
+      "palavras": "coiled around",
+      "lead_s": 0.34
+    },
+    {
+      "de": 285,
+      "ate": 300,
+      "t0": 9.5,
+      "t1": 10.033333,
+      "palavras": "around a giant bronze",
+      "lead_s": 0.28
+    },
+    {
+      "de": 301,
+      "ate": 311,
+      "t0": 10.033333,
+      "t1": 10.4,
+      "palavras": "a giant bronze jar,",
+      "lead_s": 0.423
+    },
+    {
+      "de": 312,
+      "ate": 324,
+      "t0": 10.4,
+      "t1": 10.833333,
+      "palavras": "bronze jar, each",
+      "lead_s": 0.41
+    },
+    {
+      "de": 325,
+      "ate": 333,
+      "t0": 10.833333,
+      "t1": 11.133333,
+      "palavras": "jar, each holding",
+      "lead_s": 0.463
+    },
+    {
+      "de": 334,
+      "ate": 341,
+      "t0": 11.133333,
+      "t1": 11.4,
+      "palavras": "each holding",
+      "lead_s": 0.373
+    },
+    {
+      "de": 342,
+      "ate": 355,
+      "t0": 11.4,
+      "t1": 11.866666,
+      "palavras": "holding a ball",
+      "lead_s": 0.36
+    },
+    {
+      "de": 356,
+      "ate": 362,
+      "t0": 11.866666,
+      "t1": 12.1,
+      "palavras": "a ball over",
+      "lead_s": 0.347
+    },
+    {
+      "de": 363,
+      "ate": 377,
+      "t0": 12.1,
+      "t1": 12.6,
+      "palavras": "a ball over a frog's open",
+      "lead_s": 0.58
+    },
+    {
+      "de": 378,
+      "ate": 386,
+      "t0": 12.6,
+      "t1": 12.9,
+      "palavras": "a frog's open mouth.",
+      "lead_s": 0.5
+    },
+    {
+      "de": 387,
+      "ate": 397,
+      "t0": 12.9,
+      "t1": 13.266666,
+      "palavras": "open mouth.",
+      "lead_s": 0.31
+    },
+    {
+      "de": 398,
+      "ate": 403,
+      "t0": 13.266666,
+      "t1": 13.466666,
+      "palavras": "mouth. But the",
+      "lead_s": 0.467
+    },
+    {
+      "de": 404,
+      "ate": 409,
+      "t0": 13.466666,
+      "t1": 13.666666,
+      "palavras": "But the Emperor",
+      "lead_s": 0.107
+    },
+    {
+      "de": 410,
+      "ate": 419,
+      "t0": 13.666666,
+      "t1": 14.0,
+      "palavras": "But the Emperor had",
+      "lead_s": 0.307
+    },
+    {
+      "de": 420,
+      "ate": 421,
+      "t0": 14.0,
+      "t1": 14.066666,
+      "palavras": "the Emperor had",
+      "lead_s": 0.59
+    },
+    {
+      "de": 422,
+      "ate": 424,
+      "t0": 14.066666,
+      "t1": 14.166666,
+      "palavras": "Emperor had the",
+      "lead_s": 0.487
+    },
+    {
+      "de": 425,
+      "ate": 441,
+      "t0": 14.166666,
+      "t1": 14.733333,
+      "palavras": "Emperor had the biggest army",
+      "lead_s": 0.587
+    },
+    {
+      "de": 442,
+      "ate": 449,
+      "t0": 14.733333,
+      "t1": 15.0,
+      "palavras": "the biggest army in",
+      "lead_s": 0.583
+    },
+    {
+      "de": 450,
+      "ate": 451,
+      "t0": 15.0,
+      "t1": 15.066666,
+      "palavras": "army in the",
+      "lead_s": 0.27
+    },
+    {
+      "de": 452,
+      "ate": 458,
+      "t0": 15.066666,
+      "t1": 15.3,
+      "palavras": "army in the world,",
+      "lead_s": 0.337
+    },
+    {
+      "de": 459,
+      "ate": 467,
+      "t0": 15.3,
+      "t1": 15.6,
+      "palavras": "army in the world,",
+      "lead_s": 0.57
+    },
+    {
+      "de": 468,
+      "ate": 468,
+      "t0": 15.6,
+      "t1": 15.633333,
+      "palavras": "the world,",
+      "lead_s": 0.54
+    },
+    {
+      "de": 469,
+      "ate": 474,
+      "t0": 15.633333,
+      "t1": 15.833333,
+      "palavras": "the world, and he",
+      "lead_s": 0.573
+    },
+    {
+      "de": 475,
+      "ate": 486,
+      "t0": 15.833333,
+      "t1": 16.233333,
+      "palavras": "and he wasn't",
+      "lead_s": 0.153
+    },
+    {
+      "de": 487,
+      "ate": 495,
+      "t0": 16.233333,
+      "t1": 16.533333,
+      "palavras": "and he wasn't about to",
+      "lead_s": 0.553
+    },
+    {
+      "de": 496,
+      "ate": 498,
+      "t0": 16.533333,
+      "t1": 16.633333,
+      "palavras": "about to",
+      "lead_s": 0.293
+    },
+    {
+      "de": 499,
+      "ate": 505,
+      "t0": 16.633333,
+      "t1": 16.866666,
+      "palavras": "about to run from",
+      "lead_s": 0.393
+    },
+    {
+      "de": 506,
+      "ate": 511,
+      "t0": 16.866666,
+      "t1": 17.066666,
+      "palavras": "to run from a",
+      "lead_s": 0.347
+    },
+    {
+      "de": 512,
+      "ate": 528,
+      "t0": 17.066666,
+      "t1": 17.633333,
+      "palavras": "to run from a jar.",
+      "lead_s": 0.547
+    },
+    {
+      "de": 529,
+      "ate": 531,
+      "t0": 17.633333,
+      "t1": 17.733333,
+      "palavras": "a jar. Weeks",
+      "lead_s": 0.573
+    },
+    {
+      "de": 532,
+      "ate": 538,
+      "t0": 17.733333,
+      "t1": 17.966666,
+      "palavras": "Weeks later,",
+      "lead_s": 0.013
+    },
+    {
+      "de": 539,
+      "ate": 542,
+      "t0": 17.966666,
+      "t1": 18.1,
+      "palavras": "Weeks later,",
+      "lead_s": 0.247
+    },
+    {
+      "de": 543,
+      "ate": 551,
+      "t0": 18.1,
+      "t1": 18.4,
+      "palavras": "Weeks later, a ball",
+      "lead_s": 0.38
+    },
+    {
+      "de": 552,
+      "ate": 565,
+      "t0": 18.4,
+      "t1": 18.866666,
+      "palavras": "later, a ball fell, but",
+      "lead_s": 0.59
+    },
+    {
+      "de": 566,
+      "ate": 568,
+      "t0": 18.866666,
+      "t1": 18.966666,
+      "palavras": "fell, but",
+      "lead_s": 0.407
+    },
+    {
+      "de": 569,
+      "ate": 575,
+      "t0": 18.966666,
+      "t1": 19.2,
+      "palavras": "fell, but nothing",
+      "lead_s": 0.507
+    },
+    {
+      "de": 576,
+      "ate": 581,
+      "t0": 19.2,
+      "t1": 19.4,
+      "palavras": "but nothing happened,",
+      "lead_s": 0.4
+    },
+    {
+      "de": 582,
+      "ate": 590,
+      "t0": 19.4,
+      "t1": 19.7,
+      "palavras": "but nothing happened,",
+      "lead_s": 0.6
+    },
+    {
+      "de": 591,
+      "ate": 593,
+      "t0": 19.7,
+      "t1": 19.8,
+      "palavras": "happened,",
+      "lead_s": 0.32
+    },
+    {
+      "de": 594,
+      "ate": 607,
+      "t0": 19.8,
+      "t1": 20.266666,
+      "palavras": "happened, not even",
+      "lead_s": 0.42
+    },
+    {
+      "de": 608,
+      "ate": 613,
+      "t0": 20.266666,
+      "t1": 20.466666,
+      "palavras": "not even a ripple",
+      "lead_s": 0.237
+    },
+    {
+      "de": 614,
+      "ate": 621,
+      "t0": 20.466666,
+      "t1": 20.733333,
+      "palavras": "not even a ripple",
+      "lead_s": 0.437
+    },
+    {
+      "de": 622,
+      "ate": 634,
+      "t0": 20.733333,
+      "t1": 21.166666,
+      "palavras": "a ripple in the Emperor's",
+      "lead_s": 0.373
+    },
+    {
+      "de": 635,
+      "ate": 639,
+      "t0": 21.166666,
+      "t1": 21.333333,
+      "palavras": "in the Emperor's",
+      "lead_s": 0.407
+    },
+    {
+      "de": 640,
+      "ate": 652,
+      "t0": 21.333333,
+      "t1": 21.766666,
+      "palavras": "in the Emperor's wine.",
+      "lead_s": 0.573
+    },
+    {
+      "de": 653,
+      "ate": 665,
+      "t0": 21.766666,
+      "t1": 22.2,
+      "palavras": "wine.",
+      "lead_s": 0.207
+    },
+    {
+      "de": 666,
+      "ate": 677,
+      "t0": 22.2,
+      "t1": 22.6,
+      "palavras": "Now they laughed",
+      "lead_s": -0.08
+    },
+    {
+      "de": 678,
+      "ate": 692,
+      "t0": 22.6,
+      "t1": 23.1,
+      "palavras": "Now they laughed even",
+      "lead_s": 0.32
+    },
+    {
+      "de": 693,
+      "ate": 703,
+      "t0": 23.1,
+      "t1": 23.466666,
+      "palavras": "laughed even harder.",
+      "lead_s": 0.54
+    },
+    {
+      "de": 704,
+      "ate": 721,
+      "t0": 23.466666,
+      "t1": 24.066666,
+      "palavras": "even harder.",
+      "lead_s": 0.437
+    },
+    {
+      "de": 722,
+      "ate": 737,
+      "t0": 24.066666,
+      "t1": 24.6,
+      "palavras": "The Emperor called",
+      "lead_s": -0.073
+    },
+    {
+      "de": 738,
+      "ate": 745,
+      "t0": 24.6,
+      "t1": 24.866666,
+      "palavras": "The Emperor called it",
+      "lead_s": 0.46
+    },
+    {
+      "de": 746,
+      "ate": 747,
+      "t0": 24.866666,
+      "t1": 24.933333,
+      "palavras": "called it",
+      "lead_s": 0.357
+    },
+    {
+      "de": 748,
+      "ate": 761,
+      "t0": 24.933333,
+      "t1": 25.4,
+      "palavras": "called it the world's",
+      "lead_s": 0.423
+    },
+    {
+      "de": 762,
+      "ate": 768,
+      "t0": 25.4,
+      "t1": 25.633333,
+      "palavras": "it the world's most",
+      "lead_s": 0.54
+    },
+    {
+      "de": 769,
+      "ate": 787,
+      "t0": 25.633333,
+      "t1": 26.266666,
+      "palavras": "world's most expensive",
+      "lead_s": 0.473
+    },
+    {
+      "de": 788,
+      "ate": 800,
+      "t0": 26.266666,
+      "t1": 26.7,
+      "palavras": "expensive toy and threw",
+      "lead_s": 0.467
+    },
+    {
+      "de": 801,
+      "ate": 806,
+      "t0": 26.7,
+      "t1": 26.9,
+      "palavras": "toy and threw",
+      "lead_s": 0.37
+    },
+    {
+      "de": 807,
+      "ate": 815,
+      "t0": 26.9,
+      "t1": 27.2,
+      "palavras": "toy and threw the inventor",
+      "lead_s": 0.57
+    },
+    {
+      "de": 816,
+      "ate": 818,
+      "t0": 27.2,
+      "t1": 27.3,
+      "palavras": "threw the inventor",
+      "lead_s": 0.51
+    },
+    {
+      "de": 819,
+      "ate": 831,
+      "t0": 27.3,
+      "t1": 27.733333,
+      "palavras": "the inventor out",
+      "lead_s": 0.32
+    },
+    {
+      "de": 832,
+      "ate": 840,
+      "t0": 27.733333,
+      "t1": 28.033333,
+      "palavras": "inventor out of the",
+      "lead_s": 0.573
+    },
+    {
+      "de": 841,
+      "ate": 854,
+      "t0": 28.033333,
+      "t1": 28.5,
+      "palavras": "out of the city, jar",
+      "lead_s": 0.403
+    },
+    {
+      "de": 855,
+      "ate": 867,
+      "t0": 28.5,
+      "t1": 28.933333,
+      "palavras": "the city, jar and all.",
+      "lead_s": 0.57
+    },
+    {
+      "de": 868,
+      "ate": 871,
+      "t0": 28.933333,
+      "t1": 29.066666,
+      "palavras": "jar and all.",
+      "lead_s": 0.473
+    },
+    {
+      "de": 872,
+      "ate": 879,
+      "t0": 29.066666,
+      "t1": 29.333333,
+      "palavras": "and all. So,",
+      "lead_s": 0.427
+    },
+    {
+      "de": 880,
+      "ate": 895,
+      "t0": 29.333333,
+      "t1": 29.866666,
+      "palavras": "all. So, he dragged",
+      "lead_s": 0.513
+    },
+    {
+      "de": 896,
+      "ate": 908,
+      "t0": 29.866666,
+      "t1": 30.3,
+      "palavras": "So, he dragged it up a hill",
+      "lead_s": 0.587
+    },
+    {
+      "de": 909,
+      "ate": 912,
+      "t0": 30.3,
+      "t1": 30.433333,
+      "palavras": "it up a hill",
+      "lead_s": 0.31
+    },
+    {
+      "de": 913,
+      "ate": 921,
+      "t0": 30.433333,
+      "t1": 30.733333,
+      "palavras": "it up a hill outside",
+      "lead_s": 0.443
+    },
+    {
+      "de": 922,
+      "ate": 934,
+      "t0": 30.733333,
+      "t1": 31.166666,
+      "palavras": "a hill outside the walls",
+      "lead_s": 0.523
+    },
+    {
+      "de": 935,
+      "ate": 949,
+      "t0": 31.166666,
+      "t1": 31.666666,
+      "palavras": "the walls and lived",
+      "lead_s": 0.277
+    },
+    {
+      "de": 950,
+      "ate": 955,
+      "t0": 31.666666,
+      "t1": 31.866666,
+      "palavras": "and lived there",
+      "lead_s": 0.347
+    },
+    {
+      "de": 956,
+      "ate": 962,
+      "t0": 31.866666,
+      "t1": 32.1,
+      "palavras": "and lived there",
+      "lead_s": 0.547
+    },
+    {
+      "de": 963,
+      "ate": 968,
+      "t0": 32.1,
+      "t1": 32.299999,
+      "palavras": "lived there alone.",
+      "lead_s": 0.52
+    },
+    {
+      "de": 969,
+      "ate": 980,
+      "t0": 32.299999,
+      "t1": 32.7,
+      "palavras": "there alone.",
+      "lead_s": 0.49
+    },
+    {
+      "de": 981,
+      "ate": 994,
+      "t0": 32.7,
+      "t1": 33.166666,
+      "palavras": "alone. Then, one",
+      "lead_s": 0.6
+    },
+    {
+      "de": 995,
+      "ate": 995,
+      "t0": 33.166666,
+      "t1": 33.2,
+      "palavras": "Then, one",
+      "lead_s": 0.307
+    },
+    {
+      "de": 996,
+      "ate": 1003,
+      "t0": 33.2,
+      "t1": 33.466666,
+      "palavras": "Then, one night,",
+      "lead_s": 0.34
+    },
+    {
+      "de": 1004,
+      "ate": 1005,
+      "t0": 33.466666,
+      "t1": 33.533333,
+      "palavras": "one night,",
+      "lead_s": 0.387
+    },
+    {
+      "de": 1006,
+      "ate": 1014,
+      "t0": 33.533333,
+      "t1": 33.833333,
+      "palavras": "one night, a ball",
+      "lead_s": 0.453
+    },
+    {
+      "de": 1015,
+      "ate": 1027,
+      "t0": 33.833333,
+      "t1": 34.266666,
+      "palavras": "a ball dropped,",
+      "lead_s": 0.163
+    },
+    {
+      "de": 1028,
+      "ate": 1041,
+      "t0": 34.266666,
+      "t1": 34.733333,
+      "palavras": "a ball dropped, then",
+      "lead_s": 0.597
+    },
+    {
+      "de": 1042,
+      "ate": 1047,
+      "t0": 34.733333,
+      "t1": 34.933333,
+      "palavras": "then another,",
+      "lead_s": 0.153
+    },
+    {
+      "de": 1048,
+      "ate": 1051,
+      "t0": 34.933333,
+      "t1": 35.066666,
+      "palavras": "then another,",
+      "lead_s": 0.353
+    },
+    {
+      "de": 1052,
+      "ate": 1058,
+      "t0": 35.066666,
+      "t1": 35.3,
+      "palavras": "then another,",
+      "lead_s": 0.487
+    },
+    {
+      "de": 1059,
+      "ate": 1060,
+      "t0": 35.3,
+      "t1": 35.366666,
+      "palavras": "another,",
+      "lead_s": 0.47
+    },
+    {
+      "de": 1061,
+      "ate": 1069,
+      "t0": 35.366666,
+      "t1": 35.666666,
+      "palavras": "another, then",
+      "lead_s": 0.537
+    },
+    {
+      "de": 1070,
+      "ate": 1089,
+      "t0": 35.666666,
+      "t1": 36.333333,
+      "palavras": "then all eight at once.",
+      "lead_s": 0.237
+    },
+    {
+      "de": 1090,
+      "ate": 1092,
+      "t0": 36.333333,
+      "t1": 36.433333,
+      "palavras": "eight at once.",
+      "lead_s": 0.453
+    },
+    {
+      "de": 1093,
+      "ate": 1107,
+      "t0": 36.433333,
+      "t1": 36.933333,
+      "palavras": "eight at once.",
+      "lead_s": 0.553
+    },
+    {
+      "de": 1108,
+      "ate": 1122,
+      "t0": 36.933333,
+      "t1": 37.433333,
+      "palavras": "He ran to the",
+      "lead_s": -0.107
+    },
+    {
+      "de": 1123,
+      "ate": 1128,
+      "t0": 37.433333,
+      "t1": 37.633333,
+      "palavras": "He ran to the city",
+      "lead_s": 0.393
+    },
+    {
+      "de": 1129,
+      "ate": 1135,
+      "t0": 37.633333,
+      "t1": 37.866666,
+      "palavras": "He ran to the city gates,",
+      "lead_s": 0.593
+    },
+    {
+      "de": 1136,
+      "ate": 1146,
+      "t0": 37.866666,
+      "t1": 38.233333,
+      "palavras": "the city gates, screaming",
+      "lead_s": 0.577
+    },
+    {
+      "de": 1147,
+      "ate": 1166,
+      "t0": 38.233333,
+      "t1": 38.9,
+      "palavras": "gates, screaming for",
+      "lead_s": 0.503
+    },
+    {
+      "de": 1167,
+      "ate": 1170,
+      "t0": 38.9,
+      "t1": 39.033333,
+      "palavras": "for everyone",
+      "lead_s": 0.17
+    },
+    {
+      "de": 1171,
+      "ate": 1185,
+      "t0": 39.033333,
+      "t1": 39.533333,
+      "palavras": "for everyone to",
+      "lead_s": 0.303
+    },
+    {
+      "de": 1186,
+      "ate": 1187,
+      "t0": 39.533333,
+      "t1": 39.6,
+      "palavras": "to get",
+      "lead_s": 0.103
+    },
+    {
+      "de": 1188,
+      "ate": 1209,
+      "t0": 39.6,
+      "t1": 40.333333,
+      "palavras": "to get out.",
+      "lead_s": 0.17
+    },
+    {
+      "de": 1210,
+      "ate": 1222,
+      "t0": 40.333333,
+      "t1": 40.766666,
+      "palavras": "out. Hey, it's",
+      "lead_s": 0.593
+    },
+    {
+      "de": 1223,
+      "ate": 1228,
+      "t0": 40.766666,
+      "t1": 40.966666,
+      "palavras": "Hey, it's the",
+      "lead_s": 0.347
+    },
+    {
+      "de": 1229,
+      "ate": 1240,
+      "t0": 40.966666,
+      "t1": 41.366666,
+      "palavras": "Hey, it's the toy guy!",
+      "lead_s": 0.547
+    },
+    {
+      "de": 1241,
+      "ate": 1252,
+      "t0": 41.366666,
+      "t1": 41.766666,
+      "palavras": "the toy guy!",
+      "lead_s": 0.557
+    },
+    {
+      "de": 1253,
+      "ate": 1258,
+      "t0": 41.766666,
+      "t1": 41.966666,
+      "palavras": "guy! Did your",
+      "lead_s": 0.537
+    },
+    {
+      "de": 1259,
+      "ate": 1272,
+      "t0": 41.966666,
+      "t1": 42.433333,
+      "palavras": "Did your frogs get",
+      "lead_s": 0.127
+    },
+    {
+      "de": 1273,
+      "ate": 1277,
+      "t0": 42.433333,
+      "t1": 42.6,
+      "palavras": "Did your frogs get hungry",
+      "lead_s": 0.593
+    },
+    {
+      "de": 1278,
+      "ate": 1288,
+      "t0": 42.6,
+      "t1": 42.966666,
+      "palavras": "frogs get hungry again?",
+      "lead_s": 0.54
+    },
+    {
+      "de": 1289,
+      "ate": 1301,
+      "t0": 42.966666,
+      "t1": 43.4,
+      "palavras": "hungry again?",
+      "lead_s": 0.477
+    },
+    {
+      "de": 1302,
+      "ate": 1314,
+      "t0": 43.4,
+      "t1": 43.833333,
+      "palavras": "again? The guards laughed",
+      "lead_s": 0.58
+    },
+    {
+      "de": 1315,
+      "ate": 1324,
+      "t0": 43.833333,
+      "t1": 44.166666,
+      "palavras": "The guards laughed him",
+      "lead_s": 0.413
+    },
+    {
+      "de": 1325,
+      "ate": 1338,
+      "t0": 44.166666,
+      "t1": 44.633333,
+      "palavras": "laughed him all the way",
+      "lead_s": 0.407
+    },
+    {
+      "de": 1339,
+      "ate": 1347,
+      "t0": 44.633333,
+      "t1": 44.933333,
+      "palavras": "him all the way back",
+      "lead_s": 0.503
+    },
+    {
+      "de": 1348,
+      "ate": 1358,
+      "t0": 44.933333,
+      "t1": 45.3,
+      "palavras": "the way back up the hill.",
+      "lead_s": 0.483
+    },
+    {
+      "de": 1359,
+      "ate": 1362,
+      "t0": 45.3,
+      "t1": 45.433333,
+      "palavras": "back up the hill.",
+      "lead_s": 0.53
+    },
+    {
+      "de": 1363,
+      "ate": 1365,
+      "t0": 45.433333,
+      "t1": 45.533333,
+      "palavras": "up the hill.",
+      "lead_s": 0.453
+    },
+    {
+      "de": 1366,
+      "ate": 1371,
+      "t0": 45.533333,
+      "t1": 45.733333,
+      "palavras": "up the hill.",
+      "lead_s": 0.553
+    },
+    {
+      "de": 1372,
+      "ate": 1395,
+      "t0": 45.733333,
+      "t1": 46.533333,
+      "palavras": "hill. The next morning,",
+      "lead_s": 0.493
+    },
+    {
+      "de": 1396,
+      "ate": 1414,
+      "t0": 46.533333,
+      "t1": 47.166666,
+      "palavras": "morning, the palace was",
+      "lead_s": 0.453
+    },
+    {
+      "de": 1415,
+      "ate": 1421,
+      "t0": 47.166666,
+      "t1": 47.4,
+      "palavras": "the palace was a",
+      "lead_s": 0.547
+    },
+    {
+      "de": 1422,
+      "ate": 1439,
+      "t0": 47.4,
+      "t1": 48.0,
+      "palavras": "palace was a pile of rubble.",
+      "lead_s": 0.6
+    },
+    {
+      "de": 1440,
+      "ate": 1451,
+      "t0": 48.0,
+      "t1": 48.4,
+      "palavras": "pile of rubble.",
+      "lead_s": 0.6
+    },
+    {
+      "de": 1452,
+      "ate": 1466,
+      "t0": 48.4,
+      "t1": 48.9,
+      "palavras": "Inside the jar",
+      "lead_s": -0.16
+    },
+    {
+      "de": 1467,
+      "ate": 1480,
+      "t0": 48.9,
+      "t1": 49.366666,
+      "palavras": "Inside the jar hung a",
+      "lead_s": 0.34
+    },
+    {
+      "de": 1481,
+      "ate": 1486,
+      "t0": 49.366666,
+      "t1": 49.566666,
+      "palavras": "jar hung a heavy",
+      "lead_s": 0.477
+    },
+    {
+      "de": 1487,
+      "ate": 1498,
+      "t0": 49.566666,
+      "t1": 49.966666,
+      "palavras": "hung a heavy pendulum,",
+      "lead_s": 0.497
+    },
+    {
+      "de": 1499,
+      "ate": 1514,
+      "t0": 49.966666,
+      "t1": 50.5,
+      "palavras": "heavy pendulum, with",
+      "lead_s": 0.597
+    },
+    {
+      "de": 1515,
+      "ate": 1520,
+      "t0": 50.5,
+      "t1": 50.7,
+      "palavras": "with a rod",
+      "lead_s": 0.22
+    },
+    {
+      "de": 1521,
+      "ate": 1533,
+      "t0": 50.7,
+      "t1": 51.133333,
+      "palavras": "with a rod pointing",
+      "lead_s": 0.42
+    },
+    {
+      "de": 1534,
+      "ate": 1544,
+      "t0": 51.133333,
+      "t1": 51.5,
+      "palavras": "rod pointing at each",
+      "lead_s": 0.573
+    },
+    {
+      "de": 1545,
+      "ate": 1555,
+      "t0": 51.5,
+      "t1": 51.866666,
+      "palavras": "at each dragon.",
+      "lead_s": 0.25
+    },
+    {
+      "de": 1556,
+      "ate": 1570,
+      "t0": 51.866666,
+      "t1": 52.366666,
+      "palavras": "each dragon.",
+      "lead_s": 0.497
+    },
+    {
+      "de": 1571,
+      "ate": 1588,
+      "t0": 52.366666,
+      "t1": 52.966666,
+      "palavras": "The slightest nudge,",
+      "lead_s": -0.053
+    },
+    {
+      "de": 1589,
+      "ate": 1593,
+      "t0": 52.966666,
+      "t1": 53.133333,
+      "palavras": "The slightest nudge,",
+      "lead_s": 0.547
+    },
+    {
+      "de": 1594,
+      "ate": 1600,
+      "t0": 53.133333,
+      "t1": 53.366666,
+      "palavras": "nudge, and",
+      "lead_s": 0.193
+    },
+    {
+      "de": 1601,
+      "ate": 1607,
+      "t0": 53.366666,
+      "t1": 53.6,
+      "palavras": "nudge, and the",
+      "lead_s": 0.427
+    },
+    {
+      "de": 1608,
+      "ate": 1608,
+      "t0": 53.6,
+      "t1": 53.633333,
+      "palavras": "and the",
+      "lead_s": 0.27
+    },
+    {
+      "de": 1609,
+      "ate": 1621,
+      "t0": 53.633333,
+      "t1": 54.066666,
+      "palavras": "and the pendulum",
+      "lead_s": 0.303
+    },
+    {
+      "de": 1622,
+      "ate": 1624,
+      "t0": 54.066666,
+      "t1": 54.166666,
+      "palavras": "the pendulum swung",
+      "lead_s": 0.567
+    },
+    {
+      "de": 1625,
+      "ate": 1632,
+      "t0": 54.166666,
+      "t1": 54.433333,
+      "palavras": "pendulum swung into",
+      "lead_s": 0.497
+    },
+    {
+      "de": 1633,
+      "ate": 1639,
+      "t0": 54.433333,
+      "t1": 54.666666,
+      "palavras": "swung into a",
+      "lead_s": 0.293
+    },
+    {
+      "de": 1640,
+      "ate": 1653,
+      "t0": 54.666666,
+      "t1": 55.133333,
+      "palavras": "swung into a rod, the",
+      "lead_s": 0.527
+    },
+    {
+      "de": 1654,
+      "ate": 1664,
+      "t0": 55.133333,
+      "t1": 55.5,
+      "palavras": "a rod, the rod snapped",
+      "lead_s": 0.483
+    },
+    {
+      "de": 1665,
+      "ate": 1676,
+      "t0": 55.5,
+      "t1": 55.9,
+      "palavras": "the rod snapped the",
+      "lead_s": 0.42
+    },
+    {
+      "de": 1677,
+      "ate": 1679,
+      "t0": 55.9,
+      "t1": 56.0,
+      "palavras": "snapped the dragon's",
+      "lead_s": 0.48
+    },
+    {
+      "de": 1680,
+      "ate": 1691,
+      "t0": 56.0,
+      "t1": 56.4,
+      "palavras": "snapped the dragon's",
+      "lead_s": 0.58
+    },
+    {
+      "de": 1692,
+      "ate": 1699,
+      "t0": 56.4,
+      "t1": 56.666666,
+      "palavras": "the dragon's jaw open,",
+      "lead_s": 0.56
+    },
+    {
+      "de": 1700,
+      "ate": 1709,
+      "t0": 56.666666,
+      "t1": 57.0,
+      "palavras": "jaw open,",
+      "lead_s": 0.227
+    },
+    {
+      "de": 1710,
+      "ate": 1718,
+      "t0": 57.0,
+      "t1": 57.3,
+      "palavras": "jaw open, and the ball",
+      "lead_s": 0.56
+    },
+    {
+      "de": 1719,
+      "ate": 1727,
+      "t0": 57.3,
+      "t1": 57.6,
+      "palavras": "and the ball dropped.",
+      "lead_s": 0.24
+    },
+    {
+      "de": 1728,
+      "ate": 1743,
+      "t0": 57.6,
+      "t1": 58.133333,
+      "palavras": "and the ball dropped. One",
+      "lead_s": 0.54
+    },
+    {
+      "de": 1744,
+      "ate": 1754,
+      "t0": 58.133333,
+      "t1": 58.5,
+      "palavras": "One ball meant",
+      "lead_s": 0.093
+    },
+    {
+      "de": 1755,
+      "ate": 1762,
+      "t0": 58.5,
+      "t1": 58.766666,
+      "palavras": "One ball meant",
+      "lead_s": 0.46
+    },
+    {
+      "de": 1763,
+      "ate": 1768,
+      "t0": 58.766666,
+      "t1": 58.966666,
+      "palavras": "ball meant a nudge",
+      "lead_s": 0.527
+    },
+    {
+      "de": 1769,
+      "ate": 1781,
+      "t0": 58.966666,
+      "t1": 59.4,
+      "palavras": "meant a nudge from",
+      "lead_s": 0.487
+    },
+    {
+      "de": 1782,
+      "ate": 1786,
+      "t0": 59.4,
+      "t1": 59.566666,
+      "palavras": "a nudge from far",
+      "lead_s": 0.6
+    },
+    {
+      "de": 1787,
+      "ate": 1793,
+      "t0": 59.566666,
+      "t1": 59.8,
+      "palavras": "from far away.",
+      "lead_s": 0.387
+    },
+    {
+      "de": 1794,
+      "ate": 1806,
+      "t0": 59.8,
+      "t1": 60.233333,
+      "palavras": "far away.",
+      "lead_s": 0.36
+    },
+    {
+      "de": 1807,
+      "ate": 1816,
+      "t0": 60.233333,
+      "t1": 60.566666,
+      "palavras": "All eight",
+      "lead_s": -0.127
+    },
+    {
+      "de": 1817,
+      "ate": 1826,
+      "t0": 60.566666,
+      "t1": 60.9,
+      "palavras": "All eight meant the",
+      "lead_s": 0.207
+    },
+    {
+      "de": 1827,
+      "ate": 1832,
+      "t0": 60.9,
+      "t1": 61.1,
+      "palavras": "All eight meant the biggest",
+      "lead_s": 0.54
+    },
+    {
+      "de": 1833,
+      "ate": 1835,
+      "t0": 61.1,
+      "t1": 61.2,
+      "palavras": "meant the biggest",
+      "lead_s": 0.5
+    },
+    {
+      "de": 1836,
+      "ate": 1849,
+      "t0": 61.2,
+      "t1": 61.666666,
+      "palavras": "meant the biggest earthquake",
+      "lead_s": 0.6
+    },
+    {
+      "de": 1850,
+      "ate": 1862,
+      "t0": 61.666666,
+      "t1": 62.1,
+      "palavras": "earthquake the",
+      "lead_s": 0.197
+    },
+    {
+      "de": 1863,
+      "ate": 1880,
+      "t0": 62.1,
+      "t1": 62.7,
+      "palavras": "the Empire had",
+      "lead_s": 0.04
+    },
+    {
+      "de": 1881,
+      "ate": 1885,
+      "t0": 62.7,
+      "t1": 62.866666,
+      "palavras": "Empire had ever",
+      "lead_s": 0.47
+    },
+    {
+      "de": 1886,
+      "ate": 1895,
+      "t0": 62.866666,
+      "t1": 63.2,
+      "palavras": "had ever seen",
+      "lead_s": 0.277
+    },
+    {
+      "de": 1896,
+      "ate": 1907,
+      "t0": 63.2,
+      "t1": 63.6,
+      "palavras": "ever seen was right",
+      "lead_s": 0.45
+    },
+    {
+      "de": 1908,
+      "ate": 1912,
+      "t0": 63.6,
+      "t1": 63.766666,
+      "palavras": "was right underneath",
+      "lead_s": 0.39
+    },
+    {
+      "de": 1913,
+      "ate": 1923,
+      "t0": 63.766666,
+      "t1": 64.133333,
+      "palavras": "was right underneath",
+      "lead_s": 0.557
+    },
+    {
+      "de": 1924,
+      "ate": 1936,
+      "t0": 64.133333,
+      "t1": 64.566666,
+      "palavras": "underneath them.",
+      "lead_s": 0.463
+    },
+    {
+      "de": 1937,
+      "ate": 1944,
+      "t0": 64.566666,
+      "t1": 64.833333,
+      "palavras": "them.",
+      "lead_s": 0.307
+    }
+  ],
+  "eventos": {
+    "fps": 30.0,
+    "roi": {
+      "x": 0,
+      "y": 1324,
+      "w": 1080,
+      "h": 58
+    },
+    "limiar": 1.0,
+    "eventos": [
+      {
+        "frame": 4,
+        "t": 0.133333,
+        "diff": 6.86
+      },
+      {
+        "frame": 10,
+        "t": 0.333333,
+        "diff": 7.72
+      },
+      {
+        "frame": 21,
+        "t": 0.7,
+        "diff": 1.12
+      },
+      {
+        "frame": 22,
+        "t": 0.733333,
+        "diff": 2.7
+      },
+      {
+        "frame": 23,
+        "t": 0.766666,
+        "diff": 12.65
+      },
+      {
+        "frame": 26,
+        "t": 0.866666,
+        "diff": 5.13
+      },
+      {
+        "frame": 37,
+        "t": 1.233333,
+        "diff": 13.55
+      },
+      {
+        "frame": 52,
+        "t": 1.733333,
+        "diff": 1.05
+      },
+      {
+        "frame": 53,
+        "t": 1.766666,
+        "diff": 12.59
+      },
+      {
+        "frame": 64,
+        "t": 2.133333,
+        "diff": 1.27
+      },
+      {
+        "frame": 65,
+        "t": 2.166666,
+        "diff": 8.49
+      },
+      {
+        "frame": 72,
+        "t": 2.4,
+        "diff": 3.69
+      },
+      {
+        "frame": 79,
+        "t": 2.633333,
+        "diff": 17.08
+      },
+      {
+        "frame": 96,
+        "t": 3.2,
+        "diff": 16.31
+      },
+      {
+        "frame": 101,
+        "t": 3.366666,
+        "diff": 12.44
+      },
+      {
+        "frame": 117,
+        "t": 3.9,
+        "diff": 11.76
+      },
+      {
+        "frame": 126,
+        "t": 4.2,
+        "diff": 5.83
+      },
+      {
+        "frame": 136,
+        "t": 4.533333,
+        "diff": 3.69
+      },
+      {
+        "frame": 145,
+        "t": 4.833333,
+        "diff": 1.01
+      },
+      {
+        "frame": 147,
+        "t": 4.9,
+        "diff": 1.12
+      },
+      {
+        "frame": 154,
+        "t": 5.133333,
+        "diff": 19.83
+      },
+      {
+        "frame": 157,
+        "t": 5.233333,
+        "diff": 1.93
+      },
+      {
+        "frame": 180,
+        "t": 6.0,
+        "diff": 23.46
+      },
+      {
+        "frame": 193,
+        "t": 6.433333,
+        "diff": 8.2
+      },
+      {
+        "frame": 198,
+        "t": 6.6,
+        "diff": 11.69
+      },
+      {
+        "frame": 214,
+        "t": 7.133333,
+        "diff": 15.09
+      },
+      {
+        "frame": 218,
+        "t": 7.266666,
+        "diff": 5.86
+      },
+      {
+        "frame": 227,
+        "t": 7.566666,
+        "diff": 7.56
+      },
+      {
+        "frame": 234,
+        "t": 7.8,
+        "diff": 6.91
+      },
+      {
+        "frame": 239,
+        "t": 7.966666,
+        "diff": 6.05
+      },
+      {
+        "frame": 248,
+        "t": 8.266666,
+        "diff": 9.5
+      },
+      {
+        "frame": 264,
+        "t": 8.8,
+        "diff": 9.82
+      },
+      {
+        "frame": 276,
+        "t": 9.2,
+        "diff": 10.15
+      },
+      {
+        "frame": 285,
+        "t": 9.5,
+        "diff": 9.43
+      },
+      {
+        "frame": 301,
+        "t": 10.033333,
+        "diff": 9.1
+      },
+      {
+        "frame": 312,
+        "t": 10.4,
+        "diff": 10.04
+      },
+      {
+        "frame": 325,
+        "t": 10.833333,
+        "diff": 7.24
+      },
+      {
+        "frame": 334,
+        "t": 11.133333,
+        "diff": 8.33
+      },
+      {
+        "frame": 342,
+        "t": 11.4,
+        "diff": 12.7
+      },
+      {
+        "frame": 356,
+        "t": 11.866666,
+        "diff": 6.32
+      },
+      {
+        "frame": 363,
+        "t": 12.1,
+        "diff": 9.96
+      },
+      {
+        "frame": 378,
+        "t": 12.6,
+        "diff": 10.2
+      },
+      {
+        "frame": 387,
+        "t": 12.9,
+        "diff": 10.07
+      },
+      {
+        "frame": 398,
+        "t": 13.266666,
+        "diff": 7.68
+      },
+      {
+        "frame": 404,
+        "t": 13.466666,
+        "diff": 16.51
+      },
+      {
+        "frame": 410,
+        "t": 13.666666,
+        "diff": 2.13
+      },
+      {
+        "frame": 420,
+        "t": 14.0,
+        "diff": 18.79
+      },
+      {
+        "frame": 422,
+        "t": 14.066666,
+        "diff": 5.51
+      },
+      {
+        "frame": 425,
+        "t": 14.166666,
+        "diff": 14.3
+      },
+      {
+        "frame": 442,
+        "t": 14.733333,
+        "diff": 13.03
+      },
+      {
+        "frame": 450,
+        "t": 15.0,
+        "diff": 16.14
+      },
+      {
+        "frame": 452,
+        "t": 15.066666,
+        "diff": 1.07
+      },
+      {
+        "frame": 459,
+        "t": 15.3,
+        "diff": 1.21
+      },
+      {
+        "frame": 468,
+        "t": 15.6,
+        "diff": 1.08
+      },
+      {
+        "frame": 469,
+        "t": 15.633333,
+        "diff": 18.35
+      },
+      {
+        "frame": 475,
+        "t": 15.833333,
+        "diff": 13.09
+      },
+      {
+        "frame": 487,
+        "t": 16.233333,
+        "diff": 13.97
+      },
+      {
+        "frame": 496,
+        "t": 16.533333,
+        "diff": 9.47
+      },
+      {
+        "frame": 499,
+        "t": 16.633333,
+        "diff": 10.75
+      },
+      {
+        "frame": 506,
+        "t": 16.866666,
+        "diff": 10.68
+      },
+      {
+        "frame": 512,
+        "t": 17.066666,
+        "diff": 9.5
+      },
+      {
+        "frame": 529,
+        "t": 17.633333,
+        "diff": 11.12
+      },
+      {
+        "frame": 532,
+        "t": 17.733333,
+        "diff": 3.75
+      },
+      {
+        "frame": 539,
+        "t": 17.966666,
+        "diff": 13.73
+      },
+      {
+        "frame": 543,
+        "t": 18.1,
+        "diff": 10.99
+      },
+      {
+        "frame": 552,
+        "t": 18.4,
+        "diff": 8.33
+      },
+      {
+        "frame": 566,
+        "t": 18.866666,
+        "diff": 8.35
+      },
+      {
+        "frame": 569,
+        "t": 18.966666,
+        "diff": 3.66
+      },
+      {
+        "frame": 576,
+        "t": 19.2,
+        "diff": 5.22
+      },
+      {
+        "frame": 582,
+        "t": 19.4,
+        "diff": 11.36
+      },
+      {
+        "frame": 591,
+        "t": 19.7,
+        "diff": 1.6
+      },
+      {
+        "frame": 594,
+        "t": 19.8,
+        "diff": 18.93
+      },
+      {
+        "frame": 608,
+        "t": 20.266666,
+        "diff": 14.32
+      },
+      {
+        "frame": 614,
+        "t": 20.466666,
+        "diff": 8.05
+      },
+      {
+        "frame": 622,
+        "t": 20.733333,
+        "diff": 8.66
+      },
+      {
+        "frame": 635,
+        "t": 21.166666,
+        "diff": 6.18
+      },
+      {
+        "frame": 640,
+        "t": 21.333333,
+        "diff": 14.56
+      },
+      {
+        "frame": 653,
+        "t": 21.766666,
+        "diff": 13.05
+      },
+      {
+        "frame": 666,
+        "t": 22.2,
+        "diff": 7.32
+      },
+      {
+        "frame": 678,
+        "t": 22.6,
+        "diff": 19.8
+      },
+      {
+        "frame": 693,
+        "t": 23.1,
+        "diff": 19.78
+      },
+      {
+        "frame": 704,
+        "t": 23.466666,
+        "diff": 7.44
+      },
+      {
+        "frame": 722,
+        "t": 24.066666,
+        "diff": 15.68
+      },
+      {
+        "frame": 738,
+        "t": 24.6,
+        "diff": 19.63
+      },
+      {
+        "frame": 746,
+        "t": 24.866666,
+        "diff": 7.33
+      },
+      {
+        "frame": 748,
+        "t": 24.933333,
+        "diff": 14.85
+      },
+      {
+        "frame": 762,
+        "t": 25.4,
+        "diff": 15.53
+      },
+      {
+        "frame": 769,
+        "t": 25.633333,
+        "diff": 13.27
+      },
+      {
+        "frame": 788,
+        "t": 26.266666,
+        "diff": 12.98
+      },
+      {
+        "frame": 801,
+        "t": 26.7,
+        "diff": 4.38
+      },
+      {
+        "frame": 807,
+        "t": 26.9,
+        "diff": 6.99
+      },
+      {
+        "frame": 816,
+        "t": 27.2,
+        "diff": 8.2
+      },
+      {
+        "frame": 819,
+        "t": 27.3,
+        "diff": 12.92
+      },
+      {
+        "frame": 832,
+        "t": 27.733333,
+        "diff": 11.27
+      },
+      {
+        "frame": 841,
+        "t": 28.033333,
+        "diff": 10.31
+      },
+      {
+        "frame": 855,
+        "t": 28.5,
+        "diff": 11.23
+      },
+      {
+        "frame": 868,
+        "t": 28.933333,
+        "diff": 3.99
+      },
+      {
+        "frame": 872,
+        "t": 29.066666,
+        "diff": 6.31
+      },
+      {
+        "frame": 880,
+        "t": 29.333333,
+        "diff": 6.45
+      },
+      {
+        "frame": 896,
+        "t": 29.866666,
+        "diff": 16.01
+      },
+      {
+        "frame": 909,
+        "t": 30.3,
+        "diff": 14.04
+      },
+      {
+        "frame": 913,
+        "t": 30.433333,
+        "diff": 6.42
+      },
+      {
+        "frame": 922,
+        "t": 30.733333,
+        "diff": 8.66
+      },
+      {
+        "frame": 935,
+        "t": 31.166666,
+        "diff": 11.54
+      },
+      {
+        "frame": 950,
+        "t": 31.666666,
+        "diff": 12.78
+      },
+      {
+        "frame": 956,
+        "t": 31.866666,
+        "diff": 6.27
+      },
+      {
+        "frame": 963,
+        "t": 32.1,
+        "diff": 7.3
+      },
+      {
+        "frame": 969,
+        "t": 32.299999,
+        "diff": 4.94
+      },
+      {
+        "frame": 981,
+        "t": 32.7,
+        "diff": 8.09
+      },
+      {
+        "frame": 995,
+        "t": 33.166666,
+        "diff": 8.44
+      },
+      {
+        "frame": 996,
+        "t": 33.2,
+        "diff": 28.93
+      },
+      {
+        "frame": 1004,
+        "t": 33.466666,
+        "diff": 10.15
+      },
+      {
+        "frame": 1006,
+        "t": 33.533333,
+        "diff": 1.12
+      },
+      {
+        "frame": 1015,
+        "t": 33.833333,
+        "diff": 9.94
+      },
+      {
+        "frame": 1028,
+        "t": 34.266666,
+        "diff": 13.25
+      },
+      {
+        "frame": 1042,
+        "t": 34.733333,
+        "diff": 13.55
+      },
+      {
+        "frame": 1048,
+        "t": 34.933333,
+        "diff": 10.57
+      },
+      {
+        "frame": 1052,
+        "t": 35.066666,
+        "diff": 1.69
+      },
+      {
+        "frame": 1059,
+        "t": 35.3,
+        "diff": 1.08
+      },
+      {
+        "frame": 1061,
+        "t": 35.366666,
+        "diff": 13.13
+      },
+      {
+        "frame": 1070,
+        "t": 35.666666,
+        "diff": 11.53
+      },
+      {
+        "frame": 1090,
+        "t": 36.333333,
+        "diff": 13.55
+      },
+      {
+        "frame": 1093,
+        "t": 36.433333,
+        "diff": 7.48
+      },
+      {
+        "frame": 1108,
+        "t": 36.933333,
+        "diff": 8.46
+      },
+      {
+        "frame": 1123,
+        "t": 37.433333,
+        "diff": 10.33
+      },
+      {
+        "frame": 1129,
+        "t": 37.633333,
+        "diff": 9.43
+      },
+      {
+        "frame": 1136,
+        "t": 37.866666,
+        "diff": 7.28
+      },
+      {
+        "frame": 1147,
+        "t": 38.233333,
+        "diff": 14.6
+      },
+      {
+        "frame": 1167,
+        "t": 38.9,
+        "diff": 15.61
+      },
+      {
+        "frame": 1171,
+        "t": 39.033333,
+        "diff": 12.44
+      },
+      {
+        "frame": 1186,
+        "t": 39.533333,
+        "diff": 11.71
+      },
+      {
+        "frame": 1188,
+        "t": 39.6,
+        "diff": 10.51
+      },
+      {
+        "frame": 1210,
+        "t": 40.333333,
+        "diff": 9.8
+      },
+      {
+        "frame": 1223,
+        "t": 40.766666,
+        "diff": 5.53
+      },
+      {
+        "frame": 1229,
+        "t": 40.966666,
+        "diff": 9.52
+      },
+      {
+        "frame": 1241,
+        "t": 41.366666,
+        "diff": 9.8
+      },
+      {
+        "frame": 1253,
+        "t": 41.766666,
+        "diff": 4.71
+      },
+      {
+        "frame": 1259,
+        "t": 41.966666,
+        "diff": 15.51
+      },
+      {
+        "frame": 1273,
+        "t": 42.433333,
+        "diff": 14.69
+      },
+      {
+        "frame": 1278,
+        "t": 42.6,
+        "diff": 9.21
+      },
+      {
+        "frame": 1289,
+        "t": 42.966666,
+        "diff": 6.65
+      },
+      {
+        "frame": 1302,
+        "t": 43.4,
+        "diff": 15.29
+      },
+      {
+        "frame": 1315,
+        "t": 43.833333,
+        "diff": 16.03
+      },
+      {
+        "frame": 1325,
+        "t": 44.166666,
+        "diff": 9.61
+      },
+      {
+        "frame": 1339,
+        "t": 44.633333,
+        "diff": 11.82
+      },
+      {
+        "frame": 1348,
+        "t": 44.933333,
+        "diff": 10.31
+      },
+      {
+        "frame": 1359,
+        "t": 45.3,
+        "diff": 11.71
+      },
+      {
+        "frame": 1363,
+        "t": 45.433333,
+        "diff": 1.08
+      },
+      {
+        "frame": 1366,
+        "t": 45.533333,
+        "diff": 1.23
+      },
+      {
+        "frame": 1372,
+        "t": 45.733333,
+        "diff": 20.46
+      },
+      {
+        "frame": 1396,
+        "t": 46.533333,
+        "diff": 25.2
+      },
+      {
+        "frame": 1415,
+        "t": 47.166666,
+        "diff": 13.13
+      },
+      {
+        "frame": 1422,
+        "t": 47.4,
+        "diff": 7.87
+      },
+      {
+        "frame": 1440,
+        "t": 48.0,
+        "diff": 9.06
+      },
+      {
+        "frame": 1452,
+        "t": 48.4,
+        "diff": 5.99
+      },
+      {
+        "frame": 1467,
+        "t": 48.9,
+        "diff": 5.28
+      },
+      {
+        "frame": 1481,
+        "t": 49.366666,
+        "diff": 5.72
+      },
+      {
+        "frame": 1487,
+        "t": 49.566666,
+        "diff": 11.01
+      },
+      {
+        "frame": 1499,
+        "t": 49.966666,
+        "diff": 14.25
+      },
+      {
+        "frame": 1515,
+        "t": 50.5,
+        "diff": 13.36
+      },
+      {
+        "frame": 1521,
+        "t": 50.7,
+        "diff": 7.1
+      },
+      {
+        "frame": 1534,
+        "t": 51.133333,
+        "diff": 13.47
+      },
+      {
+        "frame": 1545,
+        "t": 51.5,
+        "diff": 12.41
+      },
+      {
+        "frame": 1556,
+        "t": 51.866666,
+        "diff": 8.42
+      },
+      {
+        "frame": 1571,
+        "t": 52.366666,
+        "diff": 20.0
+      },
+      {
+        "frame": 1589,
+        "t": 52.966666,
+        "diff": 18.33
+      },
+      {
+        "frame": 1594,
+        "t": 53.133333,
+        "diff": 1.16
+      },
+      {
+        "frame": 1601,
+        "t": 53.366666,
+        "diff": 9.91
+      },
+      {
+        "frame": 1608,
+        "t": 53.6,
+        "diff": 1.16
+      },
+      {
+        "frame": 1609,
+        "t": 53.633333,
+        "diff": 10.72
+      },
+      {
+        "frame": 1622,
+        "t": 54.066666,
+        "diff": 12.13
+      },
+      {
+        "frame": 1625,
+        "t": 54.166666,
+        "diff": 1.05
+      },
+      {
+        "frame": 1633,
+        "t": 54.433333,
+        "diff": 7.43
+      },
+      {
+        "frame": 1640,
+        "t": 54.666666,
+        "diff": 8.14
+      },
+      {
+        "frame": 1654,
+        "t": 55.133333,
+        "diff": 10.06
+      },
+      {
+        "frame": 1665,
+        "t": 55.5,
+        "diff": 12.32
+      },
+      {
+        "frame": 1677,
+        "t": 55.9,
+        "diff": 11.86
+      },
+      {
+        "frame": 1680,
+        "t": 56.0,
+        "diff": 10.06
+      },
+      {
+        "frame": 1692,
+        "t": 56.4,
+        "diff": 11.97
+      },
+      {
+        "frame": 1700,
+        "t": 56.666666,
+        "diff": 6.1
+      },
+      {
+        "frame": 1710,
+        "t": 57.0,
+        "diff": 7.68
+      },
+      {
+        "frame": 1719,
+        "t": 57.3,
+        "diff": 9.54
+      },
+      {
+        "frame": 1728,
+        "t": 57.6,
+        "diff": 12.33
+      },
+      {
+        "frame": 1744,
+        "t": 58.133333,
+        "diff": 10.94
+      },
+      {
+        "frame": 1755,
+        "t": 58.5,
+        "diff": 4.36
+      },
+      {
+        "frame": 1763,
+        "t": 58.766666,
+        "diff": 9.04
+      },
+      {
+        "frame": 1769,
+        "t": 58.966666,
+        "diff": 11.67
+      },
+      {
+        "frame": 1782,
+        "t": 59.4,
+        "diff": 9.74
+      },
+      {
+        "frame": 1787,
+        "t": 59.566666,
+        "diff": 5.46
+      },
+      {
+        "frame": 1794,
+        "t": 59.8,
+        "diff": 6.31
+      },
+      {
+        "frame": 1807,
+        "t": 60.233333,
+        "diff": 6.73
+      },
+      {
+        "frame": 1817,
+        "t": 60.566666,
+        "diff": 7.56
+      },
+      {
+        "frame": 1827,
+        "t": 60.9,
+        "diff": 6.78
+      },
+      {
+        "frame": 1833,
+        "t": 61.1,
+        "diff": 8.88
+      },
+      {
+        "frame": 1836,
+        "t": 61.2,
+        "diff": 10.86
+      },
+      {
+        "frame": 1850,
+        "t": 61.666666,
+        "diff": 17.17
+      },
+      {
+        "frame": 1863,
+        "t": 62.1,
+        "diff": 11.89
+      },
+      {
+        "frame": 1881,
+        "t": 62.7,
+        "diff": 16.07
+      },
+      {
+        "frame": 1886,
+        "t": 62.866666,
+        "diff": 5.48
+      },
+      {
+        "frame": 1896,
+        "t": 63.2,
+        "diff": 5.11
+      },
+      {
+        "frame": 1908,
+        "t": 63.6,
+        "diff": 5.86
+      },
+      {
+        "frame": 1913,
+        "t": 63.766666,
+        "diff": 7.04
+      },
+      {
+        "frame": 1924,
+        "t": 64.133333,
+        "diff": 17.67
+      },
+      {
+        "frame": 1937,
+        "t": 64.566666,
+        "diff": 15.22
+      }
+    ],
+    "segmentos": [
+      {
+        "de": 0,
+        "ate": 3,
+        "t0": 0.0,
+        "t1": 0.133333,
+        "vazio": false
+      },
+      {
+        "de": 4,
+        "ate": 9,
+        "t0": 0.133333,
+        "t1": 0.333333,
+        "vazio": false
+      },
+      {
+        "de": 10,
+        "ate": 20,
+        "t0": 0.333333,
+        "t1": 0.7,
+        "vazio": false
+      },
+      {
+        "de": 21,
+        "ate": 21,
+        "t0": 0.7,
+        "t1": 0.733333,
+        "vazio": false
+      },
+      {
+        "de": 22,
+        "ate": 22,
+        "t0": 0.733333,
+        "t1": 0.766666,
+        "vazio": false
+      },
+      {
+        "de": 23,
+        "ate": 25,
+        "t0": 0.766666,
+        "t1": 0.866666,
+        "vazio": false
+      },
+      {
+        "de": 26,
+        "ate": 36,
+        "t0": 0.866666,
+        "t1": 1.233333,
+        "vazio": false
+      },
+      {
+        "de": 37,
+        "ate": 51,
+        "t0": 1.233333,
+        "t1": 1.733333,
+        "vazio": false
+      },
+      {
+        "de": 52,
+        "ate": 52,
+        "t0": 1.733333,
+        "t1": 1.766666,
+        "vazio": false
+      },
+      {
+        "de": 53,
+        "ate": 63,
+        "t0": 1.766666,
+        "t1": 2.133333,
+        "vazio": false
+      },
+      {
+        "de": 64,
+        "ate": 64,
+        "t0": 2.133333,
+        "t1": 2.166666,
+        "vazio": false
+      },
+      {
+        "de": 65,
+        "ate": 71,
+        "t0": 2.166666,
+        "t1": 2.4,
+        "vazio": false
+      },
+      {
+        "de": 72,
+        "ate": 78,
+        "t0": 2.4,
+        "t1": 2.633333,
+        "vazio": false
+      },
+      {
+        "de": 79,
+        "ate": 95,
+        "t0": 2.633333,
+        "t1": 3.2,
+        "vazio": false
+      },
+      {
+        "de": 96,
+        "ate": 100,
+        "t0": 3.2,
+        "t1": 3.366666,
+        "vazio": false
+      },
+      {
+        "de": 101,
+        "ate": 116,
+        "t0": 3.366666,
+        "t1": 3.9,
+        "vazio": false
+      },
+      {
+        "de": 117,
+        "ate": 125,
+        "t0": 3.9,
+        "t1": 4.2,
+        "vazio": false
+      },
+      {
+        "de": 126,
+        "ate": 135,
+        "t0": 4.2,
+        "t1": 4.533333,
+        "vazio": false
+      },
+      {
+        "de": 136,
+        "ate": 144,
+        "t0": 4.533333,
+        "t1": 4.833333,
+        "vazio": false
+      },
+      {
+        "de": 145,
+        "ate": 146,
+        "t0": 4.833333,
+        "t1": 4.9,
+        "vazio": false
+      },
+      {
+        "de": 147,
+        "ate": 153,
+        "t0": 4.9,
+        "t1": 5.133333,
+        "vazio": false
+      },
+      {
+        "de": 154,
+        "ate": 156,
+        "t0": 5.133333,
+        "t1": 5.233333,
+        "vazio": false
+      },
+      {
+        "de": 157,
+        "ate": 179,
+        "t0": 5.233333,
+        "t1": 6.0,
+        "vazio": false
+      },
+      {
+        "de": 180,
+        "ate": 192,
+        "t0": 6.0,
+        "t1": 6.433333,
+        "vazio": false
+      },
+      {
+        "de": 193,
+        "ate": 197,
+        "t0": 6.433333,
+        "t1": 6.6,
+        "vazio": false
+      },
+      {
+        "de": 198,
+        "ate": 213,
+        "t0": 6.6,
+        "t1": 7.133333,
+        "vazio": false
+      },
+      {
+        "de": 214,
+        "ate": 217,
+        "t0": 7.133333,
+        "t1": 7.266666,
+        "vazio": false
+      },
+      {
+        "de": 218,
+        "ate": 226,
+        "t0": 7.266666,
+        "t1": 7.566666,
+        "vazio": false
+      },
+      {
+        "de": 227,
+        "ate": 233,
+        "t0": 7.566666,
+        "t1": 7.8,
+        "vazio": false
+      },
+      {
+        "de": 234,
+        "ate": 238,
+        "t0": 7.8,
+        "t1": 7.966666,
+        "vazio": false
+      },
+      {
+        "de": 239,
+        "ate": 247,
+        "t0": 7.966666,
+        "t1": 8.266666,
+        "vazio": false
+      },
+      {
+        "de": 248,
+        "ate": 263,
+        "t0": 8.266666,
+        "t1": 8.8,
+        "vazio": false
+      },
+      {
+        "de": 264,
+        "ate": 275,
+        "t0": 8.8,
+        "t1": 9.2,
+        "vazio": false
+      },
+      {
+        "de": 276,
+        "ate": 284,
+        "t0": 9.2,
+        "t1": 9.5,
+        "vazio": false
+      },
+      {
+        "de": 285,
+        "ate": 300,
+        "t0": 9.5,
+        "t1": 10.033333,
+        "vazio": false
+      },
+      {
+        "de": 301,
+        "ate": 311,
+        "t0": 10.033333,
+        "t1": 10.4,
+        "vazio": false
+      },
+      {
+        "de": 312,
+        "ate": 324,
+        "t0": 10.4,
+        "t1": 10.833333,
+        "vazio": false
+      },
+      {
+        "de": 325,
+        "ate": 333,
+        "t0": 10.833333,
+        "t1": 11.133333,
+        "vazio": false
+      },
+      {
+        "de": 334,
+        "ate": 341,
+        "t0": 11.133333,
+        "t1": 11.4,
+        "vazio": false
+      },
+      {
+        "de": 342,
+        "ate": 355,
+        "t0": 11.4,
+        "t1": 11.866666,
+        "vazio": false
+      },
+      {
+        "de": 356,
+        "ate": 362,
+        "t0": 11.866666,
+        "t1": 12.1,
+        "vazio": false
+      },
+      {
+        "de": 363,
+        "ate": 377,
+        "t0": 12.1,
+        "t1": 12.6,
+        "vazio": false
+      },
+      {
+        "de": 378,
+        "ate": 386,
+        "t0": 12.6,
+        "t1": 12.9,
+        "vazio": false
+      },
+      {
+        "de": 387,
+        "ate": 397,
+        "t0": 12.9,
+        "t1": 13.266666,
+        "vazio": false
+      },
+      {
+        "de": 398,
+        "ate": 403,
+        "t0": 13.266666,
+        "t1": 13.466666,
+        "vazio": false
+      },
+      {
+        "de": 404,
+        "ate": 409,
+        "t0": 13.466666,
+        "t1": 13.666666,
+        "vazio": false
+      },
+      {
+        "de": 410,
+        "ate": 419,
+        "t0": 13.666666,
+        "t1": 14.0,
+        "vazio": false
+      },
+      {
+        "de": 420,
+        "ate": 421,
+        "t0": 14.0,
+        "t1": 14.066666,
+        "vazio": false
+      },
+      {
+        "de": 422,
+        "ate": 424,
+        "t0": 14.066666,
+        "t1": 14.166666,
+        "vazio": false
+      },
+      {
+        "de": 425,
+        "ate": 441,
+        "t0": 14.166666,
+        "t1": 14.733333,
+        "vazio": false
+      },
+      {
+        "de": 442,
+        "ate": 449,
+        "t0": 14.733333,
+        "t1": 15.0,
+        "vazio": false
+      },
+      {
+        "de": 450,
+        "ate": 451,
+        "t0": 15.0,
+        "t1": 15.066666,
+        "vazio": false
+      },
+      {
+        "de": 452,
+        "ate": 458,
+        "t0": 15.066666,
+        "t1": 15.3,
+        "vazio": false
+      },
+      {
+        "de": 459,
+        "ate": 467,
+        "t0": 15.3,
+        "t1": 15.6,
+        "vazio": false
+      },
+      {
+        "de": 468,
+        "ate": 468,
+        "t0": 15.6,
+        "t1": 15.633333,
+        "vazio": false
+      },
+      {
+        "de": 469,
+        "ate": 474,
+        "t0": 15.633333,
+        "t1": 15.833333,
+        "vazio": false
+      },
+      {
+        "de": 475,
+        "ate": 486,
+        "t0": 15.833333,
+        "t1": 16.233333,
+        "vazio": false
+      },
+      {
+        "de": 487,
+        "ate": 495,
+        "t0": 16.233333,
+        "t1": 16.533333,
+        "vazio": false
+      },
+      {
+        "de": 496,
+        "ate": 498,
+        "t0": 16.533333,
+        "t1": 16.633333,
+        "vazio": false
+      },
+      {
+        "de": 499,
+        "ate": 505,
+        "t0": 16.633333,
+        "t1": 16.866666,
+        "vazio": false
+      },
+      {
+        "de": 506,
+        "ate": 511,
+        "t0": 16.866666,
+        "t1": 17.066666,
+        "vazio": false
+      },
+      {
+        "de": 512,
+        "ate": 528,
+        "t0": 17.066666,
+        "t1": 17.633333,
+        "vazio": false
+      },
+      {
+        "de": 529,
+        "ate": 531,
+        "t0": 17.633333,
+        "t1": 17.733333,
+        "vazio": false
+      },
+      {
+        "de": 532,
+        "ate": 538,
+        "t0": 17.733333,
+        "t1": 17.966666,
+        "vazio": false
+      },
+      {
+        "de": 539,
+        "ate": 542,
+        "t0": 17.966666,
+        "t1": 18.1,
+        "vazio": false
+      },
+      {
+        "de": 543,
+        "ate": 551,
+        "t0": 18.1,
+        "t1": 18.4,
+        "vazio": false
+      },
+      {
+        "de": 552,
+        "ate": 565,
+        "t0": 18.4,
+        "t1": 18.866666,
+        "vazio": false
+      },
+      {
+        "de": 566,
+        "ate": 568,
+        "t0": 18.866666,
+        "t1": 18.966666,
+        "vazio": false
+      },
+      {
+        "de": 569,
+        "ate": 575,
+        "t0": 18.966666,
+        "t1": 19.2,
+        "vazio": false
+      },
+      {
+        "de": 576,
+        "ate": 581,
+        "t0": 19.2,
+        "t1": 19.4,
+        "vazio": false
+      },
+      {
+        "de": 582,
+        "ate": 590,
+        "t0": 19.4,
+        "t1": 19.7,
+        "vazio": false
+      },
+      {
+        "de": 591,
+        "ate": 593,
+        "t0": 19.7,
+        "t1": 19.8,
+        "vazio": false
+      },
+      {
+        "de": 594,
+        "ate": 607,
+        "t0": 19.8,
+        "t1": 20.266666,
+        "vazio": false
+      },
+      {
+        "de": 608,
+        "ate": 613,
+        "t0": 20.266666,
+        "t1": 20.466666,
+        "vazio": false
+      },
+      {
+        "de": 614,
+        "ate": 621,
+        "t0": 20.466666,
+        "t1": 20.733333,
+        "vazio": false
+      },
+      {
+        "de": 622,
+        "ate": 634,
+        "t0": 20.733333,
+        "t1": 21.166666,
+        "vazio": false
+      },
+      {
+        "de": 635,
+        "ate": 639,
+        "t0": 21.166666,
+        "t1": 21.333333,
+        "vazio": false
+      },
+      {
+        "de": 640,
+        "ate": 652,
+        "t0": 21.333333,
+        "t1": 21.766666,
+        "vazio": false
+      },
+      {
+        "de": 653,
+        "ate": 665,
+        "t0": 21.766666,
+        "t1": 22.2,
+        "vazio": false
+      },
+      {
+        "de": 666,
+        "ate": 677,
+        "t0": 22.2,
+        "t1": 22.6,
+        "vazio": false
+      },
+      {
+        "de": 678,
+        "ate": 692,
+        "t0": 22.6,
+        "t1": 23.1,
+        "vazio": false
+      },
+      {
+        "de": 693,
+        "ate": 703,
+        "t0": 23.1,
+        "t1": 23.466666,
+        "vazio": false
+      },
+      {
+        "de": 704,
+        "ate": 721,
+        "t0": 23.466666,
+        "t1": 24.066666,
+        "vazio": false
+      },
+      {
+        "de": 722,
+        "ate": 737,
+        "t0": 24.066666,
+        "t1": 24.6,
+        "vazio": false
+      },
+      {
+        "de": 738,
+        "ate": 745,
+        "t0": 24.6,
+        "t1": 24.866666,
+        "vazio": false
+      },
+      {
+        "de": 746,
+        "ate": 747,
+        "t0": 24.866666,
+        "t1": 24.933333,
+        "vazio": false
+      },
+      {
+        "de": 748,
+        "ate": 761,
+        "t0": 24.933333,
+        "t1": 25.4,
+        "vazio": false
+      },
+      {
+        "de": 762,
+        "ate": 768,
+        "t0": 25.4,
+        "t1": 25.633333,
+        "vazio": false
+      },
+      {
+        "de": 769,
+        "ate": 787,
+        "t0": 25.633333,
+        "t1": 26.266666,
+        "vazio": false
+      },
+      {
+        "de": 788,
+        "ate": 800,
+        "t0": 26.266666,
+        "t1": 26.7,
+        "vazio": false
+      },
+      {
+        "de": 801,
+        "ate": 806,
+        "t0": 26.7,
+        "t1": 26.9,
+        "vazio": false
+      },
+      {
+        "de": 807,
+        "ate": 815,
+        "t0": 26.9,
+        "t1": 27.2,
+        "vazio": false
+      },
+      {
+        "de": 816,
+        "ate": 818,
+        "t0": 27.2,
+        "t1": 27.3,
+        "vazio": false
+      },
+      {
+        "de": 819,
+        "ate": 831,
+        "t0": 27.3,
+        "t1": 27.733333,
+        "vazio": false
+      },
+      {
+        "de": 832,
+        "ate": 840,
+        "t0": 27.733333,
+        "t1": 28.033333,
+        "vazio": false
+      },
+      {
+        "de": 841,
+        "ate": 854,
+        "t0": 28.033333,
+        "t1": 28.5,
+        "vazio": false
+      },
+      {
+        "de": 855,
+        "ate": 867,
+        "t0": 28.5,
+        "t1": 28.933333,
+        "vazio": false
+      },
+      {
+        "de": 868,
+        "ate": 871,
+        "t0": 28.933333,
+        "t1": 29.066666,
+        "vazio": false
+      },
+      {
+        "de": 872,
+        "ate": 879,
+        "t0": 29.066666,
+        "t1": 29.333333,
+        "vazio": false
+      },
+      {
+        "de": 880,
+        "ate": 895,
+        "t0": 29.333333,
+        "t1": 29.866666,
+        "vazio": false
+      },
+      {
+        "de": 896,
+        "ate": 908,
+        "t0": 29.866666,
+        "t1": 30.3,
+        "vazio": false
+      },
+      {
+        "de": 909,
+        "ate": 912,
+        "t0": 30.3,
+        "t1": 30.433333,
+        "vazio": false
+      },
+      {
+        "de": 913,
+        "ate": 921,
+        "t0": 30.433333,
+        "t1": 30.733333,
+        "vazio": false
+      },
+      {
+        "de": 922,
+        "ate": 934,
+        "t0": 30.733333,
+        "t1": 31.166666,
+        "vazio": false
+      },
+      {
+        "de": 935,
+        "ate": 949,
+        "t0": 31.166666,
+        "t1": 31.666666,
+        "vazio": false
+      },
+      {
+        "de": 950,
+        "ate": 955,
+        "t0": 31.666666,
+        "t1": 31.866666,
+        "vazio": false
+      },
+      {
+        "de": 956,
+        "ate": 962,
+        "t0": 31.866666,
+        "t1": 32.1,
+        "vazio": false
+      },
+      {
+        "de": 963,
+        "ate": 968,
+        "t0": 32.1,
+        "t1": 32.299999,
+        "vazio": false
+      },
+      {
+        "de": 969,
+        "ate": 980,
+        "t0": 32.299999,
+        "t1": 32.7,
+        "vazio": false
+      },
+      {
+        "de": 981,
+        "ate": 994,
+        "t0": 32.7,
+        "t1": 33.166666,
+        "vazio": false
+      },
+      {
+        "de": 995,
+        "ate": 995,
+        "t0": 33.166666,
+        "t1": 33.2,
+        "vazio": false
+      },
+      {
+        "de": 996,
+        "ate": 1003,
+        "t0": 33.2,
+        "t1": 33.466666,
+        "vazio": false
+      },
+      {
+        "de": 1004,
+        "ate": 1005,
+        "t0": 33.466666,
+        "t1": 33.533333,
+        "vazio": false
+      },
+      {
+        "de": 1006,
+        "ate": 1014,
+        "t0": 33.533333,
+        "t1": 33.833333,
+        "vazio": false
+      },
+      {
+        "de": 1015,
+        "ate": 1027,
+        "t0": 33.833333,
+        "t1": 34.266666,
+        "vazio": false
+      },
+      {
+        "de": 1028,
+        "ate": 1041,
+        "t0": 34.266666,
+        "t1": 34.733333,
+        "vazio": false
+      },
+      {
+        "de": 1042,
+        "ate": 1047,
+        "t0": 34.733333,
+        "t1": 34.933333,
+        "vazio": false
+      },
+      {
+        "de": 1048,
+        "ate": 1051,
+        "t0": 34.933333,
+        "t1": 35.066666,
+        "vazio": false
+      },
+      {
+        "de": 1052,
+        "ate": 1058,
+        "t0": 35.066666,
+        "t1": 35.3,
+        "vazio": false
+      },
+      {
+        "de": 1059,
+        "ate": 1060,
+        "t0": 35.3,
+        "t1": 35.366666,
+        "vazio": false
+      },
+      {
+        "de": 1061,
+        "ate": 1069,
+        "t0": 35.366666,
+        "t1": 35.666666,
+        "vazio": false
+      },
+      {
+        "de": 1070,
+        "ate": 1089,
+        "t0": 35.666666,
+        "t1": 36.333333,
+        "vazio": false
+      },
+      {
+        "de": 1090,
+        "ate": 1092,
+        "t0": 36.333333,
+        "t1": 36.433333,
+        "vazio": false
+      },
+      {
+        "de": 1093,
+        "ate": 1107,
+        "t0": 36.433333,
+        "t1": 36.933333,
+        "vazio": false
+      },
+      {
+        "de": 1108,
+        "ate": 1122,
+        "t0": 36.933333,
+        "t1": 37.433333,
+        "vazio": false
+      },
+      {
+        "de": 1123,
+        "ate": 1128,
+        "t0": 37.433333,
+        "t1": 37.633333,
+        "vazio": false
+      },
+      {
+        "de": 1129,
+        "ate": 1135,
+        "t0": 37.633333,
+        "t1": 37.866666,
+        "vazio": false
+      },
+      {
+        "de": 1136,
+        "ate": 1146,
+        "t0": 37.866666,
+        "t1": 38.233333,
+        "vazio": false
+      },
+      {
+        "de": 1147,
+        "ate": 1166,
+        "t0": 38.233333,
+        "t1": 38.9,
+        "vazio": false
+      },
+      {
+        "de": 1167,
+        "ate": 1170,
+        "t0": 38.9,
+        "t1": 39.033333,
+        "vazio": false
+      },
+      {
+        "de": 1171,
+        "ate": 1185,
+        "t0": 39.033333,
+        "t1": 39.533333,
+        "vazio": false
+      },
+      {
+        "de": 1186,
+        "ate": 1187,
+        "t0": 39.533333,
+        "t1": 39.6,
+        "vazio": false
+      },
+      {
+        "de": 1188,
+        "ate": 1209,
+        "t0": 39.6,
+        "t1": 40.333333,
+        "vazio": false
+      },
+      {
+        "de": 1210,
+        "ate": 1222,
+        "t0": 40.333333,
+        "t1": 40.766666,
+        "vazio": false
+      },
+      {
+        "de": 1223,
+        "ate": 1228,
+        "t0": 40.766666,
+        "t1": 40.966666,
+        "vazio": false
+      },
+      {
+        "de": 1229,
+        "ate": 1240,
+        "t0": 40.966666,
+        "t1": 41.366666,
+        "vazio": false
+      },
+      {
+        "de": 1241,
+        "ate": 1252,
+        "t0": 41.366666,
+        "t1": 41.766666,
+        "vazio": false
+      },
+      {
+        "de": 1253,
+        "ate": 1258,
+        "t0": 41.766666,
+        "t1": 41.966666,
+        "vazio": false
+      },
+      {
+        "de": 1259,
+        "ate": 1272,
+        "t0": 41.966666,
+        "t1": 42.433333,
+        "vazio": false
+      },
+      {
+        "de": 1273,
+        "ate": 1277,
+        "t0": 42.433333,
+        "t1": 42.6,
+        "vazio": false
+      },
+      {
+        "de": 1278,
+        "ate": 1288,
+        "t0": 42.6,
+        "t1": 42.966666,
+        "vazio": false
+      },
+      {
+        "de": 1289,
+        "ate": 1301,
+        "t0": 42.966666,
+        "t1": 43.4,
+        "vazio": false
+      },
+      {
+        "de": 1302,
+        "ate": 1314,
+        "t0": 43.4,
+        "t1": 43.833333,
+        "vazio": false
+      },
+      {
+        "de": 1315,
+        "ate": 1324,
+        "t0": 43.833333,
+        "t1": 44.166666,
+        "vazio": false
+      },
+      {
+        "de": 1325,
+        "ate": 1338,
+        "t0": 44.166666,
+        "t1": 44.633333,
+        "vazio": false
+      },
+      {
+        "de": 1339,
+        "ate": 1347,
+        "t0": 44.633333,
+        "t1": 44.933333,
+        "vazio": false
+      },
+      {
+        "de": 1348,
+        "ate": 1358,
+        "t0": 44.933333,
+        "t1": 45.3,
+        "vazio": false
+      },
+      {
+        "de": 1359,
+        "ate": 1362,
+        "t0": 45.3,
+        "t1": 45.433333,
+        "vazio": false
+      },
+      {
+        "de": 1363,
+        "ate": 1365,
+        "t0": 45.433333,
+        "t1": 45.533333,
+        "vazio": false
+      },
+      {
+        "de": 1366,
+        "ate": 1371,
+        "t0": 45.533333,
+        "t1": 45.733333,
+        "vazio": false
+      },
+      {
+        "de": 1372,
+        "ate": 1395,
+        "t0": 45.733333,
+        "t1": 46.533333,
+        "vazio": false
+      },
+      {
+        "de": 1396,
+        "ate": 1414,
+        "t0": 46.533333,
+        "t1": 47.166666,
+        "vazio": false
+      },
+      {
+        "de": 1415,
+        "ate": 1421,
+        "t0": 47.166666,
+        "t1": 47.4,
+        "vazio": false
+      },
+      {
+        "de": 1422,
+        "ate": 1439,
+        "t0": 47.4,
+        "t1": 48.0,
+        "vazio": false
+      },
+      {
+        "de": 1440,
+        "ate": 1451,
+        "t0": 48.0,
+        "t1": 48.4,
+        "vazio": false
+      },
+      {
+        "de": 1452,
+        "ate": 1466,
+        "t0": 48.4,
+        "t1": 48.9,
+        "vazio": false
+      },
+      {
+        "de": 1467,
+        "ate": 1480,
+        "t0": 48.9,
+        "t1": 49.366666,
+        "vazio": false
+      },
+      {
+        "de": 1481,
+        "ate": 1486,
+        "t0": 49.366666,
+        "t1": 49.566666,
+        "vazio": false
+      },
+      {
+        "de": 1487,
+        "ate": 1498,
+        "t0": 49.566666,
+        "t1": 49.966666,
+        "vazio": false
+      },
+      {
+        "de": 1499,
+        "ate": 1514,
+        "t0": 49.966666,
+        "t1": 50.5,
+        "vazio": false
+      },
+      {
+        "de": 1515,
+        "ate": 1520,
+        "t0": 50.5,
+        "t1": 50.7,
+        "vazio": false
+      },
+      {
+        "de": 1521,
+        "ate": 1533,
+        "t0": 50.7,
+        "t1": 51.133333,
+        "vazio": false
+      },
+      {
+        "de": 1534,
+        "ate": 1544,
+        "t0": 51.133333,
+        "t1": 51.5,
+        "vazio": false
+      },
+      {
+        "de": 1545,
+        "ate": 1555,
+        "t0": 51.5,
+        "t1": 51.866666,
+        "vazio": false
+      },
+      {
+        "de": 1556,
+        "ate": 1570,
+        "t0": 51.866666,
+        "t1": 52.366666,
+        "vazio": false
+      },
+      {
+        "de": 1571,
+        "ate": 1588,
+        "t0": 52.366666,
+        "t1": 52.966666,
+        "vazio": false
+      },
+      {
+        "de": 1589,
+        "ate": 1593,
+        "t0": 52.966666,
+        "t1": 53.133333,
+        "vazio": false
+      },
+      {
+        "de": 1594,
+        "ate": 1600,
+        "t0": 53.133333,
+        "t1": 53.366666,
+        "vazio": false
+      },
+      {
+        "de": 1601,
+        "ate": 1607,
+        "t0": 53.366666,
+        "t1": 53.6,
+        "vazio": false
+      },
+      {
+        "de": 1608,
+        "ate": 1608,
+        "t0": 53.6,
+        "t1": 53.633333,
+        "vazio": false
+      },
+      {
+        "de": 1609,
+        "ate": 1621,
+        "t0": 53.633333,
+        "t1": 54.066666,
+        "vazio": false
+      },
+      {
+        "de": 1622,
+        "ate": 1624,
+        "t0": 54.066666,
+        "t1": 54.166666,
+        "vazio": false
+      },
+      {
+        "de": 1625,
+        "ate": 1632,
+        "t0": 54.166666,
+        "t1": 54.433333,
+        "vazio": false
+      },
+      {
+        "de": 1633,
+        "ate": 1639,
+        "t0": 54.433333,
+        "t1": 54.666666,
+        "vazio": false
+      },
+      {
+        "de": 1640,
+        "ate": 1653,
+        "t0": 54.666666,
+        "t1": 55.133333,
+        "vazio": false
+      },
+      {
+        "de": 1654,
+        "ate": 1664,
+        "t0": 55.133333,
+        "t1": 55.5,
+        "vazio": false
+      },
+      {
+        "de": 1665,
+        "ate": 1676,
+        "t0": 55.5,
+        "t1": 55.9,
+        "vazio": false
+      },
+      {
+        "de": 1677,
+        "ate": 1679,
+        "t0": 55.9,
+        "t1": 56.0,
+        "vazio": false
+      },
+      {
+        "de": 1680,
+        "ate": 1691,
+        "t0": 56.0,
+        "t1": 56.4,
+        "vazio": false
+      },
+      {
+        "de": 1692,
+        "ate": 1699,
+        "t0": 56.4,
+        "t1": 56.666666,
+        "vazio": false
+      },
+      {
+        "de": 1700,
+        "ate": 1709,
+        "t0": 56.666666,
+        "t1": 57.0,
+        "vazio": false
+      },
+      {
+        "de": 1710,
+        "ate": 1718,
+        "t0": 57.0,
+        "t1": 57.3,
+        "vazio": false
+      },
+      {
+        "de": 1719,
+        "ate": 1727,
+        "t0": 57.3,
+        "t1": 57.6,
+        "vazio": false
+      },
+      {
+        "de": 1728,
+        "ate": 1743,
+        "t0": 57.6,
+        "t1": 58.133333,
+        "vazio": false
+      },
+      {
+        "de": 1744,
+        "ate": 1754,
+        "t0": 58.133333,
+        "t1": 58.5,
+        "vazio": false
+      },
+      {
+        "de": 1755,
+        "ate": 1762,
+        "t0": 58.5,
+        "t1": 58.766666,
+        "vazio": false
+      },
+      {
+        "de": 1763,
+        "ate": 1768,
+        "t0": 58.766666,
+        "t1": 58.966666,
+        "vazio": false
+      },
+      {
+        "de": 1769,
+        "ate": 1781,
+        "t0": 58.966666,
+        "t1": 59.4,
+        "vazio": false
+      },
+      {
+        "de": 1782,
+        "ate": 1786,
+        "t0": 59.4,
+        "t1": 59.566666,
+        "vazio": false
+      },
+      {
+        "de": 1787,
+        "ate": 1793,
+        "t0": 59.566666,
+        "t1": 59.8,
+        "vazio": false
+      },
+      {
+        "de": 1794,
+        "ate": 1806,
+        "t0": 59.8,
+        "t1": 60.233333,
+        "vazio": false
+      },
+      {
+        "de": 1807,
+        "ate": 1816,
+        "t0": 60.233333,
+        "t1": 60.566666,
+        "vazio": false
+      },
+      {
+        "de": 1817,
+        "ate": 1826,
+        "t0": 60.566666,
+        "t1": 60.9,
+        "vazio": false
+      },
+      {
+        "de": 1827,
+        "ate": 1832,
+        "t0": 60.9,
+        "t1": 61.1,
+        "vazio": false
+      },
+      {
+        "de": 1833,
+        "ate": 1835,
+        "t0": 61.1,
+        "t1": 61.2,
+        "vazio": false
+      },
+      {
+        "de": 1836,
+        "ate": 1849,
+        "t0": 61.2,
+        "t1": 61.666666,
+        "vazio": false
+      },
+      {
+        "de": 1850,
+        "ate": 1862,
+        "t0": 61.666666,
+        "t1": 62.1,
+        "vazio": false
+      },
+      {
+        "de": 1863,
+        "ate": 1880,
+        "t0": 62.1,
+        "t1": 62.7,
+        "vazio": false
+      },
+      {
+        "de": 1881,
+        "ate": 1885,
+        "t0": 62.7,
+        "t1": 62.866666,
+        "vazio": false
+      },
+      {
+        "de": 1886,
+        "ate": 1895,
+        "t0": 62.866666,
+        "t1": 63.2,
+        "vazio": false
+      },
+      {
+        "de": 1896,
+        "ate": 1907,
+        "t0": 63.2,
+        "t1": 63.6,
+        "vazio": false
+      },
+      {
+        "de": 1908,
+        "ate": 1912,
+        "t0": 63.6,
+        "t1": 63.766666,
+        "vazio": false
+      },
+      {
+        "de": 1913,
+        "ate": 1923,
+        "t0": 63.766666,
+        "t1": 64.133333,
+        "vazio": false
+      },
+      {
+        "de": 1924,
+        "ate": 1936,
+        "t0": 64.133333,
+        "t1": 64.566666,
+        "vazio": false
+      },
+      {
+        "de": 1937,
+        "ate": 1944,
+        "t0": 64.566666,
+        "t1": 64.833333,
+        "vazio": false
+      }
+    ]
+  }
+}

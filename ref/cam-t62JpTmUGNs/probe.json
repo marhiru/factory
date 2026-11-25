@@ -1,0 +1,18 @@
+{
+  "path": "ref/cam-t62JpTmUGNs/source.mp4",
+  "duration": 61.734,
+  "width": 1080,
+  "height": 1920,
+  "fps": 30.0,
+  "fps_str": "30/1",
+  "nb_frames": 1851,
+  "vcodec": "h264",
+  "pix_fmt": "yuv420p",
+  "bitrate": 4331491,
+  "size_bytes": 33425039,
+  "audio": {
+    "codec": "opus",
+    "sample_rate": 48000,
+    "channels": 2
+  }
+}
