@@ -62,6 +62,21 @@ export const SU = 0.00216; // metres per design unit: 1000 units = 2.16 m
 export const SU_SWING = 2.3 / 1830; // swing canvas: rope of 1830 units = 2.3 m
 const BODY = (() => { const g = new THREE.PlaneGeometry(600 * SU, 1000 * SU); g.translate(0, (975 - 500) * SU, 0); return g; })();
 const CARD = new THREE.PlaneGeometry(1, 1);
+/** folga do cartão do elenco em unidades de desenho (r7, assets): a canvas 600 x 1000 cortava em linha reta o que passa da borda
+ *  (leque aberto, braço apontando, dedo, plumas da peruca: até 165 unidades de lado e 36 no topo; ver skills/assets/scripts/cartao-limites.mjs).
+ *  O desenho continua no espaço 600 x 1000 (sola em y = 975, x = 300): só a canvas e o plano crescem em volta. */
+export type CardM = { x: number; top: number; bot: number };
+export const CARD_M: CardM = { x: 180, top: 60, bot: 10 };
+/** plano do cartão com folga (segX/segY para deformação de pano); userData.cardM avisa o Actor para remapear as zonas do shader */
+export const cardGeo = (m: CardM = CARD_M, segX = 1, segY = 1) => {
+  const W = 600 + 2 * m.x, H = 1000 + m.top + m.bot;
+  const g = new THREE.PlaneGeometry(W * SU, H * SU, segX, segY); g.translate(0, (975 + m.top - H / 2) * SU, 0);
+  g.userData.cardM = m; return g;
+};
+/** tamanho da canvas (px) do cartão com folga para a escala k (k = px por unidade de desenho) */
+export const cardPx = (k: number, m: CardM = CARD_M): [number, number] => [Math.round((600 + 2 * m.x) * k), Math.round((1000 + m.top + m.bot) * k)];
+/** envolve o draw do elenco: desloca a origem para dentro da folga (o desenho não muda) */
+export const cardDraw = (draw: (p: Pen) => void, m: CardM = CARD_M) => (p: Pen) => { p.g.translate(m.x, m.top); draw(p); };
 /** world roots that hold actors (to find the scene's sun when world.ts does not pass it) */
 const ROOTS = new Set<THREE.Object3D>();
 
@@ -75,6 +90,8 @@ export class Actor {
     this.dmat = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: blank, alphaTest: 0.5, side: THREE.DoubleSide });
     this.mesh = new THREE.Mesh(geo, this.mat);
     this.mesh.customDepthMaterial = this.dmat;
+    const m = geo.userData.cardM as CardM | undefined; // cartão com folga: zonas do shader voltam ao espaço 600 x 1000
+    if (m) { const W = 600 + 2 * m.x, H = 1000 + m.top + m.bot; (this.mat.userData.uUvA as { value: THREE.Vector4 }).value.set(m.x / W, m.bot / H, W / 600, H / 1000); }
     // rim width is in output pixels: tell the card shader the render height (1920 = 1080 x 1920 frame)
     this.mesh.onBeforeRender = (r) => { const rt = r.getRenderTarget(); CARD_K.uPx.value = (rt ? rt.height : r.domElement.height) / 1920; };
     this.mesh.castShadow = false; this.mesh.receiveShadow = true; this.mesh.visible = false;

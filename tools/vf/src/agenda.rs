@@ -15,6 +15,14 @@ use std::path::PathBuf;
 
 const LABEL: &str = "com.video-factory.agenda";
 
+/// Pré-publicação: o vídeo sobe como não-listado esta quantidade de segundos antes da hora pública.
+const ANTE_SEG: i64 = 3 * 3600;
+
+/// Pedido público do YouTube na agenda local: entra na pré-publicação não-listada.
+fn pre_publicar(args: &[String]) -> bool {
+    args.iter().any(|a| matches!(a.as_str(), "mode=publico" | "modo=publico" | "mode=público" | "modo=público" | "mode=public" | "modo=public"))
+}
+
 fn dir(sub: &str) -> PathBuf {
     crate::auth::cfg_dir().join("agenda").join(sub)
 }
@@ -48,10 +56,15 @@ pub fn enqueue(args: &[String], quando: i64, plataforma: &str, conta: &str) -> R
     let d = dir("pendente");
     std::fs::create_dir_all(&d)?;
     let id = format!("{}-{}", tempo::rfc3339(quando).replace([':', '-'], "").trim_end_matches('Z'), crate::net::rand_hex(3));
-    let job = json!({
+    let mut job = json!({
         "id": id, "quando": quando, "quando_local": tempo::local(quando), "plataforma": plataforma, "conta": conta,
         "cwd": std::env::current_dir()?.display().to_string(), "args": args, "criado": tempo::rfc3339(tempo::now())
     });
+    if plataforma == "yt" && pre_publicar(args) {
+        let pre = quando.saturating_sub(ANTE_SEG);
+        job["pre_quando"] = json!(pre);
+        job["pre_local"] = json!(tempo::local(pre));
+    }
     crate::util::write_json(&d.join(format!("{id}.json")), &job)?;
     if !runner_on() {
         eprintln!("ATENÇÃO: nada está rodando a agenda nesta máquina. Rode uma vez: vf agenda install\n  (o post sai na hora só se o computador estiver ligado; com ele desligado, sai na próxima vez que ligar)");
@@ -95,7 +108,7 @@ fn local_cmd(args: &[String]) -> Result<()> {
     if off {
         println!("YouTube/{conta}: volta ao publishAt nativo");
     } else {
-        println!("YouTube/{conta}: vf publish ... at=... agora passa pela agenda local (sobe como público na hora; precisa de vf agenda install e do Mac ligado). `local=0` num comando força o publishAt nativo.");
+        println!("YouTube/{conta}: vf publish ... at=... agora passa pela agenda local (não-listado 3 h antes, público na hora; precisa de vf agenda install e do Mac ligado). `local=0` num comando força o publishAt nativo.");
     }
     Ok(())
 }
@@ -105,15 +118,21 @@ pub fn run(args: &[String]) -> Result<()> {
         return local_cmd(&args[1..]);
     }
     let (action, rest) = match args.first().map(|s| s.as_str()) {
-        Some(a @ ("list" | "ls" | "run" | "cancel" | "retry" | "install" | "uninstall")) => (a, &args[1..]),
-        Some(x) if !x.contains('=') => bail!("ação desconhecida: {x} (list | run | cancel id= | retry id= | local <conta> [off] | install | uninstall)"),
+        Some(a @ ("list" | "ls" | "run" | "cancel" | "retry" | "publicar" | "install" | "uninstall")) => (a, &args[1..]),
+        Some(x) if !x.contains('=') => bail!("ação desconhecida: {x} (list | run | cancel id= | retry id= | publicar id= | local <conta> [off] | install | uninstall)"),
         _ => ("list", args),
     };
     let kv = Kv::parse(rest, &[])?;
-    kv.check_known(&["id"])?;
+    kv.check_known(&["id", "conta", "account"])?;
     match action {
         "list" | "ls" => list(),
         "run" => run_due(),
+        "publicar" => {
+            let id = kv.get("id").context("diga o ID do vídeo: id=<ID> (vf agenda list)")?;
+            let res = crate::platform::yt_set_public(kv.get("conta").or(kv.get("account")), id)?;
+            println!("{}", serde_json::to_string_pretty(&res)?);
+            Ok(())
+        }
         "cancel" | "retry" => {
             let id = kv.get("id").context("diga qual: id=<id> (vf agenda list)")?;
             let (from, to) = if action == "cancel" { ("pendente", "cancelado") } else { ("falhou", "pendente") };
@@ -141,6 +160,19 @@ fn list() -> Result<()> {
         println!("== {sub}");
         for (_, j) in js.iter().rev().take(if sub == "feito" { 10 } else { usize::MAX }).collect::<Vec<_>>().into_iter().rev() {
             let q = j["quando"].as_i64().unwrap_or(0);
+            let mut nota = String::new();
+            if sub == "pendente" {
+                if let Some(vid) = j["video_id"].as_str() {
+                    nota.push_str(&format!("  [não-listado {vid} → público {}]", j["quando_local"].as_str().unwrap_or("")));
+                } else if let Some(pre) = j["pre_local"].as_str() {
+                    nota.push_str(&format!("  [não-listado às {pre}]"));
+                }
+                if q <= now {
+                    nota.push_str("  (vencido: sai no próximo vf agenda run)");
+                }
+            } else if sub == "falhou" {
+                nota = format!("  erro: {}", j["erro"].as_str().unwrap_or(""));
+            }
             println!(
                 "{:<28} {} {:<8} {:<16} {}{}",
                 j["id"].as_str().unwrap_or(""),
@@ -148,11 +180,7 @@ fn list() -> Result<()> {
                 j["plataforma"].as_str().unwrap_or(""),
                 j["conta"].as_str().unwrap_or(""),
                 j["args"].get(0).and_then(|x| x.as_str()).unwrap_or(""),
-                match sub {
-                    "pendente" if q <= now => "  (vencido: sai no próximo vf agenda run)".to_string(),
-                    "falhou" => format!("  erro: {}", j["erro"].as_str().unwrap_or("")),
-                    _ => String::new(),
-                }
+                nota
             );
         }
     }
@@ -176,30 +204,113 @@ fn run_due() -> Result<()> {
     let original = std::env::current_dir()?;
     let mut n = 0;
     for (path, mut j) in jobs("pendente") {
-        if j["quando"].as_i64().unwrap_or(i64::MAX) > now {
+        let args: Vec<String> = j["args"].as_array().map(|a| a.iter().filter_map(|x| x.as_str().map(String::from)).collect()).unwrap_or_default();
+        let id = j["id"].as_str().unwrap_or("").to_string();
+        let plataforma = j["plataforma"].as_str().unwrap_or("").to_string();
+        let conta = j["conta"].as_str().unwrap_or("").to_string();
+        let q = j["quando"].as_i64().unwrap_or(i64::MAX);
+
+        // pedidos gravados antes da pré-publicação também passam a subir não-listado antes da hora
+        if plataforma == "yt" && pre_publicar(&args) && j["pre_quando"].is_null() && j["video_id"].is_null() {
+            let pre = q.saturating_sub(ANTE_SEG);
+            j["pre_quando"] = json!(pre);
+            j["pre_local"] = json!(tempo::local(pre));
+            crate::util::write_json(&path, &j)?;
+        }
+
+        // 1) 3 h antes: sobe como não-listado para o algoritmo começar a analisar
+        if plataforma == "yt" && j["video_id"].is_null() && j["pre_quando"].as_i64().is_some_and(|pre| pre <= now) {
+            n += 1;
+            let pre_args: Vec<String> = args.iter().map(|a| {
+                if pre_publicar(std::slice::from_ref(a)) { "mode=nao-listado".to_string() } else { a.clone() }
+            }).collect();
+            eprintln!("[{}] pré-publicando {id} como não-listado…", tempo::local(now));
+            let r = std::env::set_current_dir(j["cwd"].as_str().unwrap_or("."))
+                .context("pasta do projeto sumiu")
+                .and_then(|_| crate::platform::publish_run(&pre_args, true));
+            let _ = std::env::set_current_dir(&original);
+            match r {
+                Ok(res) => {
+                    let vid = res.first().and_then(|x| x["id"].as_str()).unwrap_or("").to_string();
+                    if vid.is_empty() {
+                        j["erro"] = json!("YouTube não devolveu o ID na pré-publicação");
+                        j["executado"] = json!(tempo::rfc3339(tempo::now()));
+                        std::fs::create_dir_all(dir("falhou"))?;
+                        crate::util::write_json(&dir("falhou").join(format!("{id}.json")), &j)?;
+                        let _ = std::fs::remove_file(&path);
+                        continue;
+                    }
+                    j["video_id"] = json!(vid);
+                    j["pre_resultado"] = json!(res);
+                    j["pre_executado"] = json!(tempo::rfc3339(tempo::now()));
+                    if let Some(o) = j.as_object_mut() {
+                        o.remove("erro");
+                    }
+                    crate::util::write_json(&path, &j)?;
+                    eprintln!("{id}: não-listado {vid} no ar; troca para público às {}", tempo::local(q));
+                }
+                Err(e) => {
+                    eprintln!("{id}: pré-publicação falhou: {e:#}");
+                    j["erro"] = json!(format!("pré-publicação: {e:#}"));
+                    j["executado"] = json!(tempo::rfc3339(tempo::now()));
+                    std::fs::create_dir_all(dir("falhou"))?;
+                    crate::util::write_json(&dir("falhou").join(format!("{id}.json")), &j)?;
+                    let _ = std::fs::remove_file(&path);
+                    continue;
+                }
+            }
+        }
+
+        if q > now {
             continue;
         }
         n += 1;
-        let id = j["id"].as_str().unwrap_or("").to_string();
-        let args: Vec<String> = j["args"].as_array().map(|a| a.iter().filter_map(|x| x.as_str().map(String::from)).collect()).unwrap_or_default();
-        eprintln!("[{}] postando {id}…", tempo::local(now));
-        let r = std::env::set_current_dir(j["cwd"].as_str().unwrap_or(".")).context("pasta do projeto sumiu").and_then(|_| crate::platform::publish_run(&args, true));
+        // 2) hora marcada: troca o não-listado por público; se não houve pré-publicação, posta direto
+        let r = if let Some(vid) = j["video_id"].as_str() {
+            eprintln!("[{}] tornando {id} ({vid}) público…", tempo::local(now));
+            crate::platform::yt_set_public(Some(&conta), vid)
+        } else {
+            eprintln!("[{}] postando {id}…", tempo::local(now));
+            std::env::set_current_dir(j["cwd"].as_str().unwrap_or("."))
+                .context("pasta do projeto sumiu")
+                .and_then(|_| crate::platform::publish_run(&args, true))
+                .map(|res| res.into_iter().next().unwrap_or(json!({})))
+        };
         let _ = std::env::set_current_dir(&original);
-        let to = match r {
+        match r {
             Ok(res) => {
-                j["resultado"] = json!(res);
-                "feito"
+                let mut final_res = j["pre_resultado"].clone();
+                if final_res.is_array() {
+                    if let Some(first) = final_res.get_mut(0) {
+                        first["privacidade"] = json!("public");
+                        first["estado"] = json!("PÚBLICO");
+                        first["publicado_em"] = json!(tempo::rfc3339(tempo::now()));
+                        first["trocado_para_publico"] = json!(res);
+                    }
+                } else {
+                    final_res = json!([res]);
+                }
+                j["resultado"] = final_res;
+                j["executado"] = json!(tempo::rfc3339(tempo::now()));
+                std::fs::create_dir_all(dir("feito"))?;
+                crate::util::write_json(&dir("feito").join(format!("{id}.json")), &j)?;
+                let _ = std::fs::remove_file(&path);
             }
             Err(e) => {
                 eprintln!("{id}: {e:#}");
-                j["erro"] = json!(format!("{e:#}"));
-                "falhou"
+                if j["video_id"].as_str().is_some() {
+                    // vídeo já está no ar como não-listado: não reenvia, só repete a troca na próxima rodada
+                    j["erro_publicar"] = json!(format!("{e:#}"));
+                    crate::util::write_json(&path, &j)?;
+                } else {
+                    j["erro"] = json!(format!("{e:#}"));
+                    j["executado"] = json!(tempo::rfc3339(tempo::now()));
+                    std::fs::create_dir_all(dir("falhou"))?;
+                    crate::util::write_json(&dir("falhou").join(format!("{id}.json")), &j)?;
+                    let _ = std::fs::remove_file(&path);
+                }
             }
-        };
-        j["executado"] = json!(tempo::rfc3339(tempo::now()));
-        std::fs::create_dir_all(dir(to))?;
-        crate::util::write_json(&dir(to).join(format!("{id}.json")), &j)?;
-        let _ = std::fs::remove_file(&path);
+        }
     }
     let _ = std::fs::remove_file(&lock);
     if n == 0 {

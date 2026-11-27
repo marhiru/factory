@@ -50,6 +50,8 @@ pub struct Custom {
     pub motor: Option<String>,
     pub estilo: Option<String>,
     pub roteiro: Option<String>,
+    /// assunto do vídeo/canal: `skills/canal/temas/<tema>.md` entra na leitura de canal, roteiro e assets
+    pub tema: Option<String>,
     /// leituras a mais por etapa (somadas às do perfil)
     pub leitura: BTreeMap<String, Vec<String>>,
     /// travas a mais por etapa
@@ -79,6 +81,19 @@ fn norm(s: &str) -> String {
             _ => c,
         })
         .collect()
+}
+
+/// temas disponíveis (`skills/canal/temas/*.md`; os que começam com `_` são modelos)
+pub fn temas(root: &Path) -> Vec<String> {
+    let mut v: Vec<String> = std::fs::read_dir(root.join("skills/canal/temas"))
+        .into_iter()
+        .flatten()
+        .flatten()
+        .filter_map(|e| e.file_name().to_str().and_then(|n| n.strip_suffix(".md")).map(String::from))
+        .filter(|n| !n.starts_with('_'))
+        .collect();
+    v.sort();
+    v
 }
 
 impl Perfis {
@@ -115,6 +130,18 @@ impl Perfis {
             for f in v.iter().rev() {
                 if !l.contains(f) {
                     l.insert(0, f.clone());
+                }
+            }
+        }
+        if let Some(t) = custom.tema.as_deref().filter(|t| !t.is_empty()) {
+            let rel = format!("skills/canal/temas/{t}.md");
+            if !root.join(&rel).exists() {
+                bail!("tema '{t}' desconhecido: não existe {rel} (temas: {})", temas(root).join(", "));
+            }
+            for e in ["canal", "roteiro", "assets"] {
+                let l = p.leitura.entry(e.into()).or_default();
+                if !l.contains(&rel) {
+                    l.push(rel.clone());
                 }
             }
         }
@@ -156,9 +183,9 @@ pub fn bloco(nome: &str, p: &Perfil, custom: &Custom) -> String {
     s += &format!("estilo: {}\n", q(&p.estilo));
     s += &format!("roteiro_template: {}\n", p.roteiro);
     let c = serde_yaml::to_string(custom).unwrap_or_default();
-    let vazio = custom.motor.is_none() && custom.estilo.is_none() && custom.roteiro.is_none() && custom.leitura.is_empty() && custom.travas.is_empty();
+    let vazio = custom.motor.is_none() && custom.estilo.is_none() && custom.roteiro.is_none() && custom.tema.is_none() && custom.leitura.is_empty() && custom.travas.is_empty();
     if vazio {
-        s += "custom: {}                       # o que este vídeo muda no perfil (motor, estilo, roteiro, leitura, travas)\n";
+        s += "custom: {}                       # o que este vídeo muda no perfil (motor, estilo, roteiro, tema, leitura, travas)\n";
     } else {
         s += "custom:\n";
         for l in c.lines() {
@@ -266,6 +293,7 @@ pub fn merge(mut a: Custom, b: Custom) -> Custom {
     a.motor = b.motor.or(a.motor);
     a.estilo = b.estilo.or(a.estilo);
     a.roteiro = b.roteiro.or(a.roteiro);
+    a.tema = b.tema.or(a.tema);
     for (k, v) in b.leitura {
         let l = a.leitura.entry(k).or_default();
         l.extend(v.into_iter().filter(|x| !l.contains(x)).collect::<Vec<_>>());
@@ -307,6 +335,11 @@ pub fn run(args: &[String]) -> Result<()> {
                 println!("{n:11} {:15} {:12} {}{pad}", p.motor, p.renderer, p.descricao);
             }
         }
+        "temas" => {
+            for t in temas(&root) {
+                println!("{t}");
+            }
+        }
         "resolve" => {
             let pedido = rest.join(" ");
             match ps.resolve(&pedido) {
@@ -315,7 +348,7 @@ pub fn run(args: &[String]) -> Result<()> {
             }
         }
         "set" => {
-            let (nome, rest) = rest.split_first().context("uso: vf perfil set <perfil> [dir=<projeto>] [canal=<pasta>] [motor=<override>]")?;
+            let (nome, rest) = rest.split_first().context("uso: vf perfil set <perfil> [dir=<projeto>] [canal=<pasta>] [motor=<override>] [tema=<tema>]")?;
             let kv = Kv::parse(rest, &[])?;
             let dir = PathBuf::from(kv.get("dir").unwrap_or("."));
             let f = dir.join("factory.yaml");
@@ -328,6 +361,9 @@ pub fn run(args: &[String]) -> Result<()> {
             }
             if let Some(m) = kv.get("motor") {
                 custom.motor = Some(m.to_string());
+            }
+            if let Some(t) = kv.get("tema") {
+                custom.tema = Some(t.to_string());
             }
             let (n, p) = ps.efetivo(nome, &custom, &root)?;
             gravar(&f, &n, &p, &custom)?;
@@ -412,7 +448,7 @@ mod tests {
     fn carrega_e_padroes() {
         let ps = load().unwrap();
         assert_eq!(ps.padrao_para(false), "cartoon-3d");
-        assert_eq!(ps.padrao_para(true), "estatico");
+        assert_eq!(ps.padrao_para(true), "long");
         assert_eq!(ps.perfis["cartoon-3d"].motor, "remotion-three");
     }
 

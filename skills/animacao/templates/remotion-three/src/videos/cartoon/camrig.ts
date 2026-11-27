@@ -54,6 +54,27 @@ export const macroPush = (c: { de: V3; para: V3; look: V3; fov0?: number; fov1?:
   return { pos, look: c.look, fov: lerp(c.fov0 ?? 40, c.fov1 ?? 26, k), roll: 0, foco, cInf: lerp(6, 16, k) }; // macro: 12-16 px a 1080 de largura
 };
 
+// ---------------- ROSTO (close de rosto: a cabeça cobre ~40-49 % da LARGURA do quadro) ----------------
+// Medido nas referências (hook de B: 37-46 % da largura aos 0,7 s, 4,3-5,8 s; picos de ~45-49 % com chapéu/adorno; A usa objeto-herói
+// e não tem). "Rosto" = largura da cabeça ÷ largura do quadro (vertical 9:16). A cabeça desenhada tem 2 x 118 x SU = 0,51 m (adulto;
+// criança 0,48) ANTES da escala do ator. O close de rosto no gancho (0-6 s) é hipótese D do diagnóstico, exigida pelo dono para os Shorts
+// cartoon-3d com personagem; shorts de objeto-herói declaram a dispensa (scripts/rosto-analise.mjs).
+export const CABECA_M = 0.51;
+export const ROSTO = { gancho: { janelaS: 6, min: 0.35 }, pico: 0.45, max: 0.49 } as const;
+/** distância (m) da lente ao rosto para a cabeça ocupar `frac` da largura do quadro (fovV = fov vertical em graus) */
+export const distParaRosto = (cabecaM: number, frac: number, fovV: number, aspecto = 9 / 16) => cabecaM / (frac * 2 * Math.tan(rad(fovV / 2)) * aspecto);
+/** inverso: fração da largura do quadro que a cabeça ocupa a `dist` metros */
+export const fracRosto = (cabecaM: number, dist: number, fovV: number, aspecto = 9 / 16) => cabecaM / (2 * dist * Math.tan(rad(fovV / 2)) * aspecto);
+/** ROSTO PUSH: câmera entra no rosto, de `frac0` até `frac1` da largura do quadro (glide simétrico), vindo da direção `dir` (de onde a lente olha para
+ *  o rosto: [0,0,1] = de frente, [0.6,0.1,1] = 3/4). `rosto` = centro da cabeça (m); `cabecaM` já com a escala do ator. Devolve também o foco (m) e o
+ *  cInf do DOF (close: bokeh de 12-16 px a 1080) e a fração atual. `aspecto` = largura/altura do quadro (9/16 vertical). Pura. */
+export const rostoPush = (c: { rosto: V3; dir?: V3; cabecaM?: number; frac0?: number; frac1?: number; fov0?: number; fov1?: number; roll?: number; aspecto?: number }, u: number): Cam & { foco: number; cInf: number; frac: number } => {
+  const k = glide(u), fov = lerp(c.fov0 ?? 34, c.fov1 ?? 28, k), frac = lerp(c.frac0 ?? 0.2, c.frac1 ?? 0.46, k);
+  const d = c.dir ?? [0.35, 0.05, 1], n = Math.hypot(d[0], d[1], d[2]) || 1, dist = distParaRosto(c.cabecaM ?? CABECA_M, frac, fov, c.aspecto ?? 9 / 16);
+  const pos: V3 = [c.rosto[0] + (d[0] / n) * dist, c.rosto[1] + (d[1] / n) * dist, c.rosto[2] + (d[2] / n) * dist];
+  return { pos, look: c.rosto, fov, roll: c.roll ?? 0, foco: dist, cInf: lerp(6, 14, k), frac };
+};
+
 /** BREATHE: deriva mínima em planos de apoio (push 0,15-0,35 %/frame) para a câmera nunca ficar parada */
 export const breathe = (cam: Cam, f: number, f0 = 0, taxa = 0.0025): Cam => {
   const k = Math.exp(-taxa * Math.max(0, f - f0));

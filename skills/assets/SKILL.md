@@ -72,6 +72,10 @@ asset "picotado", mas não é profundidade nem câmera. Antes de marcar elenco o
    via `uUvA` por material. Faça um still antes × depois no mesmo quadro para provar que o
    sombreamento do rosto não mudou.
 
+### Trava `detalhe-trabalhado` (perfil `cartoon-3d`)
+
+O gap medido não é "fazer bonito": é detalhe nomeado e conferível (requisitos 26–33 e 41–44 de `skills/analise/escopos/requisitos-analise.md`, padrão `ref/pl-yro2mey4/`). A etapa assets só vira `feito` com `bun skills/assets/scripts/detalhe-trabalhado.mjs assets/detalhe/detalhe.json` em código 0 (`--modelo` imprime o esqueleto). Exige, por personagem: folhas de cabelo, roupa, adereços, expressões e mão–objeto; cabelo com copa, mecha, raiz, brilho e penteado; roupa com peças, dobra, costura, textura e cores; adereços com função e beats; expressões (sobrancelha, olho, boca) em ≥ 3 beats; prova de contato mão–objeto para cada adereço. No projeto: 5 folhas lado a lado com a referência (gancho, mecanismo, virada, diagrama, desfecho), vida de cenário, correspondência (reação ancorada no evento, atraso em quadros) e feedback sensorial. Revisor diferente do autor e `aprovado: true`. "Bonito", "caprichado" e "bem feito" não contam como descrição. Self-test: `detalhe-trabalhado.selftest.mjs`.
+
 ### Figurino, cabelo e adereços do elenco (perfis `cartoon-*`)
 
 "Silhueta legível" sozinho não garante acabamento. Uma Maria Antonieta já passou por r3–r8 com estes defeitos:

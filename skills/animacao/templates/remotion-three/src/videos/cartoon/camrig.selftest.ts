@@ -1,4 +1,4 @@
-import { glide, orbit, whip, picoGlide, durMinima, pxPorGrau, type Cam } from "./camrig.ts";
+import { glide, orbit, whip, picoGlide, durMinima, pxPorGrau, distParaRosto, fracRosto, rostoPush, CABECA_M, ROSTO, type Cam } from "./camrig.ts";
 const ok = (c: boolean, m: string) => { if (!c) { console.error("FALHOU:", m); process.exit(1); } console.log("ok", m); };
 ok(glide(0) === 0 && glide(1) === 1 && Math.abs(glide(0.5) - 0.5) < 1e-9, "glide simétrico 0→1");
 ok(Math.abs(picoGlide(300, 28) - 20.1) < 0.2, "glide de 300 px em 28 f ≈ 20 px/f (teto do estilo)");
@@ -13,3 +13,13 @@ const yaw = (c: Cam) => Math.atan2(c.look[0] - c.pos[0], c.look[2] - c.pos[2]) *
 const pk = Math.max(...w.slice(1).map((x, i) => (x.mostraB !== w[i].mostraB ? 0 : Math.abs(yaw(x.cam) - yaw(w[i].cam)))));
 console.log("yaw máx/frame (graus):", pk.toFixed(2), "≈", (pk * pxPorGrau(38)).toFixed(0), "px/f");
 ok(Math.abs(pk * pxPorGrau(38) - 50) < 12, "whip: pico de yaw ≈ 50 px/f (medido 48-54)");
+// rosto: a câmera entra até a cabeça ocupar a fração pedida da largura do quadro (e a conta é reversível)
+ok(Math.abs(fracRosto(CABECA_M, distParaRosto(CABECA_M, 0.45, 30), 30) - 0.45) < 1e-9, "rosto: fracRosto(distParaRosto(f)) = f");
+const r0 = rostoPush({ rosto: [0, 1.6, 0], frac0: 0.2, frac1: 0.46 }, 0), r1 = rostoPush({ rosto: [0, 1.6, 0], frac0: 0.2, frac1: 0.46 }, 1), rm = rostoPush({ rosto: [0, 1.6, 0], frac0: 0.2, frac1: 0.46 }, 0.5);
+ok(Math.abs(r0.frac - 0.2) < 1e-9 && Math.abs(r1.frac - 0.46) < 1e-9 && Math.abs(rm.frac - 0.33) < 1e-9, "rostoPush: 0,20 → 0,46 da largura, glide simétrico (0,33 no meio)");
+const dist = (c: { pos: [number, number, number]; look: [number, number, number] }) => Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]);
+ok(dist(r1) < dist(r0) && Math.abs(dist(r1) - r1.foco) < 1e-9, "rostoPush: a câmera se aproxima e o foco do DOF é a distância ao rosto");
+ok(Math.abs(fracRosto(CABECA_M, dist(r1), r1.fov) - 0.46) < 1e-9, "rostoPush: a fração entregue bate com a geometria da câmera");
+ok(ROSTO.pico === 0.45 && ROSTO.gancho.min === 0.35, "alvos de rosto calibrados nas referências");
+const so = rostoPush({ rosto: [0, 1.6, 0], cabecaM: CABECA_M * 1.3, frac0: 0.4, frac1: 0.4 }, 0.5); ok(dist(so) > dist(rostoPush({ rosto: [0, 1.6, 0], frac0: 0.4, frac1: 0.4 }, 0.5)), "ator em escala maior: cabeça maior pede câmera mais longe para a mesma fração");
+console.log("camrig rosto ok");

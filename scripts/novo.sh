@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Cria um projeto de vídeo da fábrica.
-# uso: novo.sh <pasta> --formato yt-short[,tiktok] [--perfil cartoon-3d] [--motor <override>] [--idioma pt] [--duracao 60]
+# uso: novo.sh <pasta> --formato yt-short[,tiktok] [--perfil cartoon-3d] [--tema <tema>] [--motor <override>] [--idioma pt] [--duracao 60]
 #              [--canal ~/Projects/canais/<c>] [--plataformas yt,tiktok] [--existente] [--install]
 # perfil (perfis.yaml, `vf perfil`): decide motor, roteiro, leituras obrigatórias e travas. Sem --perfil: o do canal,
 # senão o padrão do tipo (short: cartoon-3d, long: estatico). --motor só troca o motor (vira `custom.motor`).
@@ -11,7 +11,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)"  # readlink: funciona também via link em ~/.local/bin
 [ $# -ge 1 ] || { sed -n 2,5p "$0"; exit 2; }
 DEST="$1"; shift
-FORMATOS="yt-short"; MOTOR=""; PERFIL=""; IDIOMA="pt"; DURACAO=""; INSTALL=0; CANAL=""; PLATAFORMAS=""; EXISTENTE=0
+FORMATOS="yt-short"; MOTOR=""; PERFIL=""; IDIOMA="pt"; DURACAO=""; INSTALL=0; CANAL=""; TEMA=""; PLATAFORMAS=""; EXISTENTE=0
 while [ $# -gt 0 ]; do
   case "$1" in
     --formato|--formatos) FORMATOS="$2"; shift 2;;
@@ -22,6 +22,7 @@ while [ $# -gt 0 ]; do
     --install) INSTALL=1; shift;;
     --existente) EXISTENTE=1; shift;;
     --plataformas) PLATAFORMAS="$2"; shift 2;;
+    --tema) TEMA="$2"; shift 2;;
     --canal) CANAL="$(cd "$2" && pwd)"; shift 2;;
     *) echo "opção desconhecida: $1" >&2; exit 2;;
   esac
@@ -131,7 +132,7 @@ grep -rl --null --include='*.yaml' --include='*.md' --include='*.json' --exclude
     -e "s|__DURACAO__|$DURACAO|g" -e "s|__WPM__|$WPM|g" -e "s|__RENDERER__|$RENDERER|g" -e "s|__CANAL__|$CANAL|g" -e "s|__PLATAFORMAS__|$PLAT_LIST|g"
 
 if [ -n "$PERFIL" ]; then
-  "$VFBIN" perfil set "$PERFIL" dir="$DEST" ${CANAL:+canal="$CANAL"} ${MOTOR_EXPLICITO:+motor="$MOTOR_EXPLICITO"} >/dev/null
+  "$VFBIN" perfil set "$PERFIL" dir="$DEST" ${CANAL:+canal="$CANAL"} ${MOTOR_EXPLICITO:+motor="$MOTOR_EXPLICITO"} ${TEMA:+tema="$TEMA"} >/dev/null
 fi
 [ -d "$DEST/.git" ] || (cd "$DEST" && git init -q 2>/dev/null || true)
 if [ "$INSTALL" = 1 ] && [ -f "$DEST/package.json" ]; then (cd "$DEST" && bun install --silent); fi

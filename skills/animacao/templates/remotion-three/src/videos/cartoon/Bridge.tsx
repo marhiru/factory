@@ -16,7 +16,8 @@ import { BlendFunction, BloomEffect, ToneMappingEffect, ToneMappingMode } from "
 import { World, loadKit } from "./world";
 import { InkPass, noInkFallback } from "./ink";
 import { LensBlur, GrainEffect } from "./lensblur";
-import { GradeEffect, GRADES, GRADE_STRENGTH, gradeFor } from "./grade";
+import { GradeEffect } from "./grade";
+import { lookDe, type BloomParams } from "./looks";
 import { Kit } from "./build";
 import { TOTAL, FLASH_AT, SHOTS, layersAt, dofAt } from "./story";
 
@@ -29,8 +30,12 @@ const toggles = (): PostToggles => ({ ink: true, lens: true, pre: true, bloom: t
 /** Bloom for emissive sources only (depth.md 6.4). Its MIP chain always starts at 540x960 (half of 1080x1920),
  *  whatever the output size, so the glow keeps the same size relative to the frame (e-fold ~30 px at 1080p,
  *  ~1.5 % of the frame height) at 540, 1080 and 1440 widths. ADD blend: HDR-safe (SCREEN darkens values > 1). */
-const makeBloom = () => {
-  const b = new BloomEffect({ blendFunction: BlendFunction.ADD, intensity: 0.5, luminanceThreshold: 1.0, luminanceSmoothing: 0.2, mipmapBlur: true, levels: 6, radius: 0.6 });
+/** LOOK do vídeo (looks.ts): inputProps.look (ou factory.yaml > look). `padrao` = comportamento antigo. */
+const LOOK = lookDe((getInputProps() as { look?: string }).look);
+/** multiplicador do bloom do look (inputProps.bloomX, padrão 1): 1,5 = brilho 50 % mais forte, 0 = sem bloom; confira com look-check.py */
+const BLOOM_X = Number((getInputProps() as { bloomX?: number }).bloomX ?? 1);
+const makeBloom = (p: BloomParams = LOOK.bloom) => {
+  const b = new BloomEffect({ blendFunction: BlendFunction.ADD, intensity: p.intensity * BLOOM_X, luminanceThreshold: p.threshold, luminanceSmoothing: p.smoothing, mipmapBlur: true, levels: p.levels, radius: p.radius });
   const mip = b.mipmapBlurPass;
   const setSize = mip.setSize.bind(mip);
   mip.setSize = (w: number, h: number) => setSize(Math.round((1920 * w) / Math.max(h, 1)), 1920);
@@ -57,7 +62,7 @@ const Inner: React.FC<{ id: number; kit: Kit }> = ({ id, kit }) => {
     lens: new LensBlur({ maxCoC: 24, nearScale: 1.2 }),
     bloom: makeBloom(),
     tone: new ToneMappingEffect({ mode: ToneMappingMode.NEUTRAL }),
-    grade: new GradeEffect(GRADES.day, GRADE_STRENGTH.day),
+    grade: new GradeEffect(LOOK.grade.day, LOOK.amount),
     grain: new GrainEffect({ amount: 0.025, cellPx: 1.5 }), // film grain, OFF by default (inputProps post.grain): the reference measures no grain and it quadruples the file size
   }), [camera, scene]);
   useEffect(() => () => fx.ink.dispose(), [fx]);
@@ -83,7 +88,9 @@ const Inner: React.FC<{ id: number; kit: Kit }> = ({ id, kit }) => {
   if (d.focus) fpt.set(...d.focus(f)); else fpt.copy(target);
   fx.lens.focus = Math.max(0.3, fpt.sub(cam.position).dot(fwd));
   fx.lens.cInf = d.cInf;
-  gradeFor(fx.grade, SHOTS[id - 1].light);
+  { const luz = SHOTS[id - 1].light, tag = fx.grade as unknown as { _light?: string };
+    if (tag._light !== luz) { fx.grade.set(LOOK.grade[luz]); tag._light = luz; }
+    fx.grade.amount = LOOK.amount; }
   fx.grain.seed = f; // deterministic per frame
   return (
     <>

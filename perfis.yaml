@@ -7,7 +7,7 @@
 
 padrao:
   short: cartoon-3d
-  long: estatico
+  long: long
 
 apelidos:
   cartoon-3d: ["3d", "2d em 3d", "mundo 3d", "cartoon 3d", "nanquim", "remotion-three"]
@@ -17,6 +17,7 @@ apelidos:
   ia-video: ["ia", "video ia", "veo", "kling", "realista", "ia-video"]
   mapas-3d: ["mapa", "mapas", "geografia", "satelite", "mapas-3d"]
   cortes: ["cortes", "corte", "cortes de live", "live", "stream", "podcast", "clipes", "corta essa live"]
+  long: ["long", "longo", "long form", "lista regressiva", "contagem regressiva", "countdown", "explicativo longo", "lista", "tese", "analise longa", "20 minutos", "30 minutos"]
   fotos: ["fotos", "ken burns", "kenburns", "arquivo", "documentario de fotos"]
 
 # leitura comum a todo perfil (não precisa repetir)
@@ -38,15 +39,16 @@ perfis:
     render_s_por_s: 6.0          # estimativa inicial (s de render por s de vídeo no M4); a fila mede e atualiza
     leitura:
       canal: [skills/canal/templates/cartoon-identidade.md, skills/canal/escopos/cartoon.md]
-      roteiro: [skills/roteiro/templates/short-historia-mecanismo.md, skills/roteiro/templates/cartoon-causa-efeito.md]
+      roteiro: [skills/roteiro/templates/short-historia-mecanismo.md, skills/roteiro/templates/cartoon-causa-efeito.md, skills/roteiro/templates/oficio-profissional.md]
       assets: [skills/assets/SKILL.md, skills/assets/escopos/cartoon.md, skills/assets/templates/style-bible.md, skills/assets/templates/sfx-musica.md]
       animacao: [skills/animacao/SKILL.md, skills/animacao/escopos/cartoon.md, skills/animacao/escopos/cartoon-3d.md, skills/animacao/templates/glossario-fx.md, skills/animacao/templates/remotion-three.md]
       edicao: [skills/edicao/escopos/cartoon.md, skills/edicao/escopos/qa-visual.md]
       analise: [skills/analise/SKILL.md, skills/analise/escopos/cartoon.md]
     travas:
       roteiro: [aprovacao_lote]
-      animacao: [edl-check, folha-stills, camera-medida]
-      edicao: [qa-visual, vf-qa-estrito]
+      assets: [detalhe-trabalhado]
+      animacao: [edl-check, folha-stills, camera-medida, preflight, trilha-atuacao]
+      edicao: [qa-visual, vf-qa-estrito, look-medido, som-medido]
 
   cartoon-2d:
     descricao: "cutout 2D: sprites desenhados (expressões, piscada, ciclos) sobre plates, render mygo rápido"
@@ -59,7 +61,7 @@ perfis:
     render_s_por_s: 0.3
     leitura:
       canal: [skills/canal/templates/cartoon-identidade.md, skills/canal/escopos/cartoon.md]
-      roteiro: [skills/roteiro/templates/short-historia-mecanismo.md, skills/roteiro/templates/cartoon-causa-efeito.md]
+      roteiro: [skills/roteiro/templates/short-historia-mecanismo.md, skills/roteiro/templates/cartoon-causa-efeito.md, skills/roteiro/templates/oficio-profissional.md]
       assets: [skills/assets/SKILL.md, skills/assets/escopos/cartoon.md, skills/assets/templates/style-bible.md, skills/assets/templates/sfx-musica.md]
       animacao: [skills/animacao/SKILL.md, skills/animacao/escopos/cartoon.md, skills/animacao/escopos/cartoon-2d.md, skills/animacao/templates/glossario-fx.md, skills/animacao/templates/edl.schema.md]
       edicao: [skills/edicao/escopos/cartoon.md, skills/edicao/escopos/qa-visual.md]
@@ -70,7 +72,7 @@ perfis:
       edicao: [qa-visual, vf-qa-estrito]
 
   estatico:
-    descricao: "vídeo longo de 10-15 min com tema: imagens do Flow, zoom leve, cards, acabamento de filme (padrão de long)"
+    descricao: "vídeo longo de 10-15 min com tema: imagens do Flow, zoom leve, cards, acabamento de filme (versão curta e simples do long)"
     tipos: [long]
     motor: estatico
     renderer: hyperframes
@@ -81,6 +83,26 @@ perfis:
     flow_prompts: 6              # prompts de 24 imagens por vídeo (cota global: 20 prompts/dia)
     leitura:
       roteiro: [skills/roteiro/templates/yt-long-estatico.md]
+      assets: [skills/assets/escopos/estatico.md, skills/assets/templates/style-bible-tema.md, skills/assets/templates/mcp-google-flow.md, skills/assets/templates/prompt-nano-banana.md, skills/assets/templates/sfx-musica.md]
+      animacao: [skills/animacao/escopos/estatico.md, skills/animacao/templates/estatico.md]
+      edicao: [skills/edicao/templates/recorte.md]
+    travas:
+      roteiro: [roteiro-check, aprovacao_lote]
+      animacao: [edl-check]
+      edicao: [vf-qa-estrito]
+
+  long:
+    descricao: "longo 20-30 min em 16:9, qualquer assunto (tema=): narrador explica em lista regressiva ou tese, imagens + cards, fontes e fecho acionável"
+    tipos: [long]
+    motor: estatico
+    renderer: hyperframes
+    estilo: "imagens do tema + cards em HTML (grade N..1, documento, checklist, selo de dado), legenda grande com 1 palavra de ênfase em serifa itálica; o look vem do tema"
+    roteiro: yt-long-lista-tese
+    precisa: [bun, google-flow]
+    render_s_por_s: 0.65          # estimativa inicial (igual ao estatico); a fila mede e atualiza
+    flow_prompts: 8               # estimativa: ~290 planos, ~35% cards HTML, imagens reaproveitadas em 3 recortes (a medir)
+    leitura:
+      roteiro: [skills/roteiro/templates/yt-long-estatico.md, skills/roteiro/templates/yt-long-lista-tese.md, skills/analise/escopos/long-referencias.md]
       assets: [skills/assets/escopos/estatico.md, skills/assets/templates/style-bible-tema.md, skills/assets/templates/mcp-google-flow.md, skills/assets/templates/prompt-nano-banana.md, skills/assets/templates/sfx-musica.md]
       animacao: [skills/animacao/escopos/estatico.md, skills/animacao/templates/estatico.md]
       edicao: [skills/edicao/templates/recorte.md]

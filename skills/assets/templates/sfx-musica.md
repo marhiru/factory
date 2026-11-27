@@ -18,6 +18,14 @@ Padrão de mix da fábrica: voz inalterada (0 dB), música ~10 LU abaixo da voz 
 - No máximo 1 SFX a cada ~1,5 s nos shorts: SFX demais vira ruído.
 - Música: entra no frame 0, muda de intensidade nas viradas (`tipo: virada`/`reganho`), termina com fade de 1-2 s na última palavra.
 
+## Construção de SFX (nível profissional)
+O que separa o efeito "de pacote" do efeito com capricho é construção em **camadas**, não o tipo de som (receita de trabalho; só o equilíbrio espectral final é medido, ver abaixo):
+- **Impacto:** `transiente` (clique de 1-5 ms, 3-8 kHz) + `corpo` (100-400 Hz, decai em 80-200 ms) + `sub` (40-80 Hz, 150-300 ms, só em impacto grande) + `cauda` (reverb curto) + `ar` (> 8 kHz, brilho). Menos de 2 camadas em evento importante = genérico.
+- **Whoosh:** ruído filtrado com varredura (passa-banda subindo ou descendo) + cauda; termina no corte; mesma direção do whip da câmera.
+- **Variação:** 2-3 versões por evento (pitch ±3 %, início deslocado 0-15 ms); nunca o mesmo arquivo duas vezes seguidas.
+- **Presença:** SFX que carrega a cena sobe no mix (o padrão de -6 dB é piso, não alvo).
+- **Medir:** depois de `som-acabamento.py`, `python3 -I skills/assets/scripts/som-espectro.py` precisa sair 0 (brilho ≥ 0,030 e peso ≥ 0,085 no mix final; refs 0,042 e 0,107-0,161). `som-acabamento.py` aplica shelf + exciter no barramento de SFX/música, **não** cria camadas: efeito fraco na origem continua fraco.
+
 ## Exemplo de `audio` no edl.json
 ```json
 "audio": [

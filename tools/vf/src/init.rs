@@ -12,7 +12,7 @@ const FX_REFS: &[(&str, &str, &str)] = &[
     ("pixel-splats", "https://github.com/patch-gg/pixel-splats", "Apache-2.0"),
 ];
 
-pub const KNOWN: &[&str] = &["type", "types", "platform", "platforms", "perfil", "motor", "idioma", "lang", "duracao", "canal", "dir", "install", "offline", "plugin"];
+pub const KNOWN: &[&str] = &["type", "types", "platform", "platforms", "perfil", "motor", "idioma", "lang", "duracao", "canal", "tema", "dir", "install", "offline", "plugin"];
 
 /// Raiz do plugin: $VF_ROOT, $CLAUDE_PLUGIN_ROOT ou <bin/vf>/.. (o link em ~/.local/bin é resolvido).
 pub fn plugin_root() -> Result<PathBuf> {
@@ -120,6 +120,9 @@ pub fn run(args: &[String]) -> Result<()> {
     }
     if let Some(c) = kv.get("canal") {
         cmd.args(["--canal", c]);
+    }
+    if let Some(t) = kv.get("tema") {
+        cmd.args(["--tema", t]);
     }
     if kv.flag("install") {
         cmd.arg("--install");

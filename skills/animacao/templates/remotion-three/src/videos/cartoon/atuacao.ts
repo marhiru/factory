@@ -62,6 +62,21 @@ export const estadoEm = (keys: Tecla[], fAncora: number, f: number): Tecla => {
   return cur;
 };
 
+/** Estado com TRANSIÇÃO de expressão. A `f` de cada tecla é o quadro em que a expressão nova está INTEIRA (a palavra-âncora): a transição
+ *  ocupa os `dur` quadros ANTES dela. Nesse intervalo devolve `exprDe` (a anterior) e `exprK` (0..1) para o toon.ts interpolar as
+ *  sobrancelhas, fechar a pálpebra no meio (esconde a troca de olho/boca) e usar a boca intermediária, e `pop` (0..1..0) para um punch
+ *  de escala/cabeça no ponto médio (`escala = 1 + 0,04 * pop`). Fora dela: exprDe/exprK indefinidos e pop 0.
+ *  Genérico no tipo de expressão (ExprRef do toon, ExprName do elenco). Pura: mesmo (keys, f), mesmo resultado. */
+export const estadoTween = <E extends string, K extends { f: number; expr: E }>(keys: K[], fAncora: number, f: number, dur = 4) => {
+  const r = f - fAncora + ADIANTA, troca = (j: number) => j > 0 && keys[j].expr !== keys[j - 1].expr;
+  const ini = (j: number) => (troca(j) ? Math.max(keys[j - 1].f, keys[j].f - dur) : keys[j].f);
+  let i = 0;
+  for (let j = 0; j < keys.length; j++) { if (r >= ini(j)) i = j; else break; }
+  const cur = keys[i], prev = keys[Math.max(0, i - 1)], t0 = ini(i);
+  const k = troca(i) ? Math.min(1, Math.max(0, (r - t0) / Math.max(1, cur.f - t0))) : 1, em = troca(i) && k < 1;
+  return { ...cur, exprDe: em ? prev.expr : undefined, exprK: em ? k : undefined, pop: em ? Math.sin(Math.PI * k) : 0 };
+};
+
 /** Piscada automática de 4 f (meio→fechado→fechado→meio), intervalo 0,5-2,3 s por semente; devolve 0..1 de fechamento */
 export const piscada = (f: number, seed = 1) => {
   let t = 0, i = 0;

@@ -306,19 +306,26 @@ const mouth = (p: Pen, kind: MouthK, mx: number, my: number, u: number, k = 1) =
 /** face v2 (front / 3-4). u = 1 % of the head path width W. Eyes 26u apart on the centre line, brows 20u up, mouth 20u
  *  down, everything slid toward the facing side. No blush, no catchlights. */
 const faceFront = (p: Pen, cx: number, cy: number, W: number, expr: Expr, facing: number, look: number, lid: number, brim: boolean,
-  skin: string, moustache?: string, stout = false) => {
+  skin: string, moustache?: string, stout = false, from?: Expr, k = 1) => {
   const u = W / 100, F = FACE[expr], fx = cx + 7 * u * facing;
-  const ex = (F.eye[0] === "shock" ? 12 : 13) * u, ey = cy;
+  // transição de expressão (0 <= k < 1; k=0 ainda mostra a de partida): sobrancelhas interpoladas, pálpebra fecha no meio (esconde a troca de olho) e boca intermediária
+  const mix = !!from && from !== expr && k >= 0 && k < 1, Fo = mix ? FACE[from!] : F, e = mix ? k * k * (3 - 2 * k) : 1;
+  const eyesDiffer = mix && (Fo.eye[0] !== F.eye[0] || Fo.eye[1] !== F.eye[1]), mouthDiffer = mix && Fo.mouth !== F.mouth;
+  const Fe = mix && k < 0.5 ? Fo : F;                                           // olho: o de partida até o meio, o de chegada depois
+  const lidT = mix ? Math.max(lid, (eyesDiffer ? 1 : 0.45) * Math.sin(Math.PI * k)) : lid;
+  const brow: [number, number] = mix ? [Fo.brow[0] + (F.brow[0] - Fo.brow[0]) * e, Fo.brow[1] + (F.brow[1] - Fo.brow[1]) * e] : F.brow;
+  const mouthK: MouthK = mouthDiffer && k > 0.3 && k < 0.7 ? "dash" : mix && k < 0.5 ? Fo.mouth : F.mouth;
+  const ex = (Fe.eye[0] === "shock" ? 12 : 13) * u, ey = cy;
   for (const side of [-1, 1]) {
     const x = fx + side * ex;
-    const kind = eyeKind(F.eye[(facing ? side === facing : side > 0) ? 1 : 0], lid);
+    const kind = eyeKind(Fe.eye[(facing ? side === facing : side > 0) ? 1 : 0], lidT);
     eye(p, kind, x, ey, u, side, look, skin);
-    const [dI, dO] = F.brow, by = ey - (brim ? 17 : 20) * u;
+    const [dI, dO] = brow, by = ey - (brim ? 17 : 20) * u;
     if (kind === "shock" || kind === "shockHalf") p.arc(x, by - 6 * u, 9 * u, 3 * u, 200, 340, 4 * u);
     else taper(p, [x - side * 8.5 * u, by + dI * u], [x + side * 8.5 * u, by + dO * u], 5 * u, 2.5 * u);
   }
   const mx = cx + 8 * u * facing, my = cy + 20 * u;
-  mouth(p, F.mouth, mx, my, u);
+  mouth(p, mouthK, mx, my, u);
   if (moustache) for (const s of [-1, 1])
     taper(p, [mx + s * 1.5 * u, cy + 12.5 * u], [mx + s * (stout ? 19 : 15) * u, cy + (stout ? 10.5 : 15) * u], stout ? 5.5 * u : 4.5 * u, 1.6 * u, moustache);
   if (expr === "nervous") p.ell(cx + 40 * u * (facing || 1), cy - 22 * u, 3 * u, 5 * u, "#9fd4ff", 2 * u);
@@ -433,6 +440,9 @@ const BUILD: Record<Build, { a: number; torso: number; legs: number; tw: number 
 };
 
 export type FrontOpts = {
+  /** TRANSIÇÃO de expressão: `exprFrom` -> `expr` ao longo de `exprK` (0..1). Interpola as sobrancelhas, fecha a pálpebra no meio
+   *  (a troca de olho/boca fica escondida no blink) e usa uma boca intermediária; fora de 0 <= exprK < 1 não muda nada. */
+  exprFrom?: Expr; exprK?: number;
   phase?: number; expr?: Expr; mode?: "march" | "stroll" | "stand" | "sit" | "fall"; look?: number; blink?: boolean | number; lift?: number;
   prop?: Prop; tilt?: number; headTilt?: number; wave?: number;
   /** canvas angle the key light comes FROM (painted crescent + thick outline side) */
@@ -446,7 +456,7 @@ const footStroke = (p: Pen, a: P2, b: P2, w: number, col: string) => {
 
 export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   const { phase = 0, expr = "neutral", mode = "march", look = 0, blink = false, lift = 60, prop = null, tilt = 0, headTilt = 0, wave,
-    light = DEF_LIGHT, facing = 0, seed = 1 } = opts;
+    light = DEF_LIGHT, facing = 0, seed = 1, exprFrom, exprK } = opts;
   const Bd = BUILD[o.build ?? "adult"], skin = o.skin ?? SKIN, two = Math.PI * 2, lid = lidOf(blink);
   const H = headBlob(seed, Bd.a, facing), W = 2 * H.a, HH = 2 * H.b, u = W / 100;
   const tall = (1 + Bd.torso + Bd.legs) * HH, sole = 975;
@@ -600,7 +610,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   p.inkRing(hp, ow, thick);
   hatOn(p, o, hp, H, 300, hc, light, seed, facing, false);
   const brim = !!o.hat && o.hat !== "hair" && o.hat !== "bonnet" && o.hat !== "cap";
-  faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout");
+  faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout", exprFrom, exprK);
   p.rot = null;
 };
 

@@ -1,0 +1,218 @@
+{
+  "beats": [
+    {
+      "assets": [],
+      "camera": "medio",
+      "cenario": "Viena",
+      "end": 3.7,
+      "id": 1,
+      "sfx": [
+        "pena",
+        "papel"
+      ],
+      "start": 0.0,
+      "texto": "A frase mais famosa de Maria Antonieta foi escrita quando ela ainda era uma criança na Áustria.",
+      "texto_tela": "",
+      "tipo": "gancho",
+      "visual": "Frase escrita numa folha por Rousseau; corta para Maria Antonieta criança (10 anos) brincando num palácio de Viena, a pena riscando 'Qu'ils mangent de la brioche' sobre a cabeça dela. um mundo antigo de pergaminho para criança sorrindo; a frase tinta aparece na palavra 'escrita'",
+      "w0": 0,
+      "w1": 16
+    },
+    {
+      "assets": [],
+      "camera": "aberto",
+      "cenario": "Paris/Versalhes",
+      "end": 11.86,
+      "id": 2,
+      "sfx": [
+        "multidao",
+        "sino"
+      ],
+      "start": 4.48,
+      "texto": "Veja, em 1789 a França passava fome. O pão chegou a custar mais da metade do salário de um operário, enquanto a rainha vivia em Versalhes, entre festas e vestidos.",
+      "texto_tela": "",
+      "tipo": "contexto",
+      "visual": "Versalhes dourado ao fundo, praça de Paris em primeiro plano: fila de gente magra diante da padaria vazia; balança com um pão pesando mais que moedas de salário. câmera desce de Versalhes até a fila da padaria",
+      "w0": 17,
+      "w1": 46
+    },
+    {
+      "assets": [],
+      "camera": "medio",
+      "cenario": "Versalhes salão",
+      "end": 17.52,
+      "id": 3,
+      "sfx": [
+        "leque",
+        "sussurro"
+      ],
+      "start": 13.22,
+      "texto": "Então surgiu um boato: avisaram a ela que o povo não tinha pão, e ela respondeu, que comam brioche.",
+      "texto_tela": "",
+      "tipo": "escalada",
+      "visual": "Dama da corte cochicha; Maria Antonieta com leque, balão de fala tracejado 'boato' sobe da multidão; brioche dourada na mesa dela. foco raso no brioche, cabeça dela virando",
+      "w0": 51,
+      "w1": 70
+    },
+    {
+      "assets": [],
+      "camera": "insert",
+      "cenario": "padaria",
+      "end": 26.3,
+      "id": 4,
+      "sfx": [
+        "carimbo"
+      ],
+      "start": 18.52,
+      "texto": "O mundo traduziu como bolo, mas dava no mesmo. Era a frase perfeita para uma rainha que não entendia nada.",
+      "texto_tela": "",
+      "tipo": "escalada",
+      "visual": "Rótulo 'brioche' vira 'bolo' dentro de um cartaz de padaria; carimbo 'tradução' . carimbo bate na palavra 'bolo'",
+      "w0": 71,
+      "w1": 97
+    },
+    {
+      "assets": [],
+      "camera": "medio",
+      "cenario": "oficina de impressão",
+      "end": 31.68,
+      "id": 5,
+      "sfx": [
+        "prensa",
+        "papel"
+      ],
+      "start": 27.0,
+      "texto": "Os panfleteiros de Paris adoraram. Imprimiam charges dela coberta de joias, e vendiam como pão quente.",
+      "texto_tela": "",
+      "tipo": "escalada",
+      "visual": "PERSONAGEM-PIADA: o panfleteiro de Paris (chapéu torto, sorriso largo) estala a prensa; charges dela coberta de joias saem quentes como pães de uma cesta. panfletos voam; vapor de pão",
+      "w0": 98,
+      "w1": 113
+    },
+    {
+      "assets": [],
+      "camera": "medio",
+      "cenario": "rua Paris",
+      "end": 35.44,
+      "id": 6,
+      "sfx": [
+        "moeda",
+        "vaia"
+      ],
+      "start": 32.26,
+      "texto": "Por sorte, ela era rica. Por azar, era estrangeira, e o povo já queria alguém para culpar.",
+      "texto_tela": "",
+      "tipo": "escalada",
+      "visual": "Dois quadros: ela contando moedas, ela de costas num coche estrangeiro com bandeira austríaca; povo apontando. corte seco 'sorte' / 'azar'",
+      "w0": 114,
+      "w1": 130
+    },
+    {
+      "assets": [],
+      "camera": "aereo",
+      "cenario": "portões de Versalhes",
+      "end": 42.18,
+      "id": 7,
+      "sfx": [
+        "panelas",
+        "chuva",
+        "trovao"
+      ],
+      "start": 36.22,
+      "texto": "Em outubro de 1789, milhares de mulheres marcharam até Versalhes pedindo pão e arrastaram a família real para Paris.",
+      "texto_tela": "",
+      "tipo": "virada",
+      "visual": "Milhares de mulheres com panelas e forcados marcham na chuva até os portões de Versalhes; portões abrem; família real é levada em carruagem a Paris. aéreo largo, chuva, tochas, onda de multidão (FX)",
+      "w0": 131,
+      "w1": 149
+    },
+    {
+      "assets": [],
+      "camera": "aberto",
+      "cenario": "praça da Revolução",
+      "end": 44.34,
+      "id": 8,
+      "sfx": [
+        "lamina"
+      ],
+      "start": 43.16,
+      "texto": "Quatro anos depois, a rainha foi guilhotinada.",
+      "texto_tela": "",
+      "tipo": "escalada",
+      "visual": "Guilhotina ao amanhecer, silhueta em contraluz; panfleteiro de costas tenta vender mais um panfleto. luz fria, névoa, corte no 'guilhotinada'",
+      "w0": 150,
+      "w1": 155
+    },
+    {
+      "assets": [],
+      "camera": "close",
+      "cenario": "praça",
+      "end": 50.6,
+      "id": 9,
+      "sfx": [],
+      "start": 47.84,
+      "texto": "Mas, se ela nunca disse isso, de onde veio a frase?",
+      "texto_tela": "",
+      "tipo": "pergunta",
+      "visual": "Maria Antonieta no cadafalso vira o rosto para o público; ponto de interrogação na poeira. DOF fechando no olhar",
+      "w0": 157,
+      "w1": 167
+    },
+    {
+      "assets": [],
+      "camera": "medio",
+      "cenario": "estúdio de Rousseau / Europa",
+      "end": 61.9,
+      "id": 10,
+      "sfx": [
+        "papel",
+        "vela",
+        "notificacao"
+      ],
+      "start": 53.08,
+      "texto": "Veja, Rousseau contou essa história nas Confissões, escritas quando Maria Antonieta tinha uns dez anos, sobre uma princesa sem nome. Era uma anedota que já rodava a Europa para qualquer rico distante da realidade.",
+      "texto_tela": "",
+      "tipo": "payoff",
+      "visual": "Rousseau escreve à luz de vela; a página voa por salões da Europa passando de mão em mão, cada vez mais amassada; tela de celular com 'print falso' gruda no rosto dela e vira cartaz. mudança de clima: noite e vela; página vira print de celular dentro do mundo (analogia encenada)",
+      "w0": 168,
+      "w1": 201
+    },
+    {
+      "assets": [],
+      "camera": "insert",
+      "cenario": "arquivo",
+      "end": 67.54,
+      "id": 11,
+      "sfx": [
+        "gaveta"
+      ],
+      "start": 62.32,
+      "texto": "É como um print falso de grupo de mensagem: ele só gruda em quem todo mundo já quer odiar. E nenhum registro da época mostra a rainha dizendo isso.",
+      "texto_tela": "",
+      "tipo": "payoff",
+      "visual": "Grupo de mensagens com bolhas apontando para ela; arquivo da época com gavetas vazias, nenhuma tem a frase. gavetas abrem uma a uma, vazias",
+      "w0": 202,
+      "w1": 230
+    },
+    {
+      "assets": [],
+      "camera": "medio",
+      "cenario": "praça",
+      "end": 73.18,
+      "id": 12,
+      "sfx": [
+        "coroa"
+      ],
+      "start": 68.38,
+      "texto": "Maria Antonieta perdeu a cabeça em 1793, e a frase mais famosa dela nunca foi dela.",
+      "texto_tela": "",
+      "tipo": "fecho",
+      "visual": "Coroa rolando sozinha até parar aos pés de uma brioche; callback do gancho: criança com pena risca 'dela' . coroa cai, brioche intacta, corte na última palavra",
+      "w0": 232,
+      "w1": 247
+    }
+  ],
+  "formato": "yt-short",
+  "motor": "remotion-three",
+  "wpm": 222
+}

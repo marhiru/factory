@@ -413,6 +413,35 @@ fn yt_upload(acct: Option<&str>, file: &Path, m: &Meta, o: &YtOpts) -> Result<Va
     }))
 }
 
+/// Muda a visibilidade de um vídeo já enviado para público. Usado pela agenda local na pré-publicação:
+/// o vídeo sobe como não-listado 3 h antes e só vira público na hora marcada.
+pub fn yt_set_public(acct: Option<&str>, id: &str) -> Result<Value> {
+    let (conta, t) = auth::token("yt", acct)?;
+    let b = bearer(&t);
+    let body = json!({
+        "id": id,
+        "status": {
+            "privacyStatus": "public",
+            "selfDeclaredMadeForKids": false,
+            "containsSyntheticMedia": false
+        }
+    });
+    let v = net::request("PUT", "https://www.googleapis.com/youtube/v3/videos?part=status", &[("Authorization", &b)], Body::Json(&body))?
+        .ok()
+        .context("YouTube: tornar público")?
+        .json()?;
+    if let Some(err) = v.get("error") {
+        bail!("YouTube: {}", err);
+    }
+    Ok(json!({
+        "plataforma": "yt", "conta": conta, "canal": t.nome, "id": id,
+        "modo": "publico", "estado": "PÚBLICO", "privacidade": "public",
+        "url": format!("https://youtu.be/{id}"),
+        "studio": format!("https://studio.youtube.com/video/{id}/edit"),
+        "publicado_em": tempo::rfc3339(tempo::now())
+    }))
+}
+
 fn yt_thumb(b: &str, id: &str, th: &Path) -> bool {
     let url = format!("https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={}", net::enc(id));
     let ct = if th.extension().map(|e| e == "png").unwrap_or(false) { "image/png" } else { "image/jpeg" };

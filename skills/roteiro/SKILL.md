@@ -37,10 +37,12 @@ O template vem de `factory.yaml > roteiro_template` (do perfil ou do `custom:` d
 | `yt-long` estático com tema (motor `estatico`) | `templates/yt-long-estatico.md`: esquemática de hook rate | 10-15 min |
 | `yt-long` (outros motores) | `templates/yt-long.md` | 8-20 min |
 | qualquer um | `templates/ganchos.md` | biblioteca de aberturas |
+| Short cartoon (além do template) | `templates/oficio-profissional.md` | arco, 8 primeiros segundos, laços, falas, anti-tiques, rubrica |
 
 ## Processo
 1. **Pesquisa antes de escrever.** Liste os fatos com fonte no topo do `SCRIPT.md`. Só entra no roteiro fato com fonte. Número sem fonte sai do texto.
 2. **Promessa em uma frase**: o que o espectador ganha se ficar até o fim. O gancho cobra essa promessa.
+2b. **Ofício (Shorts cartoon e história-mecanismo):** antes de escrever, escolha o **arco** (`copy.arco`) e liste os **laços** em ~10 linhas; escreva com `abre`/`fecha` nos beats; ao terminar, aplique a **rubrica** de `templates/oficio-profissional.md` §13 (uma passada, **uma** reescrita dos dois piores itens, sem laço de revisão) e grave `copy.nota_oficio`. A trava só avisa.
 3. Escreva pelo template. Linguagem falada, frases de 8-16 palavras, nada de jargão sem explicação na frase seguinte.
 4. **Cada frase precisa ser ilustrável.** Preencha o `visual` de cada beat com algo concreto que se possa mostrar. A narração nunca descreve o que a tela já mostra: a imagem carrega a piada ou o dado, e a fala acrescenta.
 5. **Conte as palavras** e divida pelo `wpm_alvo` do `factory.yaml` (Shorts/TikTok: 3,7 palavras/s; longo: ~160 wpm). Ajuste até caber na faixa do formato (`$VF formats`).

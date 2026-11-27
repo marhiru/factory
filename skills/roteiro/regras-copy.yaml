@@ -147,3 +147,57 @@ regras:
     experimento: E4
     onde_aparece: [copy.serie]
     criterio_revisao: "≥ 5 séries comparadas (C9)"
+
+  # --- Ofício do roteiro (oficio-profissional.md, 27/11/2026). Evidência: transcrições das refs A (2,5 M) e B (35,5 M) em
+  # ref/cam-*/transcript.txt contra 5 roteiros nossos (Peste, Terra, República, Maria Antonieta, Melaço). n=2 externos + 5 nossos:
+  # todas hipótese; a trava só avisa. E12 (a registrar no plano v5 §6.2): roteiro com ofício (arco + falas + laços + rubrica ≥ 16) × roteiro padrão, mesmo tema, ≥ 20 por braço. Revisão: cruzar copy.arco/nota_oficio/falas_citadas com a curva após 20 vídeos publicados.
+  - id: tique-sorte-azar
+    texto: "A fórmula 'Por sorte… / Por azar…' como motor da escalada é um tique; no máximo um par por vídeo."
+    status: hipotese
+    evidencia: [peste, terra, republica, maria-a4, melaco]
+    efeito: "usada em 5 de 5 roteiros nossos (1-2×) e em 0 das 2 referências; vinha prescrita nos templates antigos"
+    n: 7
+    experimento: E12
+    onde_aparece: [templates/oficio-profissional.md §9, roteiro-check-short aviso 'por sorte/por azar']
+    criterio_revisao: "comparar hook rate e curva de vídeos com 0-1 par × 2+ pares, ≥ 20 por braço"
+
+  - id: falas-citadas-personagem
+    texto: "2-4 falas citadas de personagem (até 12 palavras) por vídeo: gancho, escalada, fecho."
+    status: hipotese
+    evidencia: [ref-A, ref-B]
+    efeito: "referências: 2-3 falas por vídeo; nossos 4 roteiros: 0 e 1 indireta"
+    n: 2
+    experimento: E12
+    onde_aparece: [templates/oficio-profissional.md §6, roteiro-check-short aviso 'falas citadas', copy.falas_citadas]
+    criterio_revisao: "≥ 20 vídeos por braço; integridade: nunca inventar fala de pessoa real como registro"
+
+  - id: beat2-contra-aposta
+    texto: "O beat 2 traz regra do jogo, zombaria ou objeto específico que complica a aposta, em vez de data/lugar/explicação."
+    status: hipotese
+    evidencia: [ref-A, ref-B, terra, peste, festa, brasil]
+    efeito: "refs abrem o beat 2 com contra-aposta; nossos 5 com data/lugar/explicação; o Brasil perdeu 17 pts em 5-8,5 s e expandiu mesmo assim"
+    n: 6
+    experimento: E1
+    onde_aparece: [templates/oficio-profissional.md §3, roteiro-check-short aviso 'beat 2 abre descrevendo']
+    criterio_revisao: "mesmo critério da regra beat2-sobe-aposta (E1)"
+
+  - id: lacos-abertos-a-cada-8s
+    texto: "Um laço novo (pergunta/aposta) abre a cada ≤ 8 s e nunca há zero laços abertos antes do payoff."
+    status: hipotese
+    evidencia: [brasil]
+    efeito: "Brasil: recompensa a cada ~4 s e hook rate 77,2%; ainda sem controle"
+    n: 1
+    experimento: E5
+    onde_aparece: [templates/oficio-profissional.md §10, roteiro-check-short aviso 'sem abrir laço novo', copy.lacos]
+    criterio_revisao: "≥ 20 vídeos; métrica: queda máxima da curva entre 5 e 30 s"
+
+  - id: mecanismo-no-climax
+    texto: "O mecanismo é o clímax da história (a analogia entra e a história continua), não um apêndice 'Veja, …' no fim."
+    status: hipotese
+    evidencia: [ref-A, ref-B]
+    efeito: "refs: analogia aos ~70% e a história segue até a piada final; nossos: pergunta + 'Veja,' perto do fim"
+    n: 2
+    experimento: E12
+    onde_aparece: [templates/oficio-profissional.md §7, copy.arco]
+    criterio_revisao: "≥ 20 vídeos por arco; métrica: retenção entre 60% e 100% da duração"
+

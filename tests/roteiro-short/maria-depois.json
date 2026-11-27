@@ -1,0 +1,111 @@
+{
+ "formato": "yt-short",
+ "wpm": 210,
+ "copy": {
+  "abertura": "mito-desmontado",
+  "stake_nacional": false,
+  "beat2": "aposta",
+  "fecho": "callback",
+  "promessa_titulo_entregue": true,
+  "serie": 0,
+  "arco": "boato",
+  "nota_oficio": 17
+ },
+ "obs": "Fixture ilustrativa (tests/roteiro-short): reescrita de maria-antes.json no ofício de skills/roteiro/templates/oficio-profissional.md. Usa só fatos que já estavam no roteiro do a4. As falas do panfleteiro são DRAMATIZAÇÃO de figurante, não registro histórico.",
+ "beats": [
+  {
+   "id": 1,
+   "tipo": "gancho",
+   "texto": "A rainha nunca disse “que comam brioche”. Mesmo assim, a frase grudou nela até a guilhotina.",
+   "visual": "um panfleteiro ergue a gravura da rainha; o balão “que comam brioche” pisca e é riscado por um X vermelho",
+   "texto_tela": "QUE COMAM BRIOCHE",
+   "abre": [
+    "L1",
+    "L2"
+   ]
+  },
+  {
+   "id": 2,
+   "tipo": "contexto",
+   "texto": "O pão chegou a custar mais da metade do salário, e Paris queria um culpado. Um panfleteiro gritava: “Olha a rainha dos brioches!”",
+   "visual": "praça de Paris, fila diante da padaria vazia; o panfleteiro sobe num caixote e levanta a gravura",
+   "abre": [
+    "L3"
+   ]
+  },
+  {
+   "id": 3,
+   "tipo": "escalada",
+   "texto": "Ele vendia charges dela coberta de joias, e vendia como pão quente.",
+   "visual": "charges voam das mãos do panfleteiro; a rainha de joias, cada vez maior; moedas tilintam",
+   "abre": [
+    "L4"
+   ]
+  },
+  {
+   "id": 4,
+   "tipo": "escalada",
+   "texto": "Do outro lado, a rainha vivia em Versalhes, entre festas e vestidos. A frase era perfeita para quem não entendia nada.",
+   "visual": "corta para Versalhes: salão dourado, festa, vestidos; lá fora, a fila da fome",
+   "abre": [
+    "L5"
+   ]
+  },
+  {
+   "id": 5,
+   "tipo": "virada",
+   "texto": "Em outubro de 1789, milhares de mulheres marcharam até Versalhes pedindo pão e arrastaram a família real para Paris.",
+   "visual": "a multidão de mulheres sobe a estrada de Versalhes sob chuva; a carruagem real volta cercada",
+   "fecha": [
+    "L3",
+    "L4"
+   ],
+   "abre": [
+    "L7"
+   ]
+  },
+  {
+   "id": 6,
+   "tipo": "escalada",
+   "texto": "Quatro anos depois, a rainha foi guilhotinada. E nenhum registro da época mostra ela dizendo aquilo.",
+   "visual": "o cadafalso ao amanhecer; a gravura da rainha cai no chão da praça",
+   "abre": [
+    "L6"
+   ],
+   "fecha": [
+    "L2",
+    "L5",
+    "L7"
+   ]
+  },
+  {
+   "id": 7,
+   "tipo": "pergunta",
+   "texto": "Então, de onde saiu a frase?",
+   "visual": "a gravura rasgada no chão; um vento vira as páginas de um livro"
+  },
+  {
+   "id": 8,
+   "tipo": "payoff",
+   "texto": "De um livro. Rousseau a contou nas Confissões, escritas quando Maria Antonieta tinha uns dez anos: uma princesa sem nome, numa anedota que já rodava a Europa.",
+   "visual": "a mão de Rousseau escreve; a página mostra uma princesa de rosto em branco; Maria Antonieta criança, ao fundo, brinca",
+   "fecha": [
+    "L1",
+    "L6"
+   ]
+  },
+  {
+   "id": 9,
+   "tipo": "payoff",
+   "texto": "Sabe aquele print falso de grupo de mensagem? Ele só gruda em quem todo mundo já quer odiar.",
+   "visual": "um telefone mostra o print falso; o polegar do povo compartilha; o rosto da rainha entra no print"
+  },
+  {
+   "id": 10,
+   "tipo": "fecho",
+   "texto": "Rousseau não deu nome à princesa. Os panfleteiros deram o da rainha.",
+   "visual": "o rosto em branco da princesa ganha o desenho da rainha, traço a traço, pelo panfleteiro",
+   "texto_tela": "O NOME NÃO ERA DELA"
+  }
+ ]
+}

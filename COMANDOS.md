@@ -75,7 +75,8 @@ vf init skills                     # recopia as skills da fábrica para .claude/
 |---|---|---|---|
 | `type=` | `short` · `long` · `"short,long"` | obrigatório | tipo de vídeo |
 | `platform=` | `yt` · `tiktok` · `"yt,tiktok"` | `yt` | onde o vídeo vai |
-| `perfil=` | `cartoon-3d` · `cartoon-2d` · `estatico` · `motion` · `ia-video` · `mapas-3d` · `cortes` · `fotos` (ou apelido: `2d`, `3d`, `live`, `fotos`…) | o do `canal=`; senão `cartoon-3d` (short) / `estatico` (long) | decide motor, roteiro, leituras obrigatórias e travas de cada etapa (`vf perfil`) |
+| `perfil=` | `cartoon-3d` · `cartoon-2d` · `long` · `estatico` · `motion` · `ia-video` · `mapas-3d` · `cortes` · `fotos` (ou apelido: `2d`, `3d`, `live`, `fotos`…) | o do `canal=`; senão `cartoon-3d` (short) / `long` (long) | decide motor, roteiro, leituras obrigatórias e travas de cada etapa (`vf perfil`) |
+| `tema=` | nome em `skills/canal/temas/` (`vf perfil temas`), ex. `automotivo` | o do `canal=` | assunto do vídeo/canal: o arquivo do tema entra na leitura de canal, roteiro e assets (vira `custom.tema`). Hoje só o perfil `long` usa temas. |
 | `motor=` | `cutout-2d` · `estatico` · `kenburns` · `remotion-2d` · `remotion-three` · `ia-video` · `mapas-3d` | o do perfil | override fino do motor (vira `custom.motor`) |
 | `idioma=` / `lang=` | `pt`, `en`… | `pt` | idioma da narração e do vídeo |
 | `duracao=` | segundos | alvo do formato | duração alvo |
@@ -103,6 +104,15 @@ vf perfil leitura etapa=animacao           # leituras obrigatórias da etapa no 
 vf perfil travas [etapa=edicao]            # o que bloqueia `feito`
 vf perfil set cartoon-2d [dir=] [canal=] [motor=]   # grava/troca o bloco do perfil no factory.yaml
 vf perfil padrao short|long · vf perfil campo <perfil> motor · vf perfil canal <pasta>
+```
+
+### `vf preflight`
+Checagem na **prévia**, antes do render final caro (trava `preflight` do `cartoon-3d`). Sai 1 se qualquer checagem não passar.
+```bash
+vf preflight previa=out/p2/previa.mp4 dir=. edl=data/p2/edl.json aprovado=out/p2/r11/camera.json [legendado=out/p2/previa_leg.mp4] [rotulo=r15] [pular="trilha:motivo"]
+# checagens: camera-limpo, camera-legendado, edl-check, contatos, trilha -> out/preflight/<rotulo>/preflight.json (comando, limite, código, hashes)
+# contatos/trilha: factory.yaml > preflight: { contatos: "bun scripts/contatos-lotes.mjs p2 pre 1933", trilha: "bun scripts/trilha.mjs p2" }
+# caso 42: câmera reprovada + aprovado= -> camera-vs-ator.py; veredito ATOR = corrigir atuação, não câmera
 ```
 
 ### `vf lote`
@@ -433,7 +443,7 @@ vf publish out/final_yt-short.mp4 platform=yt,tiktok account=canal-a,canal-b at=
 
 ### `vf agenda`
 Posts agendados do TikTok (a API do TikTok não agenda) e, com `local=1`, do YouTube. Ficam em `~/.config/vf/agenda/` e saem na hora marcada.
-No YouTube o padrão continua sendo o `publishAt` nativo. Marque a conta uma vez com `vf agenda local <conta>` (ou use `local=1` num comando; `local=0` força o nativo); `vf publish <mp4> platform=yt account=<conta> at="2026-11-28 17:00" local=1` guarda o pedido aqui e o executor sobe o vídeo **público** na hora (o vídeo só é enviado nesse momento, e o Mac precisa estar ligado).
+No YouTube o padrão continua sendo o `publishAt` nativo. Marque a conta uma vez com `vf agenda local <conta>` (ou use `local=1` num comando; `local=0` força o nativo); `vf publish <mp4> platform=yt account=<conta> at="2026-11-28 17:00" local=1` guarda o pedido aqui. **Pré-publicação:** 3 horas antes do horário marcado o executor sobe o vídeo como **não-listado** (para o algoritmo começar a analisar) e guarda o ID; na hora marcada ele só troca a visibilidade para **público**, sem reenviar o arquivo. Se o Mac estiver desligado antes, a pré-publicação sai quando ele ligar; se a troca falhar, a agenda repete na próxima rodada sem reenviar.
 ```bash
 vf agenda install           # uma vez: LaunchAgent roda "vf agenda run" a cada 5 min (Linux: imprime a linha do crontab)
 vf agenda                   # (ou list) pendentes, falhos, últimos feitos e se o executor está ligado
@@ -442,6 +452,7 @@ vf agenda local principal    # YouTube: toda publicação com at= dessa conta pa
 vf agenda local principal off   # volta ao publishAt nativo
 vf agenda cancel id=<id>    # cancela um pendente
 vf agenda retry id=<id>     # devolve um que falhou para a fila
+vf agenda publicar id=<ID>  # força um vídeo já enviado para público (troca manual)
 vf agenda uninstall         # desliga o executor (os pendentes ficam guardados)
 ```
 O computador precisa estar ligado na hora; desligado, o post sai quando ele ligar. Não mova o vídeo antes do

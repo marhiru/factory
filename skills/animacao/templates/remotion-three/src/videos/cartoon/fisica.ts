@@ -59,3 +59,22 @@ export const panoTilt = (tilt: Sinal, t: number, k = 1) => cl(-0.006 * k * atras
 
 /** caminhada vista de frente/costas: o quadril alterna a cada passo e a saia balança atrasada ~1/8 de ciclo */
 export const panoPasso = (fase: number, amp = 0.018) => amp * Math.sin(2 * Math.PI * (fase - 0.12));
+
+/** virar o corpo (r11b): troca de vista com transição em vez de pop. k 0..1 ao longo do giro (~0,25 s); o card achata até 30 % da
+ *  largura (perfil de cos) e o desenho troca de vista no meio, quando está mais estreito. Fora do giro xs = 1. */
+export const virar = <V extends string>(k: number, de: V, para: V) => {
+  const c = Math.min(1, Math.max(0, k));
+  return { vista: (c < 0.5 ? de : para) as V, xs: c <= 0 || c >= 1 ? 1 : 0.3 + 0.7 * Math.abs(Math.cos(Math.PI * c)) }; // mínimo 30 %: com 12 % o personagem sumia num quadro
+};
+
+/** vista de quem anda e PARA. Causa do "giro de 180° ao parar" medido no a4: a pose parada não dizia a vista, caía no padrão
+ *  `frente`, e toda parada virava uma troca lado -> frente sem giro. Pura em t.
+ *  - `depois` igual a `andando` (padrão): fica de perfil, sem giro nenhum (parar é só parar).
+ *  - `depois` diferente: gira com `virar` em torno de `tParou` (dur s, centrado) e troca a vista no ponto mais estreito.
+ *  Use SEMPRE o retorno nos dois ramos (andando e parado): { vista, xs }; nunca deixe `vista` implícito na pose parada. */
+export const vistaAoParar = <V extends string>(t: number, tParou: number, o: { andando?: V; depois?: V; dur?: number } = {}) => {
+  const andando = (o.andando ?? "lado") as V, depois = (o.depois ?? andando) as V, dur = o.dur ?? 0.3;
+  if (depois === andando) return { vista: andando, xs: 1 };
+  return virar(cl((t - (tParou - dur / 2)) / dur), andando, depois);
+};
+

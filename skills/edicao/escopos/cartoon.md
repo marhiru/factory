@@ -30,6 +30,12 @@ Rode `python3 -I skills/analise/scripts/camera.py out/video.mp4 --confere` no re
 - Pés no chão, sombra de contato, escala e oclusão coerentes. Piscada, passada e reação precisam ser conferidas em sequência, não só em still.
 - Holds sem movimento parecem freeze; preserve atuação/câmera motivada, sem esconder o aviso com ruído ou grão.
 
+### Look e som medidos (travas `look-medido` e `som-medido`)
+
+**Look (cor e brilho).** Diagnóstico medido no a4 contra as refs A/B: meio-tom claro e achatado (luma p50 0,58-0,61 × 0,38-0,43), pouca separação realce/meio-tom (p95/p50 1,5-1,6 × 1,9-2,1), sem vinheta; a **saturação do a4 já era maior que a das refs**, então "mais saturação" não é o conserto. Escolha um look por vídeo (`looks.ts`: `ouro-glow`, `pop-vivo`, `noite-azul`; `padrao` = comportamento antigo) passando `--props='{"look":"ouro-glow"}'` no render (e `bloomX` para regular o brilho: `1,5` = 50 % mais). Confira na prévia integral: `python3 -I skills/edicao/scripts/look-check.py <previa.mp4>` precisa sair 0 (**luma p50 entre 0,30 e 0,50 e p95/p50 ≥ 1,65**; a vinheta ≤ 0,93 é só aviso porque mistura grade e conteúdo). As duas refs passam e o a4 reprova. Os looks foram ajustados em stills da ponte (n=1 conjunto de cenas): olhe o resultado nos seus planos, o número não substitui o olho.
+
+**Som.** Medido no mix final: as refs têm 0,042 da energia acima de 6 kHz e 0,107-0,161 abaixo de 150 Hz; o a4 tinha 0,014 e 0,062-0,096 (SFX e música sem ar nem corpo; a voz sozinha respondia pelo agudo). Depois dos stems (voz, música, SFX **no ganho de mix**): `python3 -I skills/assets/scripts/som-acabamento.py --voz ... --musica ... --sfx ... --saida mix.wav` (modo auto: adiciona só o que falta até a meta, sem tocar na voz) e confira `python3 -I skills/assets/scripts/som-espectro.py out/final.mp4` com código 0 (**brilho ≥ 0,030, peso ≥ 0,085**). Medida é equilíbrio espectral do mix inteiro, não qualidade de construção do efeito (camadas, cauda: `assets/templates/sfx-musica.md`), e **eu não consegui ouvir**: ouça sibilância e fadiga antes de aprovar.
+
 ### Operação e export
 
 Use `REMOTION_BROWSER` para Chrome e `REMOTION_TMP` para um diretório do projeto com espaço. O helper define TMPDIR/TEMP/TMP; cada bundle copia `public/`, então mantenha só assets usados. Limpe apenas temporários pertencentes ao projeto, com renders parados e observando autorização para exclusões; não varra a pasta temporária compartilhada.

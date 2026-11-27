@@ -15,6 +15,7 @@ mod mix;
 mod frames;
 mod perfis;
 mod pontos;
+mod preflight;
 mod reverso;
 mod probe;
 mod relatorio;
@@ -346,6 +347,11 @@ enum Cmd {
         #[arg(trailing_var_arg = true, allow_hyphen_values = true, value_name = "ARGS")]
         args: Vec<String>,
     },
+    /// Checagem na prévia antes do render final (cartoon-3d; trava preflight): vf preflight previa=<mp4> [dir=] [aprovado=<camera.json aprovado>] [legendado=<mp4>] [edl=] [pular="nome:motivo"] -> out/preflight/<rotulo>/preflight.json; sai 1 se reprovar
+    Preflight {
+        #[arg(trailing_var_arg = true, allow_hyphen_values = true, value_name = "CHAVE=VALOR")]
+        args: Vec<String>,
+    },
     /// Contas nas plataformas (OAuth, várias por plataforma): vf auth platform=yt [account=<apelido>] [client=<json baixado>] | vf auth platform=tiktok key=<client_key> secret=<client_secret> | vf auth status | vf auth use platform=yt account=<apelido> | vf auth logout platform=yt account=<apelido>
     Auth {
         #[arg(trailing_var_arg = true, allow_hyphen_values = true, value_name = "CHAVE=VALOR")]
@@ -605,6 +611,7 @@ fn real_main() -> Result<()> {
         Cmd::Sheet { dir, out, cols, rows, side, min_w } => sheet_dir(&dir, out, cols, rows, side, min_w)?,
         Cmd::Init { args } => init::run(&args)?,
         Cmd::Perfil { args } => perfis::run(&args)?,
+        Cmd::Preflight { args } => preflight::run(&args)?,
         Cmd::Lote { args } => lote::run(&args)?,
         Cmd::Cortes { c } => cortes::run(c)?,
         Cmd::Auth { args } => auth::run(&args)?,

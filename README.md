@@ -121,15 +121,16 @@ vf publish out/final_yt-short.mp4 platform=yt,tiktok account=canal-a,canal-b at=
 - **TikTok** sem auditoria do app só aceita post direto privado (`mode=privado`).
 - **TikTok sandbox**: se o login falhar com `non_sandbox_target`, adicione o `@` da conta usada em **Sandbox → Target Users** no app (developers.tiktok.com) ou envie o app para auditoria/produção. O Login Kit precisa da plataforma **Desktop** com redirect `http://localhost:8723/callback/` (Web exige domínio https).
 
-**`vf agenda`: posts agendados do TikTok**
+**`vf agenda`: posts agendados do TikTok e do YouTube local**
 
-A API do TikTok não agenda. Com `at=`, o pedido fica em `~/.config/vf/agenda/` e é postado na hora.
+A API do TikTok não agenda. Com `at=`, o pedido fica em `~/.config/vf/agenda/` e é postado na hora. No YouTube com `vf agenda local <conta>`, o vídeo sobe **não-listado** 3 horas antes do horário marcado (análise do algoritmo) e vira **público** na hora, sem reenvio.
 ```bash
 vf agenda install                  # uma vez: LaunchAgent roda `vf agenda run` a cada 5 min (Linux: imprime a linha do crontab)
 vf agenda                          # lista pendentes, falhos e os últimos feitos; mostra se o executor está ligado
 vf agenda run                      # posta agora o que já venceu (é o que o LaunchAgent chama)
 vf agenda cancel id=<id>           # cancela um pendente
 vf agenda retry id=<id>            # devolve um que falhou para a fila
+vf agenda publicar id=<ID>         # força um vídeo já enviado para público (troca manual)
 vf agenda uninstall                # desliga o executor (os pendentes ficam guardados)
 ```
 O computador precisa estar ligado na hora marcada. Se estiver desligado, o post sai quando ele ligar. Não mova o arquivo de vídeo antes do post.
