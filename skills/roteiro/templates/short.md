@@ -1,5 +1,7 @@
 # Template — Short geral (YouTube Shorts / TikTok, 15-60 s)
 
+> As regras deste template e do checklist são **hipóteses** até o status `regra` em `skills/roteiro/regras-copy.yaml`. Preencha o bloco `copy` do `beats.json`: `abertura` (pergunta-hipotetica | afirmacao-absurda | data-e-cena | mito-desmontado | 2a-pessoa), `stake_nacional`, `beat2` (descricao | aposta), `fecho` (pergunta-2-lados | cliffhanger-parte-2 | callback | nenhum), `promessa_titulo_entregue`, `serie` (0 = avulso); os derivados saem do `roteiro-check-short --gravar-copy`.
+
 Ritmo: 3,5-4,1 palavras/s, a voz entra no frame 1-4, soma das pausas < 1 s, corte ou mudança visual a cada 1,5-3 s.
 
 | # | Beat | Duração | Regra |

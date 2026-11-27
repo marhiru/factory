@@ -37,6 +37,9 @@ faz de qualquer jeito. Thumbnail personalizada exige canal verificado por telefo
 
 Apps em modo sandbox/não auditados só funcionam para as contas de teste cadastradas no app, e o post direto
 de app não auditado só sai como `SELF_ONLY` (privado): use `mode=privado` até a auditoria.
+Se o login parar com `non_sandbox_target`, cadastre o `@` da conta em **Sandbox → Target Users** no app ou
+mande o app para auditoria/produção. Para o `vf`, o Login Kit tem de ser da plataforma **Desktop** com redirect
+`http://localhost:8723/callback/` (a plataforma Web exige domínio https).
 
 O JSON baixado pode ser passado direto: `vf auth platform=yt client=~/Downloads/client_secret_....json` (o `vf`
 valida, guarda em `~/.config/vf/yt-client.json` com modo 600 e já abre o login). O token renova sozinho.
@@ -148,6 +151,9 @@ vf auth logout platform=yt account=canal-historia
 | "essa conta Google não tem canal" | escolheu a conta pessoal em vez da conta do canal (brand account) | refazer o login escolhendo o canal |
 | "cota da API do Google esgotada" | 10.000 unidades/dia; um upload custa ~1.600 | esperar o dia virar (horário do Pacífico) ou pedir aumento |
 | "token recusado (HTTP 401)" | acesso revogado ou refresh expirado (apps em modo teste expiram em 7 dias) | refazer o login; para não expirar, publique o app (sai do modo teste) |
+| "non_sandbox_target" (TikTok) | app em sandbox e a conta do login não é usuário de teste | cadastrar o `@` em **Sandbox → Target Users** ou enviar o app para auditoria/produção |
+| TikTok pedindo domínio https | Login Kit configurado como **Web** | adicionar a plataforma **Desktop** com redirect `http://localhost:8723/callback/` |
+| "post direto precisa do escopo video.publish" | app sem o produto Direct Post aprovado | adicionar Direct Post e `vf auth platform=tiktok direct=1`; sem auditoria o post sai `SELF_ONLY` |
 
 `vf analytics` sem `platform=` usa as plataformas do projeto (`factory.yaml > plataformas`) que têm conta
 autorizada; uma conta com erro não interrompe as outras (o comando sai com código 1 no fim).

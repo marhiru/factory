@@ -52,6 +52,7 @@ Para cada formato em `factory.yaml > formatos`:
    $VF qa out/final_<formato>.mp4 -f <formato> -o out/qa_<formato> --voice public/voice/voice.wav
    ```
    Rode dentro da pasta do projeto: ele lê `factory.yaml > qa_excecoes`. No modo estrito, **todo WARN vira FAIL** e o comando sai com código 1. A entrega só acontece com código 0. `--lenient` existe só para rascunho e nunca vale para entrega.
+   Por padrão a saída na conversa é um resumo curto (só checagens fora de OK + caminho do relatório). Para economizar tokens, **não peça `--completo` sem necessidade**: o `qa.md` e o `qa.json` completos continuam em disco. Use `--completo` só quando precisar da tabela de planos e dos detalhes de loudness na conversa.
    Leia o `qa.md` e abra 2-3 sheets (`out/qa_<formato>/sheets/qa_*.jpg`) nos trechos de gancho, virada e final. Crossfades e cortes detectados já são ignorados; para transições planejadas extras, passe `--plan plan.json` (`{"flash":[a,b],"xfade":[[a,b]],"planned":[[a,b]]}`).
 5. **Corrija e repita** até sair com código 0. Exceção só com um motivo concreto, que o usuário pediu ou que é inerente ao formato, registrada em `factory.yaml`:
    ```yaml
@@ -67,6 +68,16 @@ Medido em 3 shorts de 19-35M de views: **uma palavra por vez**, branca, bold, co
 faixa de **0,69-0,72 da altura** (dentro da safe zone de `yt-short`/`tiktok`). No `edl.json`:
 `"captions": {"enabled": true, "words_per_page": 1, "style": "pop"}`. A faixa de 0,66-0,76 é proibida para rosto e
 ação principal (QA visual etapa 3). Vídeo longo: 2-3 palavras (`karaoke`) no terço inferior.
+
+### Conferência da legenda no arquivo de entrega
+
+Antes de marcar entrega ou iniciar `vf publish`, confira o **MP4 exato** que será enviado. `captions.enabled`, um ASS/SRT ao lado ou QA técnico aprovado não comprovam legenda visível. Nos Shorts que exigem legenda, sua ausência reprova a entrega. Registre o caminho do MP4 e evidências no gancho, meio e final; confira também cada trecho em que o texto se aproxima de rosto ou ação principal, no tamanho de celular.
+
+Revise palavras contra o roteiro aprovado e a voz: transcrição automática pode trocar “fome” por “fone” ou “vende” por “vem de”. Ouça os trechos duvidosos e confira o sincronismo durante a reprodução; folha de contato sozinha não aprova o tempo da legenda. Se o texto cobrir o assunto, reposicione-o em espaço livre e reveja a sequência. Após queimar a legenda, repita o QA no arquivo resultante e preserve a versão anterior.
+
+Gerador: `python3 -I skills/edicao/scripts/legenda-ass.py data/<parte>/words.json out/<parte>/legenda/legenda.ass --dur <s> --fix fixes.json [--alto f0-f1 --y-alto <y>]` (trocas e junções de palavras da transcrição em `fixes.json`; `--alto` move a legenda só nas faixas de quadros em que cobre rosto; aceita y acima ou abaixo do padrão, sempre dentro da safe zone). Queime com `ffmpeg -i final.mp4 -vf ass=legenda.ass -c:v libx264 -crf 16 -preset slow -pix_fmt yuv420p -c:a copy -movflags +faststart`. Gere a legenda **depois** do render final: se a câmera ou o figurino mudarem, refaça a conferência das faixas `--alto`.
+
+Caso representativo: `a4/out/final_p1_r9.mp4` foi entregue sem legenda apesar do QA técnico aprovado; `a4/out/final_p1_r9_legenda.mp4` contém a correção. O ASS editável está em `a4/out/p1/legenda/legenda_p1.ass`; a legenda em 46,7–49,6 s precisou sair da peruca para o espaço livre da guilhotina. A revisão em movimento com som permanece obrigatória mesmo com exemplos parados legíveis.
 
 ## Como ler o QA
 | Item | FAIL quando | Correção típica |
@@ -107,3 +118,9 @@ Consolide os estados por etapa junto ao QA técnico. Aprovação técnica e visu
 uma não substitui a outra. Reabra apenas a etapa afetada e suas dependências após corrigir.
 
 ---
+
+### Medição de câmera com legenda queimada
+
+O texto animado interfere no fluxo óptico global. Preserve o render limpo exato usado na queima e exija nele `camera.py --confere` aprovado, com os limites do perfil intactos. No MP4 legendado exato, repita QA técnico e revisão visual da legenda, transições e enquadramentos. Se a câmera reprovar apenas após a queima, não descarte a falha automaticamente: compare limpo e legendado no mesmo ambiente, com a mesma faixa de legenda coberta em ambos, documentando coordenadas, comandos, hashes e resultados bruto e pareado. Os dois precisam passar sem mudar limites; a faixa não pode ser escolhida para esconder defeitos de câmera. A prova pareada complementa a aprovação do limpo completo, nunca a substitui. Mudança de cena/câmera ou base não rastreável invalida a prova. Caso a4/p2 r11: limpo completo 8/8, legendado bruto 7/8 (glide 38,5 f), faixa y1270–1570 coberta nos dois 8/8 (31,5 e 32 f); evidências em `out/p2/legenda/r11/teste_camera/`.
+
+Promoção local não equivale a aprovação final: se faltar reprodução em movimento com som, registre entrega local e revisão pendente por parte; métricas de sincronismo e folhas não substituem essa conferência.

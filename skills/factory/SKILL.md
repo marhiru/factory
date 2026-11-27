@@ -184,6 +184,12 @@ O plugin declara o servidor MCP `google-flow` (Google Flow / Nano Banana, `.mcp.
 
 ## QA visual por etapa
 
+Antes de aprovar entrega/publicação de Short, confira legenda visível e sincronizada no MP4 exato a enviar, conforme `edicao/SKILL.md`, seção **Conferência da legenda no arquivo de entrega**. Configuração de captions e QA técnico não comprovam sua presença; ausência de legenda exigida reabre edição/entrega.
+
+Em projetos com várias partes, mantenha a aprovação por arquivo/parte: a correção e o QA da p1 não aprovam a p2. Cruze cada erro já encontrado com os demais exports (figurino, bordas de cartões, contatos, atuação/coerência, câmera e legenda), registrando por parte `reprovado`, `aprovado`, `pendente` ou `não aplicável` com evidência. Assets compartilhados corrigidos no código não atualizam um MP4 antigo; reveja cada parte impactada após novo render. Não use o estado global `feito` para promover uma parte ainda não revisada.
+
+Nos perfis cartoon, aprove separadamente o acabamento do personagem principal: roupa, cabelo e adereços. Antes do render completo, confira a prancha de frente/lado/costas e quadros reais reduzidos ao tamanho de celular conforme `assets/SKILL.md`, seção **Figurino, cabelo e adereços do elenco**. Registre o que passou em cada grupo, a comparação com a style bible e a evidência antes/depois; testes de recorte ou contato não aprovam qualidade de desenho. Mudança de silhueta exige revisar a largura usada nos contatos e a roupa em movimento no export. O teste numérico de cobertura da nuca é específico do papel/paleta do exemplo e não substitui a revisão estética. Rejeição do acabamento pelo usuário reabre assets e revisão visual; não promova o final com a aprovação anterior.
+
 Para vídeos animados com personagens/props ou composição 3D, conduza as revisões de
 [QA visual](../edicao/escopos/qa-visual.md#qa-visual-em-cinco-etapas--luz-e-fx): modelagem, animação/contato, posicionamento,
 identidade estável após correções (3b), integridade dos assets, câmera e luz/FX (6). Inicie-as na produção e consolide a evidência antes da entrega.
@@ -193,3 +199,9 @@ modelo ou enquadramento. Retome defeitos concretos sem exigir nova aprovação d
 Para personagens em mundo 3D, a revisão deve anexar o teste de limites dos cartões de assets, a regressão de contatos de todos os quadros e sequências antes/depois das ações com roupa, apoio e interação. Execute-os nas skills `assets` e `animacao`; os verificadores precisam reprovar um caso anterior conhecido e passar após a correção. Registre limites da geometria de colisão: zero violações numéricas não substitui a leitura do movimento. Reabra animação, edição e QA quando o usuário apontar atravessamento ou recorte no export aprovado. Antes de retomar, confira se os caminhos de `leitura` existem e alinhe leituras e travas do projeto com `vf perfil leitura` e `vf perfil travas`, preservando `custom`. Só conclua a entrega após repetir a revisão visual e técnica no novo export.
 
 ---
+
+### Medição de câmera com legenda queimada
+
+O texto animado interfere no fluxo óptico global. Preserve o render limpo exato usado na queima e exija nele `camera.py --confere` aprovado, com os limites do perfil intactos. No MP4 legendado exato, repita QA técnico e revisão visual da legenda, transições e enquadramentos. Se a câmera reprovar apenas após a queima, não descarte a falha automaticamente: compare limpo e legendado no mesmo ambiente, com a mesma faixa de legenda coberta em ambos, documentando coordenadas, comandos, hashes e resultados bruto e pareado. Os dois precisam passar sem mudar limites; a faixa não pode ser escolhida para esconder defeitos de câmera. A prova pareada complementa a aprovação do limpo completo, nunca a substitui. Mudança de cena/câmera ou base não rastreável invalida a prova. Caso a4/p2 r11: limpo completo 8/8, legendado bruto 7/8 (glide 38,5 f), faixa y1270–1570 coberta nos dois 8/8 (31,5 e 32 f); evidências em `out/p2/legenda/r11/teste_camera/`.
+
+Promoção local não equivale a aprovação final: se faltar reprodução em movimento com som, registre entrega local e revisão pendente por parte; métricas de sincronismo e folhas não substituem essa conferência.

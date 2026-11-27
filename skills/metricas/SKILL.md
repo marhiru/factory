@@ -154,7 +154,9 @@ Do JSON: temas/formatos acima da mediana em % visto E views; Shorts que puxaram 
 para a skill `canal` (nota na `pauta.md`). Sem dados de busca/tendência externos, diga isso.
 
 ## Relatório de análise
-Os números vêm do `vf relatorio` (fluxo `relatorio`); a análise escrita usa [templates/relatorio.md](templates/relatorio.md) → `out/metricas/relatorio_<data>.md`. Cada afirmação
+Os números vêm do `vf relatorio` (fluxo `relatorio`); a análise escrita usa [templates/relatorio.md](templates/relatorio.md) → `out/metricas/relatorio_<data>.md`.
+O `vf relatorio` imprime na conversa apenas um resumo curto (avisos, métricas principais vs mediana, maiores quedas e os caminhos dos arquivos); o `.md` e o `.json` completos ficam em disco. **Não use `completo=1` para leitura rotineira**: isso imprime todas as tabelas e a curva, custando tokens sem mudar a decisão. Use `completo=1` só se precisar das tabelas na conversa.
+Cada afirmação
 traz o número de onde veio. Nada de benchmark genérico como verdade: os limiares de
 [Limiares](escopos/regras-metadata.md#limiares) são ponto de partida e perdem para a mediana do canal.
 

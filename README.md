@@ -72,7 +72,7 @@ tests/synthetic.sh               # teste de integração (cortes em frames conhe
 | `vf export <video> -f <formato> -o out.mp4 --audio mix.wav [--fit pad\|crop\|blur] [--fast]` | enquadramento, encode, loudnorm em 2 passadas, mux |
 | `vf qa <final.mp4> -f <formato> -o out/qa [--strict]` | specs, loudness, pretos/brancos/congelados/pops, planos, sheets densas |
 | `vf init type="short,long" platform="yt,tiktok"` | transforma a pasta atual num projeto da fábrica (esqueleto, templates do motor, som procedural, `ref/fx/` com pixelfx e pixel-splats, skills da fábrica em `.claude/skills/`; `vf init skills` recopia, `--plugin` liga o plugin em vez de copiar); nunca sobrescreve arquivos |
-| `vf auth platform="yt,tiktok" [account=…] [direct=1]` · `vf auth status` · `vf auth use` · `vf auth logout` | OAuth (PKCE, loopback) no YouTube e TikTok; tokens em `~/.config/vf/auth/` |
+| `vf auth platform="yt,tiktok" [account=…] [direct=1]` · `vf auth platform=tiktok key=<client_key> secret=<client_secret>` · `vf auth status` · `vf auth use` · `vf auth logout` | OAuth (PKCE, loopback) no YouTube e TikTok; tokens em `~/.config/vf/auth/`; `key=`/`secret=` criam o `<plataforma>-client.json` e já abrem o login |
 | `vf publish <mp4> platform=yt\|tiktok [mode=rascunho\|privado\|nao-listado\|publico] [at=…] [meta=… thumb=…]` | longo ou Short: rascunho (padrão), posta ou agenda (YouTube publishAt; TikTok pela agenda local) |
 | `vf agenda [list\|run\|cancel id=\|install]` | posts agendados do TikTok (LaunchAgent a cada 5 min) |
 | `vf meta <ID> platform=yt meta=… [aplicar=1]` | corrige título/descrição/tags de vídeo já enviado (prévia antes × depois) |
@@ -89,6 +89,7 @@ O padrão de `vf publish` é **rascunho**. Postar ou agendar só quando você pe
 **Autorizar contas** (uma vez por conta)
 ```bash
 vf auth platform=yt account=meu-canal          # YouTube: upload, analíticos, edição de metadata e comentários
+vf auth platform=tiktok key=<client_key> secret=<client_secret>   # cria ~/.config/vf/tiktok-client.json e já loga
 vf auth platform=tiktok account=meu-perfil     # TikTok: rascunho na caixa de entrada + analíticos
 vf auth platform=tiktok account=meu-perfil direct=1   # + post direto/agendado (o app precisa do Direct Post aprovado)
 vf auth platform=tiktok-biz account=meu-perfil # TikTok Business (experimental): retenção, tempo médio, alcance no vf relatorio
@@ -118,6 +119,7 @@ vf publish out/final_yt-short.mp4 platform=yt,tiktok account=canal-a,canal-b at=
 - **YouTube** agenda pelo `publishAt`: o vídeo sobe na hora como privado e o YouTube publica sozinho, mesmo com o computador desligado. O `vf` checa os limites (título ≤ 100, descrição ≤ 5000 bytes, tags ≤ 500), acrescenta `#Shorts` nos Shorts e avisa quando um vídeo longo não tem capítulos.
 - **Projeto do Google Cloud não verificado**: o YouTube deixa como privado todo upload feito pela API, mesmo com `mode=publico` (o `vf` avisa). Para postar público pela API, peça a verificação do projeto.
 - **TikTok** sem auditoria do app só aceita post direto privado (`mode=privado`).
+- **TikTok sandbox**: se o login falhar com `non_sandbox_target`, adicione o `@` da conta usada em **Sandbox → Target Users** no app (developers.tiktok.com) ou envie o app para auditoria/produção. O Login Kit precisa da plataforma **Desktop** com redirect `http://localhost:8723/callback/` (Web exige domínio https).
 
 **`vf agenda`: posts agendados do TikTok**
 

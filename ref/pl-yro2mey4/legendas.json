@@ -1,0 +1,2426 @@
+{
+  "faixa": [
+    0.69,
+    0.72
+  ],
+  "roi": {
+    "x": 0,
+    "y": 1324,
+    "w": 1080,
+    "h": 58
+  },
+  "trocas_por_min": 182.8,
+  "lead_mediano_s": 0.455,
+  "palavras_por_grupo": 3.4,
+  "grupos": [
+    {
+      "de": 0,
+      "ate": 7,
+      "t0": 0.0,
+      "t1": 0.266666,
+      "palavras": "If you",
+      "lead_s": -0.06
+    },
+    {
+      "de": 8,
+      "ate": 25,
+      "t0": 0.266666,
+      "t1": 0.866666,
+      "palavras": "If you fall asleep",
+      "lead_s": 0.207
+    },
+    {
+      "de": 26,
+      "ate": 35,
+      "t0": 0.866666,
+      "t1": 1.2,
+      "palavras": "fall asleep holding",
+      "lead_s": 0.567
+    },
+    {
+      "de": 36,
+      "ate": 43,
+      "t0": 1.2,
+      "t1": 1.466666,
+      "palavras": "holding two",
+      "lead_s": 0.28
+    },
+    {
+      "de": 44,
+      "ate": 68,
+      "t0": 1.466666,
+      "t1": 2.3,
+      "palavras": "holding two steel balls,",
+      "lead_s": 0.547
+    },
+    {
+      "de": 69,
+      "ate": 73,
+      "t0": 2.3,
+      "t1": 2.466666,
+      "palavras": "balls, you might",
+      "lead_s": 0.46
+    },
+    {
+      "de": 74,
+      "ate": 82,
+      "t0": 2.466666,
+      "t1": 2.766666,
+      "palavras": "you might wake",
+      "lead_s": 0.167
+    },
+    {
+      "de": 83,
+      "ate": 92,
+      "t0": 2.766666,
+      "t1": 3.1,
+      "palavras": "you might wake up a genius!",
+      "lead_s": 0.467
+    },
+    {
+      "de": 93,
+      "ate": 113,
+      "t0": 3.1,
+      "t1": 3.8,
+      "palavras": "wake up a genius!",
+      "lead_s": 0.39
+    },
+    {
+      "de": 114,
+      "ate": 116,
+      "t0": 3.8,
+      "t1": 3.9,
+      "palavras": "",
+      "lead_s": null
+    },
+    {
+      "de": 117,
+      "ate": 125,
+      "t0": 3.9,
+      "t1": 4.2,
+      "palavras": "You see, first,",
+      "lead_s": 0.0
+    },
+    {
+      "de": 126,
+      "ate": 134,
+      "t0": 4.2,
+      "t1": 4.5,
+      "palavras": "You see, first, you",
+      "lead_s": 0.3
+    },
+    {
+      "de": 135,
+      "ate": 141,
+      "t0": 4.5,
+      "t1": 4.733333,
+      "palavras": "You see, first, you put",
+      "lead_s": 0.6
+    },
+    {
+      "de": 142,
+      "ate": 146,
+      "t0": 4.733333,
+      "t1": 4.9,
+      "palavras": "you put two",
+      "lead_s": 0.303
+    },
+    {
+      "de": 147,
+      "ate": 151,
+      "t0": 4.9,
+      "t1": 5.066666,
+      "palavras": "you put two metal",
+      "lead_s": 0.47
+    },
+    {
+      "de": 152,
+      "ate": 159,
+      "t0": 5.066666,
+      "t1": 5.333333,
+      "palavras": "put two metal plates",
+      "lead_s": 0.457
+    },
+    {
+      "de": 160,
+      "ate": 166,
+      "t0": 5.333333,
+      "t1": 5.566666,
+      "palavras": "two metal plates",
+      "lead_s": 0.543
+    },
+    {
+      "de": 167,
+      "ate": 175,
+      "t0": 5.566666,
+      "t1": 5.866666,
+      "palavras": "metal plates on the",
+      "lead_s": 0.597
+    },
+    {
+      "de": 176,
+      "ate": 179,
+      "t0": 5.866666,
+      "t1": 6.0,
+      "palavras": "on the floor,",
+      "lead_s": 0.257
+    },
+    {
+      "de": 180,
+      "ate": 195,
+      "t0": 6.0,
+      "t1": 6.533333,
+      "palavras": "on the floor, sit",
+      "lead_s": 0.39
+    },
+    {
+      "de": 196,
+      "ate": 211,
+      "t0": 6.533333,
+      "t1": 7.066666,
+      "palavras": "sit down right",
+      "lead_s": 0.153
+    },
+    {
+      "de": 212,
+      "ate": 219,
+      "t0": 7.066666,
+      "t1": 7.333333,
+      "palavras": "down right above",
+      "lead_s": 0.507
+    },
+    {
+      "de": 220,
+      "ate": 233,
+      "t0": 7.333333,
+      "t1": 7.8,
+      "palavras": "right above them, and",
+      "lead_s": 0.533
+    },
+    {
+      "de": 234,
+      "ate": 238,
+      "t0": 7.8,
+      "t1": 7.966666,
+      "palavras": "them, and",
+      "lead_s": 0.4
+    },
+    {
+      "de": 239,
+      "ate": 246,
+      "t0": 7.966666,
+      "t1": 8.233333,
+      "palavras": "them, and hold",
+      "lead_s": 0.567
+    },
+    {
+      "de": 247,
+      "ate": 258,
+      "t0": 8.233333,
+      "t1": 8.633333,
+      "palavras": "and hold a steel ball",
+      "lead_s": 0.453
+    },
+    {
+      "de": 259,
+      "ate": 270,
+      "t0": 8.633333,
+      "t1": 9.033333,
+      "palavras": "a steel ball in",
+      "lead_s": 0.323
+    },
+    {
+      "de": 271,
+      "ate": 278,
+      "t0": 9.033333,
+      "t1": 9.3,
+      "palavras": "ball in each hand.",
+      "lead_s": 0.413
+    },
+    {
+      "de": 279,
+      "ate": 289,
+      "t0": 9.3,
+      "t1": 9.666666,
+      "palavras": "in each hand.",
+      "lead_s": 0.44
+    },
+    {
+      "de": 290,
+      "ate": 303,
+      "t0": 9.666666,
+      "t1": 10.133333,
+      "palavras": "hand. Then, you",
+      "lead_s": 0.447
+    },
+    {
+      "de": 304,
+      "ate": 315,
+      "t0": 10.133333,
+      "t1": 10.533333,
+      "palavras": "Then, you just let yourself",
+      "lead_s": 0.373
+    },
+    {
+      "de": 316,
+      "ate": 321,
+      "t0": 10.533333,
+      "t1": 10.733333,
+      "palavras": "you just let yourself",
+      "lead_s": 0.543
+    },
+    {
+      "de": 322,
+      "ate": 331,
+      "t0": 10.733333,
+      "t1": 11.066666,
+      "palavras": "just let yourself drift",
+      "lead_s": 0.583
+    },
+    {
+      "de": 332,
+      "ate": 339,
+      "t0": 11.066666,
+      "t1": 11.333333,
+      "palavras": "yourself drift off.",
+      "lead_s": 0.537
+    },
+    {
+      "de": 340,
+      "ate": 348,
+      "t0": 11.333333,
+      "t1": 11.633333,
+      "palavras": "drift off.",
+      "lead_s": 0.323
+    },
+    {
+      "de": 349,
+      "ate": 357,
+      "t0": 11.633333,
+      "t1": 11.933333,
+      "palavras": "off. Now,",
+      "lead_s": 0.373
+    },
+    {
+      "de": 358,
+      "ate": 368,
+      "t0": 11.933333,
+      "t1": 12.3,
+      "palavras": "Now, here's the",
+      "lead_s": 0.193
+    },
+    {
+      "de": 369,
+      "ate": 372,
+      "t0": 12.3,
+      "t1": 12.433333,
+      "palavras": "Now, here's the weird",
+      "lead_s": 0.56
+    },
+    {
+      "de": 373,
+      "ate": 377,
+      "t0": 12.433333,
+      "t1": 12.6,
+      "palavras": "here's the weird",
+      "lead_s": 0.493
+    },
+    {
+      "de": 378,
+      "ate": 382,
+      "t0": 12.6,
+      "t1": 12.766666,
+      "palavras": "the weird part.",
+      "lead_s": 0.36
+    },
+    {
+      "de": 383,
+      "ate": 395,
+      "t0": 12.766666,
+      "t1": 13.2,
+      "palavras": "the weird part.",
+      "lead_s": 0.527
+    },
+    {
+      "de": 396,
+      "ate": 412,
+      "t0": 13.2,
+      "t1": 13.766666,
+      "palavras": "part. The second you",
+      "lead_s": 0.53
+    },
+    {
+      "de": 413,
+      "ate": 415,
+      "t0": 13.766666,
+      "t1": 13.866666,
+      "palavras": "The second you fall",
+      "lead_s": 0.487
+    },
+    {
+      "de": 416,
+      "ate": 422,
+      "t0": 13.866666,
+      "t1": 14.1,
+      "palavras": "The second you fall asleep,",
+      "lead_s": 0.587
+    },
+    {
+      "de": 423,
+      "ate": 435,
+      "t0": 14.1,
+      "t1": 14.533333,
+      "palavras": "you fall asleep, your",
+      "lead_s": 0.44
+    },
+    {
+      "de": 436,
+      "ate": 451,
+      "t0": 14.533333,
+      "t1": 15.066666,
+      "palavras": "asleep, your hands go",
+      "lead_s": 0.533
+    },
+    {
+      "de": 452,
+      "ate": 457,
+      "t0": 15.066666,
+      "t1": 15.266666,
+      "palavras": "hands go limp,",
+      "lead_s": 0.377
+    },
+    {
+      "de": 458,
+      "ate": 467,
+      "t0": 15.266666,
+      "t1": 15.6,
+      "palavras": "hands go limp, the",
+      "lead_s": 0.577
+    },
+    {
+      "de": 468,
+      "ate": 472,
+      "t0": 15.6,
+      "t1": 15.766666,
+      "palavras": "limp, the balls",
+      "lead_s": 0.51
+    },
+    {
+      "de": 473,
+      "ate": 481,
+      "t0": 15.766666,
+      "t1": 16.066666,
+      "palavras": "the balls smash",
+      "lead_s": 0.327
+    },
+    {
+      "de": 482,
+      "ate": 495,
+      "t0": 16.066666,
+      "t1": 16.533333,
+      "palavras": "balls smash into the",
+      "lead_s": 0.437
+    },
+    {
+      "de": 496,
+      "ate": 515,
+      "t0": 16.533333,
+      "t1": 17.2,
+      "palavras": "into the plates, and",
+      "lead_s": 0.353
+    },
+    {
+      "de": 516,
+      "ate": 524,
+      "t0": 17.2,
+      "t1": 17.5,
+      "palavras": "and the noise",
+      "lead_s": 0.16
+    },
+    {
+      "de": 525,
+      "ate": 536,
+      "t0": 17.5,
+      "t1": 17.9,
+      "palavras": "and the noise jolts",
+      "lead_s": 0.46
+    },
+    {
+      "de": 537,
+      "ate": 548,
+      "t0": 17.9,
+      "t1": 18.3,
+      "palavras": "noise jolts you awake.",
+      "lead_s": 0.52
+    },
+    {
+      "de": 549,
+      "ate": 552,
+      "t0": 18.3,
+      "t1": 18.433333,
+      "palavras": "you awake.",
+      "lead_s": 0.35
+    },
+    {
+      "de": 553,
+      "ate": 565,
+      "t0": 18.433333,
+      "t1": 18.866666,
+      "palavras": "you awake.",
+      "lead_s": 0.483
+    },
+    {
+      "de": 566,
+      "ate": 575,
+      "t0": 18.866666,
+      "t1": 19.2,
+      "palavras": "Sounds like",
+      "lead_s": -0.053
+    },
+    {
+      "de": 576,
+      "ate": 580,
+      "t0": 19.2,
+      "t1": 19.366666,
+      "palavras": "Sounds like",
+      "lead_s": 0.28
+    },
+    {
+      "de": 581,
+      "ate": 593,
+      "t0": 19.366666,
+      "t1": 19.8,
+      "palavras": "Sounds like the worst",
+      "lead_s": 0.447
+    },
+    {
+      "de": 594,
+      "ate": 602,
+      "t0": 19.8,
+      "t1": 20.1,
+      "palavras": "the worst nap ever!",
+      "lead_s": 0.43
+    },
+    {
+      "de": 603,
+      "ate": 615,
+      "t0": 20.1,
+      "t1": 20.533333,
+      "palavras": "worst nap ever!",
+      "lead_s": 0.56
+    },
+    {
+      "de": 616,
+      "ate": 623,
+      "t0": 20.533333,
+      "t1": 20.8,
+      "palavras": "ever! But Thomas",
+      "lead_s": 0.543
+    },
+    {
+      "de": 624,
+      "ate": 635,
+      "t0": 20.8,
+      "t1": 21.2,
+      "palavras": "But Thomas Edison",
+      "lead_s": 0.18
+    },
+    {
+      "de": 636,
+      "ate": 647,
+      "t0": 21.2,
+      "t1": 21.6,
+      "palavras": "But Thomas Edison was rumored",
+      "lead_s": 0.58
+    },
+    {
+      "de": 648,
+      "ate": 651,
+      "t0": 21.6,
+      "t1": 21.733333,
+      "palavras": "was rumored",
+      "lead_s": 0.36
+    },
+    {
+      "de": 652,
+      "ate": 659,
+      "t0": 21.733333,
+      "t1": 22.0,
+      "palavras": "was rumored to do",
+      "lead_s": 0.493
+    },
+    {
+      "de": 660,
+      "ate": 662,
+      "t0": 22.0,
+      "t1": 22.1,
+      "palavras": "rumored to do it",
+      "lead_s": 0.6
+    },
+    {
+      "de": 663,
+      "ate": 669,
+      "t0": 22.1,
+      "t1": 22.333333,
+      "palavras": "to do it on purpose.",
+      "lead_s": 0.32
+    },
+    {
+      "de": 670,
+      "ate": 673,
+      "t0": 22.333333,
+      "t1": 22.466666,
+      "palavras": "to do it on purpose.",
+      "lead_s": 0.553
+    },
+    {
+      "de": 674,
+      "ate": 689,
+      "t0": 22.466666,
+      "t1": 23.0,
+      "palavras": "do it on purpose. That's",
+      "lead_s": 0.577
+    },
+    {
+      "de": 690,
+      "ate": 697,
+      "t0": 23.0,
+      "t1": 23.266666,
+      "palavras": "That's because",
+      "lead_s": 0.16
+    },
+    {
+      "de": 698,
+      "ate": 706,
+      "t0": 23.266666,
+      "t1": 23.566666,
+      "palavras": "That's because",
+      "lead_s": 0.427
+    },
+    {
+      "de": 707,
+      "ate": 716,
+      "t0": 23.566666,
+      "t1": 23.9,
+      "palavras": "because right before",
+      "lead_s": 0.347
+    },
+    {
+      "de": 717,
+      "ate": 722,
+      "t0": 23.9,
+      "t1": 24.1,
+      "palavras": "right before",
+      "lead_s": 0.31
+    },
+    {
+      "de": 723,
+      "ate": 725,
+      "t0": 24.1,
+      "t1": 24.2,
+      "palavras": "right before",
+      "lead_s": 0.51
+    },
+    {
+      "de": 726,
+      "ate": 733,
+      "t0": 24.2,
+      "t1": 24.466666,
+      "palavras": "before deep",
+      "lead_s": 0.32
+    },
+    {
+      "de": 734,
+      "ate": 745,
+      "t0": 24.466666,
+      "t1": 24.866666,
+      "palavras": "before deep sleep, your",
+      "lead_s": 0.587
+    },
+    {
+      "de": 746,
+      "ate": 761,
+      "t0": 24.866666,
+      "t1": 25.4,
+      "palavras": "sleep, your brain hits",
+      "lead_s": 0.397
+    },
+    {
+      "de": 762,
+      "ate": 766,
+      "t0": 25.4,
+      "t1": 25.566666,
+      "palavras": "your brain hits",
+      "lead_s": 0.54
+    },
+    {
+      "de": 767,
+      "ate": 783,
+      "t0": 25.566666,
+      "t1": 26.133333,
+      "palavras": "brain hits a strange halfway",
+      "lead_s": 0.477
+    },
+    {
+      "de": 784,
+      "ate": 798,
+      "t0": 26.133333,
+      "t1": 26.633333,
+      "palavras": "a strange halfway state",
+      "lead_s": 0.523
+    },
+    {
+      "de": 799,
+      "ate": 807,
+      "t0": 26.633333,
+      "t1": 26.933333,
+      "palavras": "halfway state called",
+      "lead_s": 0.553
+    },
+    {
+      "de": 808,
+      "ate": 814,
+      "t0": 26.933333,
+      "t1": 27.166666,
+      "palavras": "state called",
+      "lead_s": 0.443
+    },
+    {
+      "de": 815,
+      "ate": 840,
+      "t0": 27.166666,
+      "t1": 28.033333,
+      "palavras": "called hypnagogia,",
+      "lead_s": 0.387
+    },
+    {
+      "de": 841,
+      "ate": 845,
+      "t0": 28.033333,
+      "t1": 28.2,
+      "palavras": "",
+      "lead_s": null
+    },
+    {
+      "de": 846,
+      "ate": 848,
+      "t0": 28.2,
+      "t1": 28.3,
+      "palavras": "where",
+      "lead_s": -0.04
+    },
+    {
+      "de": 849,
+      "ate": 856,
+      "t0": 28.3,
+      "t1": 28.566666,
+      "palavras": "where it starts",
+      "lead_s": 0.06
+    },
+    {
+      "de": 857,
+      "ate": 860,
+      "t0": 28.566666,
+      "t1": 28.7,
+      "palavras": "where it starts",
+      "lead_s": 0.327
+    },
+    {
+      "de": 861,
+      "ate": 868,
+      "t0": 28.7,
+      "t1": 28.966666,
+      "palavras": "where it starts connecting",
+      "lead_s": 0.46
+    },
+    {
+      "de": 869,
+      "ate": 881,
+      "t0": 28.966666,
+      "t1": 29.4,
+      "palavras": "it starts connecting ideas",
+      "lead_s": 0.577
+    },
+    {
+      "de": 882,
+      "ate": 885,
+      "t0": 29.4,
+      "t1": 29.533333,
+      "palavras": "ideas it",
+      "lead_s": 0.17
+    },
+    {
+      "de": 886,
+      "ate": 898,
+      "t0": 29.533333,
+      "t1": 29.966666,
+      "palavras": "ideas it never would",
+      "lead_s": 0.303
+    },
+    {
+      "de": 899,
+      "ate": 906,
+      "t0": 29.966666,
+      "t1": 30.233333,
+      "palavras": "it never would while",
+      "lead_s": 0.467
+    },
+    {
+      "de": 907,
+      "ate": 910,
+      "t0": 30.233333,
+      "t1": 30.366666,
+      "palavras": "would while you're",
+      "lead_s": 0.443
+    },
+    {
+      "de": 911,
+      "ate": 915,
+      "t0": 30.366666,
+      "t1": 30.533333,
+      "palavras": "would while you're awake.",
+      "lead_s": 0.577
+    },
+    {
+      "de": 916,
+      "ate": 927,
+      "t0": 30.533333,
+      "t1": 30.933333,
+      "palavras": "while you're awake.",
+      "lead_s": 0.523
+    },
+    {
+      "de": 928,
+      "ate": 944,
+      "t0": 30.933333,
+      "t1": 31.5,
+      "palavras": "awake. Normally,",
+      "lead_s": 0.413
+    },
+    {
+      "de": 945,
+      "ate": 949,
+      "t0": 31.5,
+      "t1": 31.666666,
+      "palavras": "Normally, you",
+      "lead_s": 0.38
+    },
+    {
+      "de": 950,
+      "ate": 956,
+      "t0": 31.666666,
+      "t1": 31.9,
+      "palavras": "Normally, you sink",
+      "lead_s": 0.547
+    },
+    {
+      "de": 957,
+      "ate": 965,
+      "t0": 31.9,
+      "t1": 32.2,
+      "palavras": "you sink right",
+      "lead_s": 0.37
+    },
+    {
+      "de": 966,
+      "ate": 979,
+      "t0": 32.2,
+      "t1": 32.666666,
+      "palavras": "sink right past it and",
+      "lead_s": 0.5
+    },
+    {
+      "de": 980,
+      "ate": 982,
+      "t0": 32.666666,
+      "t1": 32.766666,
+      "palavras": "past it and forget",
+      "lead_s": 0.447
+    },
+    {
+      "de": 983,
+      "ate": 992,
+      "t0": 32.766666,
+      "t1": 33.1,
+      "palavras": "past it and forget everything,",
+      "lead_s": 0.547
+    },
+    {
+      "de": 993,
+      "ate": 1009,
+      "t0": 33.1,
+      "t1": 33.666666,
+      "palavras": "and forget everything,",
+      "lead_s": 0.54
+    },
+    {
+      "de": 1010,
+      "ate": 1016,
+      "t0": 33.666666,
+      "t1": 33.9,
+      "palavras": "everything, but",
+      "lead_s": 0.587
+    },
+    {
+      "de": 1017,
+      "ate": 1029,
+      "t0": 33.9,
+      "t1": 34.333333,
+      "palavras": "but the crash",
+      "lead_s": 0.08
+    },
+    {
+      "de": 1030,
+      "ate": 1041,
+      "t0": 34.333333,
+      "t1": 34.733333,
+      "palavras": "but the crash yanks you",
+      "lead_s": 0.513
+    },
+    {
+      "de": 1042,
+      "ate": 1050,
+      "t0": 34.733333,
+      "t1": 35.033333,
+      "palavras": "crash yanks you out",
+      "lead_s": 0.593
+    },
+    {
+      "de": 1051,
+      "ate": 1059,
+      "t0": 35.033333,
+      "t1": 35.333333,
+      "palavras": "you out right",
+      "lead_s": 0.373
+    },
+    {
+      "de": 1060,
+      "ate": 1070,
+      "t0": 35.333333,
+      "t1": 35.7,
+      "palavras": "out right in the middle",
+      "lead_s": 0.503
+    },
+    {
+      "de": 1071,
+      "ate": 1080,
+      "t0": 35.7,
+      "t1": 36.033333,
+      "palavras": "in the middle of it.",
+      "lead_s": 0.29
+    },
+    {
+      "de": 1081,
+      "ate": 1086,
+      "t0": 36.033333,
+      "t1": 36.233333,
+      "palavras": "the middle of it. So",
+      "lead_s": 0.503
+    },
+    {
+      "de": 1087,
+      "ate": 1103,
+      "t0": 36.233333,
+      "t1": 36.8,
+      "palavras": "of it. So you wake up holding",
+      "lead_s": 0.403
+    },
+    {
+      "de": 1104,
+      "ate": 1112,
+      "t0": 36.8,
+      "t1": 37.1,
+      "palavras": "you wake up holding",
+      "lead_s": 0.55
+    },
+    {
+      "de": 1113,
+      "ate": 1115,
+      "t0": 37.1,
+      "t1": 37.2,
+      "palavras": "up holding",
+      "lead_s": 0.46
+    },
+    {
+      "de": 1116,
+      "ate": 1131,
+      "t0": 37.2,
+      "t1": 37.733333,
+      "palavras": "up holding the idea instead",
+      "lead_s": 0.56
+    },
+    {
+      "de": 1132,
+      "ate": 1142,
+      "t0": 37.733333,
+      "t1": 38.1,
+      "palavras": "the idea instead",
+      "lead_s": 0.493
+    },
+    {
+      "de": 1143,
+      "ate": 1147,
+      "t0": 38.1,
+      "t1": 38.266666,
+      "palavras": "instead of",
+      "lead_s": 0.39
+    },
+    {
+      "de": 1148,
+      "ate": 1171,
+      "t0": 38.266666,
+      "t1": 39.066666,
+      "palavras": "instead of the balls.",
+      "lead_s": 0.557
+    }
+  ],
+  "eventos": {
+    "fps": 30.0,
+    "roi": {
+      "x": 0,
+      "y": 1324,
+      "w": 1080,
+      "h": 58
+    },
+    "limiar": 1.0,
+    "eventos": [
+      {
+        "frame": 8,
+        "t": 0.266666,
+        "diff": 14.49
+      },
+      {
+        "frame": 26,
+        "t": 0.866666,
+        "diff": 16.58
+      },
+      {
+        "frame": 36,
+        "t": 1.2,
+        "diff": 11.29
+      },
+      {
+        "frame": 44,
+        "t": 1.466666,
+        "diff": 15.81
+      },
+      {
+        "frame": 69,
+        "t": 2.3,
+        "diff": 17.35
+      },
+      {
+        "frame": 74,
+        "t": 2.466666,
+        "diff": 1.34
+      },
+      {
+        "frame": 83,
+        "t": 2.766666,
+        "diff": 10.31
+      },
+      {
+        "frame": 93,
+        "t": 3.1,
+        "diff": 10.26
+      },
+      {
+        "frame": 114,
+        "t": 3.8,
+        "diff": 12.24
+      },
+      {
+        "frame": 117,
+        "t": 3.9,
+        "diff": 4.98
+      },
+      {
+        "frame": 126,
+        "t": 4.2,
+        "diff": 5.57
+      },
+      {
+        "frame": 135,
+        "t": 4.5,
+        "diff": 2.33
+      },
+      {
+        "frame": 142,
+        "t": 4.733333,
+        "diff": 10.9
+      },
+      {
+        "frame": 147,
+        "t": 4.9,
+        "diff": 2.5
+      },
+      {
+        "frame": 152,
+        "t": 5.066666,
+        "diff": 10.86
+      },
+      {
+        "frame": 160,
+        "t": 5.333333,
+        "diff": 8.18
+      },
+      {
+        "frame": 167,
+        "t": 5.566666,
+        "diff": 8.51
+      },
+      {
+        "frame": 176,
+        "t": 5.866666,
+        "diff": 7.52
+      },
+      {
+        "frame": 180,
+        "t": 6.0,
+        "diff": 12.1
+      },
+      {
+        "frame": 196,
+        "t": 6.533333,
+        "diff": 11.23
+      },
+      {
+        "frame": 212,
+        "t": 7.066666,
+        "diff": 11.69
+      },
+      {
+        "frame": 220,
+        "t": 7.333333,
+        "diff": 16.31
+      },
+      {
+        "frame": 234,
+        "t": 7.8,
+        "diff": 16.62
+      },
+      {
+        "frame": 239,
+        "t": 7.966666,
+        "diff": 7.35
+      },
+      {
+        "frame": 247,
+        "t": 8.233333,
+        "diff": 7.79
+      },
+      {
+        "frame": 259,
+        "t": 8.633333,
+        "diff": 7.87
+      },
+      {
+        "frame": 271,
+        "t": 9.033333,
+        "diff": 5.81
+      },
+      {
+        "frame": 279,
+        "t": 9.3,
+        "diff": 8.84
+      },
+      {
+        "frame": 290,
+        "t": 9.666666,
+        "diff": 6.78
+      },
+      {
+        "frame": 304,
+        "t": 10.133333,
+        "diff": 12.39
+      },
+      {
+        "frame": 316,
+        "t": 10.533333,
+        "diff": 12.33
+      },
+      {
+        "frame": 322,
+        "t": 10.733333,
+        "diff": 11.25
+      },
+      {
+        "frame": 332,
+        "t": 11.066666,
+        "diff": 12.54
+      },
+      {
+        "frame": 340,
+        "t": 11.333333,
+        "diff": 7.19
+      },
+      {
+        "frame": 349,
+        "t": 11.633333,
+        "diff": 6.03
+      },
+      {
+        "frame": 358,
+        "t": 11.933333,
+        "diff": 7.98
+      },
+      {
+        "frame": 369,
+        "t": 12.3,
+        "diff": 8.18
+      },
+      {
+        "frame": 373,
+        "t": 12.433333,
+        "diff": 9.28
+      },
+      {
+        "frame": 378,
+        "t": 12.6,
+        "diff": 1.64
+      },
+      {
+        "frame": 383,
+        "t": 12.766666,
+        "diff": 7.22
+      },
+      {
+        "frame": 396,
+        "t": 13.2,
+        "diff": 15.57
+      },
+      {
+        "frame": 413,
+        "t": 13.766666,
+        "diff": 15.55
+      },
+      {
+        "frame": 416,
+        "t": 13.866666,
+        "diff": 3.99
+      },
+      {
+        "frame": 423,
+        "t": 14.1,
+        "diff": 10.31
+      },
+      {
+        "frame": 436,
+        "t": 14.533333,
+        "diff": 12.5
+      },
+      {
+        "frame": 452,
+        "t": 15.066666,
+        "diff": 15.86
+      },
+      {
+        "frame": 458,
+        "t": 15.266666,
+        "diff": 5.51
+      },
+      {
+        "frame": 468,
+        "t": 15.6,
+        "diff": 6.19
+      },
+      {
+        "frame": 473,
+        "t": 15.766666,
+        "diff": 8.22
+      },
+      {
+        "frame": 482,
+        "t": 16.066666,
+        "diff": 10.42
+      },
+      {
+        "frame": 496,
+        "t": 16.533333,
+        "diff": 21.51
+      },
+      {
+        "frame": 516,
+        "t": 17.2,
+        "diff": 22.24
+      },
+      {
+        "frame": 525,
+        "t": 17.5,
+        "diff": 10.59
+      },
+      {
+        "frame": 537,
+        "t": 17.9,
+        "diff": 5.66
+      },
+      {
+        "frame": 549,
+        "t": 18.3,
+        "diff": 7.15
+      },
+      {
+        "frame": 553,
+        "t": 18.433333,
+        "diff": 6.71
+      },
+      {
+        "frame": 566,
+        "t": 18.866666,
+        "diff": 10.55
+      },
+      {
+        "frame": 576,
+        "t": 19.2,
+        "diff": 9.58
+      },
+      {
+        "frame": 581,
+        "t": 19.366666,
+        "diff": 13.18
+      },
+      {
+        "frame": 594,
+        "t": 19.8,
+        "diff": 12.3
+      },
+      {
+        "frame": 603,
+        "t": 20.1,
+        "diff": 5.11
+      },
+      {
+        "frame": 616,
+        "t": 20.533333,
+        "diff": 6.25
+      },
+      {
+        "frame": 624,
+        "t": 20.8,
+        "diff": 9.74
+      },
+      {
+        "frame": 636,
+        "t": 21.2,
+        "diff": 7.94
+      },
+      {
+        "frame": 648,
+        "t": 21.6,
+        "diff": 8.46
+      },
+      {
+        "frame": 652,
+        "t": 21.733333,
+        "diff": 10.94
+      },
+      {
+        "frame": 660,
+        "t": 22.0,
+        "diff": 11.03
+      },
+      {
+        "frame": 663,
+        "t": 22.1,
+        "diff": 7.24
+      },
+      {
+        "frame": 670,
+        "t": 22.333333,
+        "diff": 7.5
+      },
+      {
+        "frame": 674,
+        "t": 22.466666,
+        "diff": 11.03
+      },
+      {
+        "frame": 690,
+        "t": 23.0,
+        "diff": 11.88
+      },
+      {
+        "frame": 698,
+        "t": 23.266666,
+        "diff": 9.6
+      },
+      {
+        "frame": 707,
+        "t": 23.566666,
+        "diff": 12.68
+      },
+      {
+        "frame": 717,
+        "t": 23.9,
+        "diff": 11.38
+      },
+      {
+        "frame": 723,
+        "t": 24.1,
+        "diff": 5.29
+      },
+      {
+        "frame": 726,
+        "t": 24.2,
+        "diff": 7.68
+      },
+      {
+        "frame": 734,
+        "t": 24.466666,
+        "diff": 4.82
+      },
+      {
+        "frame": 746,
+        "t": 24.866666,
+        "diff": 12.98
+      },
+      {
+        "frame": 762,
+        "t": 25.4,
+        "diff": 13.99
+      },
+      {
+        "frame": 767,
+        "t": 25.566666,
+        "diff": 13.53
+      },
+      {
+        "frame": 784,
+        "t": 26.133333,
+        "diff": 14.01
+      },
+      {
+        "frame": 799,
+        "t": 26.633333,
+        "diff": 9.32
+      },
+      {
+        "frame": 808,
+        "t": 26.933333,
+        "diff": 7.9
+      },
+      {
+        "frame": 815,
+        "t": 27.166666,
+        "diff": 19.01
+      },
+      {
+        "frame": 841,
+        "t": 28.033333,
+        "diff": 17.28
+      },
+      {
+        "frame": 846,
+        "t": 28.2,
+        "diff": 8.24
+      },
+      {
+        "frame": 849,
+        "t": 28.3,
+        "diff": 8.97
+      },
+      {
+        "frame": 857,
+        "t": 28.566666,
+        "diff": 15.06
+      },
+      {
+        "frame": 861,
+        "t": 28.7,
+        "diff": 10.96
+      },
+      {
+        "frame": 869,
+        "t": 28.966666,
+        "diff": 15.02
+      },
+      {
+        "frame": 882,
+        "t": 29.4,
+        "diff": 8.44
+      },
+      {
+        "frame": 886,
+        "t": 29.533333,
+        "diff": 8.01
+      },
+      {
+        "frame": 899,
+        "t": 29.966666,
+        "diff": 6.6
+      },
+      {
+        "frame": 907,
+        "t": 30.233333,
+        "diff": 10.31
+      },
+      {
+        "frame": 911,
+        "t": 30.366666,
+        "diff": 9.89
+      },
+      {
+        "frame": 916,
+        "t": 30.533333,
+        "diff": 6.03
+      },
+      {
+        "frame": 928,
+        "t": 30.933333,
+        "diff": 12.9
+      },
+      {
+        "frame": 945,
+        "t": 31.5,
+        "diff": 13.31
+      },
+      {
+        "frame": 950,
+        "t": 31.666666,
+        "diff": 6.08
+      },
+      {
+        "frame": 957,
+        "t": 31.9,
+        "diff": 5.75
+      },
+      {
+        "frame": 966,
+        "t": 32.2,
+        "diff": 9.54
+      },
+      {
+        "frame": 980,
+        "t": 32.666666,
+        "diff": 8.07
+      },
+      {
+        "frame": 983,
+        "t": 32.766666,
+        "diff": 9.34
+      },
+      {
+        "frame": 993,
+        "t": 33.1,
+        "diff": 15.66
+      },
+      {
+        "frame": 1010,
+        "t": 33.666666,
+        "diff": 16.69
+      },
+      {
+        "frame": 1017,
+        "t": 33.9,
+        "diff": 10.46
+      },
+      {
+        "frame": 1030,
+        "t": 34.333333,
+        "diff": 7.7
+      },
+      {
+        "frame": 1042,
+        "t": 34.733333,
+        "diff": 8.88
+      },
+      {
+        "frame": 1051,
+        "t": 35.033333,
+        "diff": 9.85
+      },
+      {
+        "frame": 1060,
+        "t": 35.333333,
+        "diff": 18.53
+      },
+      {
+        "frame": 1071,
+        "t": 35.7,
+        "diff": 19.76
+      },
+      {
+        "frame": 1081,
+        "t": 36.033333,
+        "diff": 6.75
+      },
+      {
+        "frame": 1087,
+        "t": 36.233333,
+        "diff": 16.01
+      },
+      {
+        "frame": 1104,
+        "t": 36.8,
+        "diff": 15.07
+      },
+      {
+        "frame": 1113,
+        "t": 37.1,
+        "diff": 13.16
+      },
+      {
+        "frame": 1116,
+        "t": 37.2,
+        "diff": 5.07
+      },
+      {
+        "frame": 1132,
+        "t": 37.733333,
+        "diff": 12.28
+      },
+      {
+        "frame": 1143,
+        "t": 38.1,
+        "diff": 11.71
+      },
+      {
+        "frame": 1148,
+        "t": 38.266666,
+        "diff": 7.63
+      }
+    ],
+    "segmentos": [
+      {
+        "de": 0,
+        "ate": 7,
+        "t0": 0.0,
+        "t1": 0.266666,
+        "vazio": false
+      },
+      {
+        "de": 8,
+        "ate": 25,
+        "t0": 0.266666,
+        "t1": 0.866666,
+        "vazio": false
+      },
+      {
+        "de": 26,
+        "ate": 35,
+        "t0": 0.866666,
+        "t1": 1.2,
+        "vazio": false
+      },
+      {
+        "de": 36,
+        "ate": 43,
+        "t0": 1.2,
+        "t1": 1.466666,
+        "vazio": false
+      },
+      {
+        "de": 44,
+        "ate": 68,
+        "t0": 1.466666,
+        "t1": 2.3,
+        "vazio": false
+      },
+      {
+        "de": 69,
+        "ate": 73,
+        "t0": 2.3,
+        "t1": 2.466666,
+        "vazio": false
+      },
+      {
+        "de": 74,
+        "ate": 82,
+        "t0": 2.466666,
+        "t1": 2.766666,
+        "vazio": false
+      },
+      {
+        "de": 83,
+        "ate": 92,
+        "t0": 2.766666,
+        "t1": 3.1,
+        "vazio": false
+      },
+      {
+        "de": 93,
+        "ate": 113,
+        "t0": 3.1,
+        "t1": 3.8,
+        "vazio": false
+      },
+      {
+        "de": 114,
+        "ate": 116,
+        "t0": 3.8,
+        "t1": 3.9,
+        "vazio": false
+      },
+      {
+        "de": 117,
+        "ate": 125,
+        "t0": 3.9,
+        "t1": 4.2,
+        "vazio": false
+      },
+      {
+        "de": 126,
+        "ate": 134,
+        "t0": 4.2,
+        "t1": 4.5,
+        "vazio": false
+      },
+      {
+        "de": 135,
+        "ate": 141,
+        "t0": 4.5,
+        "t1": 4.733333,
+        "vazio": false
+      },
+      {
+        "de": 142,
+        "ate": 146,
+        "t0": 4.733333,
+        "t1": 4.9,
+        "vazio": false
+      },
+      {
+        "de": 147,
+        "ate": 151,
+        "t0": 4.9,
+        "t1": 5.066666,
+        "vazio": false
+      },
+      {
+        "de": 152,
+        "ate": 159,
+        "t0": 5.066666,
+        "t1": 5.333333,
+        "vazio": false
+      },
+      {
+        "de": 160,
+        "ate": 166,
+        "t0": 5.333333,
+        "t1": 5.566666,
+        "vazio": false
+      },
+      {
+        "de": 167,
+        "ate": 175,
+        "t0": 5.566666,
+        "t1": 5.866666,
+        "vazio": false
+      },
+      {
+        "de": 176,
+        "ate": 179,
+        "t0": 5.866666,
+        "t1": 6.0,
+        "vazio": false
+      },
+      {
+        "de": 180,
+        "ate": 195,
+        "t0": 6.0,
+        "t1": 6.533333,
+        "vazio": false
+      },
+      {
+        "de": 196,
+        "ate": 211,
+        "t0": 6.533333,
+        "t1": 7.066666,
+        "vazio": false
+      },
+      {
+        "de": 212,
+        "ate": 219,
+        "t0": 7.066666,
+        "t1": 7.333333,
+        "vazio": false
+      },
+      {
+        "de": 220,
+        "ate": 233,
+        "t0": 7.333333,
+        "t1": 7.8,
+        "vazio": false
+      },
+      {
+        "de": 234,
+        "ate": 238,
+        "t0": 7.8,
+        "t1": 7.966666,
+        "vazio": false
+      },
+      {
+        "de": 239,
+        "ate": 246,
+        "t0": 7.966666,
+        "t1": 8.233333,
+        "vazio": false
+      },
+      {
+        "de": 247,
+        "ate": 258,
+        "t0": 8.233333,
+        "t1": 8.633333,
+        "vazio": false
+      },
+      {
+        "de": 259,
+        "ate": 270,
+        "t0": 8.633333,
+        "t1": 9.033333,
+        "vazio": false
+      },
+      {
+        "de": 271,
+        "ate": 278,
+        "t0": 9.033333,
+        "t1": 9.3,
+        "vazio": false
+      },
+      {
+        "de": 279,
+        "ate": 289,
+        "t0": 9.3,
+        "t1": 9.666666,
+        "vazio": false
+      },
+      {
+        "de": 290,
+        "ate": 303,
+        "t0": 9.666666,
+        "t1": 10.133333,
+        "vazio": false
+      },
+      {
+        "de": 304,
+        "ate": 315,
+        "t0": 10.133333,
+        "t1": 10.533333,
+        "vazio": false
+      },
+      {
+        "de": 316,
+        "ate": 321,
+        "t0": 10.533333,
+        "t1": 10.733333,
+        "vazio": false
+      },
+      {
+        "de": 322,
+        "ate": 331,
+        "t0": 10.733333,
+        "t1": 11.066666,
+        "vazio": false
+      },
+      {
+        "de": 332,
+        "ate": 339,
+        "t0": 11.066666,
+        "t1": 11.333333,
+        "vazio": false
+      },
+      {
+        "de": 340,
+        "ate": 348,
+        "t0": 11.333333,
+        "t1": 11.633333,
+        "vazio": false
+      },
+      {
+        "de": 349,
+        "ate": 357,
+        "t0": 11.633333,
+        "t1": 11.933333,
+        "vazio": false
+      },
+      {
+        "de": 358,
+        "ate": 368,
+        "t0": 11.933333,
+        "t1": 12.3,
+        "vazio": false
+      },
+      {
+        "de": 369,
+        "ate": 372,
+        "t0": 12.3,
+        "t1": 12.433333,
+        "vazio": false
+      },
+      {
+        "de": 373,
+        "ate": 377,
+        "t0": 12.433333,
+        "t1": 12.6,
+        "vazio": false
+      },
+      {
+        "de": 378,
+        "ate": 382,
+        "t0": 12.6,
+        "t1": 12.766666,
+        "vazio": false
+      },
+      {
+        "de": 383,
+        "ate": 395,
+        "t0": 12.766666,
+        "t1": 13.2,
+        "vazio": false
+      },
+      {
+        "de": 396,
+        "ate": 412,
+        "t0": 13.2,
+        "t1": 13.766666,
+        "vazio": false
+      },
+      {
+        "de": 413,
+        "ate": 415,
+        "t0": 13.766666,
+        "t1": 13.866666,
+        "vazio": false
+      },
+      {
+        "de": 416,
+        "ate": 422,
+        "t0": 13.866666,
+        "t1": 14.1,
+        "vazio": false
+      },
+      {
+        "de": 423,
+        "ate": 435,
+        "t0": 14.1,
+        "t1": 14.533333,
+        "vazio": false
+      },
+      {
+        "de": 436,
+        "ate": 451,
+        "t0": 14.533333,
+        "t1": 15.066666,
+        "vazio": false
+      },
+      {
+        "de": 452,
+        "ate": 457,
+        "t0": 15.066666,
+        "t1": 15.266666,
+        "vazio": false
+      },
+      {
+        "de": 458,
+        "ate": 467,
+        "t0": 15.266666,
+        "t1": 15.6,
+        "vazio": false
+      },
+      {
+        "de": 468,
+        "ate": 472,
+        "t0": 15.6,
+        "t1": 15.766666,
+        "vazio": false
+      },
+      {
+        "de": 473,
+        "ate": 481,
+        "t0": 15.766666,
+        "t1": 16.066666,
+        "vazio": false
+      },
+      {
+        "de": 482,
+        "ate": 495,
+        "t0": 16.066666,
+        "t1": 16.533333,
+        "vazio": false
+      },
+      {
+        "de": 496,
+        "ate": 515,
+        "t0": 16.533333,
+        "t1": 17.2,
+        "vazio": false
+      },
+      {
+        "de": 516,
+        "ate": 524,
+        "t0": 17.2,
+        "t1": 17.5,
+        "vazio": false
+      },
+      {
+        "de": 525,
+        "ate": 536,
+        "t0": 17.5,
+        "t1": 17.9,
+        "vazio": false
+      },
+      {
+        "de": 537,
+        "ate": 548,
+        "t0": 17.9,
+        "t1": 18.3,
+        "vazio": false
+      },
+      {
+        "de": 549,
+        "ate": 552,
+        "t0": 18.3,
+        "t1": 18.433333,
+        "vazio": false
+      },
+      {
+        "de": 553,
+        "ate": 565,
+        "t0": 18.433333,
+        "t1": 18.866666,
+        "vazio": false
+      },
+      {
+        "de": 566,
+        "ate": 575,
+        "t0": 18.866666,
+        "t1": 19.2,
+        "vazio": false
+      },
+      {
+        "de": 576,
+        "ate": 580,
+        "t0": 19.2,
+        "t1": 19.366666,
+        "vazio": false
+      },
+      {
+        "de": 581,
+        "ate": 593,
+        "t0": 19.366666,
+        "t1": 19.8,
+        "vazio": false
+      },
+      {
+        "de": 594,
+        "ate": 602,
+        "t0": 19.8,
+        "t1": 20.1,
+        "vazio": false
+      },
+      {
+        "de": 603,
+        "ate": 615,
+        "t0": 20.1,
+        "t1": 20.533333,
+        "vazio": false
+      },
+      {
+        "de": 616,
+        "ate": 623,
+        "t0": 20.533333,
+        "t1": 20.8,
+        "vazio": false
+      },
+      {
+        "de": 624,
+        "ate": 635,
+        "t0": 20.8,
+        "t1": 21.2,
+        "vazio": false
+      },
+      {
+        "de": 636,
+        "ate": 647,
+        "t0": 21.2,
+        "t1": 21.6,
+        "vazio": false
+      },
+      {
+        "de": 648,
+        "ate": 651,
+        "t0": 21.6,
+        "t1": 21.733333,
+        "vazio": false
+      },
+      {
+        "de": 652,
+        "ate": 659,
+        "t0": 21.733333,
+        "t1": 22.0,
+        "vazio": false
+      },
+      {
+        "de": 660,
+        "ate": 662,
+        "t0": 22.0,
+        "t1": 22.1,
+        "vazio": false
+      },
+      {
+        "de": 663,
+        "ate": 669,
+        "t0": 22.1,
+        "t1": 22.333333,
+        "vazio": false
+      },
+      {
+        "de": 670,
+        "ate": 673,
+        "t0": 22.333333,
+        "t1": 22.466666,
+        "vazio": false
+      },
+      {
+        "de": 674,
+        "ate": 689,
+        "t0": 22.466666,
+        "t1": 23.0,
+        "vazio": false
+      },
+      {
+        "de": 690,
+        "ate": 697,
+        "t0": 23.0,
+        "t1": 23.266666,
+        "vazio": false
+      },
+      {
+        "de": 698,
+        "ate": 706,
+        "t0": 23.266666,
+        "t1": 23.566666,
+        "vazio": false
+      },
+      {
+        "de": 707,
+        "ate": 716,
+        "t0": 23.566666,
+        "t1": 23.9,
+        "vazio": false
+      },
+      {
+        "de": 717,
+        "ate": 722,
+        "t0": 23.9,
+        "t1": 24.1,
+        "vazio": false
+      },
+      {
+        "de": 723,
+        "ate": 725,
+        "t0": 24.1,
+        "t1": 24.2,
+        "vazio": false
+      },
+      {
+        "de": 726,
+        "ate": 733,
+        "t0": 24.2,
+        "t1": 24.466666,
+        "vazio": false
+      },
+      {
+        "de": 734,
+        "ate": 745,
+        "t0": 24.466666,
+        "t1": 24.866666,
+        "vazio": false
+      },
+      {
+        "de": 746,
+        "ate": 761,
+        "t0": 24.866666,
+        "t1": 25.4,
+        "vazio": false
+      },
+      {
+        "de": 762,
+        "ate": 766,
+        "t0": 25.4,
+        "t1": 25.566666,
+        "vazio": false
+      },
+      {
+        "de": 767,
+        "ate": 783,
+        "t0": 25.566666,
+        "t1": 26.133333,
+        "vazio": false
+      },
+      {
+        "de": 784,
+        "ate": 798,
+        "t0": 26.133333,
+        "t1": 26.633333,
+        "vazio": false
+      },
+      {
+        "de": 799,
+        "ate": 807,
+        "t0": 26.633333,
+        "t1": 26.933333,
+        "vazio": false
+      },
+      {
+        "de": 808,
+        "ate": 814,
+        "t0": 26.933333,
+        "t1": 27.166666,
+        "vazio": false
+      },
+      {
+        "de": 815,
+        "ate": 840,
+        "t0": 27.166666,
+        "t1": 28.033333,
+        "vazio": false
+      },
+      {
+        "de": 841,
+        "ate": 845,
+        "t0": 28.033333,
+        "t1": 28.2,
+        "vazio": false
+      },
+      {
+        "de": 846,
+        "ate": 848,
+        "t0": 28.2,
+        "t1": 28.3,
+        "vazio": false
+      },
+      {
+        "de": 849,
+        "ate": 856,
+        "t0": 28.3,
+        "t1": 28.566666,
+        "vazio": false
+      },
+      {
+        "de": 857,
+        "ate": 860,
+        "t0": 28.566666,
+        "t1": 28.7,
+        "vazio": false
+      },
+      {
+        "de": 861,
+        "ate": 868,
+        "t0": 28.7,
+        "t1": 28.966666,
+        "vazio": false
+      },
+      {
+        "de": 869,
+        "ate": 881,
+        "t0": 28.966666,
+        "t1": 29.4,
+        "vazio": false
+      },
+      {
+        "de": 882,
+        "ate": 885,
+        "t0": 29.4,
+        "t1": 29.533333,
+        "vazio": false
+      },
+      {
+        "de": 886,
+        "ate": 898,
+        "t0": 29.533333,
+        "t1": 29.966666,
+        "vazio": false
+      },
+      {
+        "de": 899,
+        "ate": 906,
+        "t0": 29.966666,
+        "t1": 30.233333,
+        "vazio": false
+      },
+      {
+        "de": 907,
+        "ate": 910,
+        "t0": 30.233333,
+        "t1": 30.366666,
+        "vazio": false
+      },
+      {
+        "de": 911,
+        "ate": 915,
+        "t0": 30.366666,
+        "t1": 30.533333,
+        "vazio": false
+      },
+      {
+        "de": 916,
+        "ate": 927,
+        "t0": 30.533333,
+        "t1": 30.933333,
+        "vazio": false
+      },
+      {
+        "de": 928,
+        "ate": 944,
+        "t0": 30.933333,
+        "t1": 31.5,
+        "vazio": false
+      },
+      {
+        "de": 945,
+        "ate": 949,
+        "t0": 31.5,
+        "t1": 31.666666,
+        "vazio": false
+      },
+      {
+        "de": 950,
+        "ate": 956,
+        "t0": 31.666666,
+        "t1": 31.9,
+        "vazio": false
+      },
+      {
+        "de": 957,
+        "ate": 965,
+        "t0": 31.9,
+        "t1": 32.2,
+        "vazio": false
+      },
+      {
+        "de": 966,
+        "ate": 979,
+        "t0": 32.2,
+        "t1": 32.666666,
+        "vazio": false
+      },
+      {
+        "de": 980,
+        "ate": 982,
+        "t0": 32.666666,
+        "t1": 32.766666,
+        "vazio": false
+      },
+      {
+        "de": 983,
+        "ate": 992,
+        "t0": 32.766666,
+        "t1": 33.1,
+        "vazio": false
+      },
+      {
+        "de": 993,
+        "ate": 1009,
+        "t0": 33.1,
+        "t1": 33.666666,
+        "vazio": false
+      },
+      {
+        "de": 1010,
+        "ate": 1016,
+        "t0": 33.666666,
+        "t1": 33.9,
+        "vazio": false
+      },
+      {
+        "de": 1017,
+        "ate": 1029,
+        "t0": 33.9,
+        "t1": 34.333333,
+        "vazio": false
+      },
+      {
+        "de": 1030,
+        "ate": 1041,
+        "t0": 34.333333,
+        "t1": 34.733333,
+        "vazio": false
+      },
+      {
+        "de": 1042,
+        "ate": 1050,
+        "t0": 34.733333,
+        "t1": 35.033333,
+        "vazio": false
+      },
+      {
+        "de": 1051,
+        "ate": 1059,
+        "t0": 35.033333,
+        "t1": 35.333333,
+        "vazio": false
+      },
+      {
+        "de": 1060,
+        "ate": 1070,
+        "t0": 35.333333,
+        "t1": 35.7,
+        "vazio": false
+      },
+      {
+        "de": 1071,
+        "ate": 1080,
+        "t0": 35.7,
+        "t1": 36.033333,
+        "vazio": false
+      },
+      {
+        "de": 1081,
+        "ate": 1086,
+        "t0": 36.033333,
+        "t1": 36.233333,
+        "vazio": false
+      },
+      {
+        "de": 1087,
+        "ate": 1103,
+        "t0": 36.233333,
+        "t1": 36.8,
+        "vazio": false
+      },
+      {
+        "de": 1104,
+        "ate": 1112,
+        "t0": 36.8,
+        "t1": 37.1,
+        "vazio": false
+      },
+      {
+        "de": 1113,
+        "ate": 1115,
+        "t0": 37.1,
+        "t1": 37.2,
+        "vazio": false
+      },
+      {
+        "de": 1116,
+        "ate": 1131,
+        "t0": 37.2,
+        "t1": 37.733333,
+        "vazio": false
+      },
+      {
+        "de": 1132,
+        "ate": 1142,
+        "t0": 37.733333,
+        "t1": 38.1,
+        "vazio": false
+      },
+      {
+        "de": 1143,
+        "ate": 1147,
+        "t0": 38.1,
+        "t1": 38.266666,
+        "vazio": false
+      },
+      {
+        "de": 1148,
+        "ate": 1171,
+        "t0": 38.266666,
+        "t1": 39.066666,
+        "vazio": false
+      }
+    ]
+  }
+}

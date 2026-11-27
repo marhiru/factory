@@ -2,6 +2,15 @@
 
 Aplique a qualquer skill da Video Factory usada para `history-in-minutes` ou `principal`, em produção, entrega, publicação ou análise. O diretor do canal registra cada erro confirmado, quase falha, checagem omitida, retrabalho evitável ou resultado abaixo da referência que merece investigação. Registre assim que detectar, mesmo quando já tiver corrigido o projeto. Bloqueio ou dado ausente entra como tal, com o impacto observado.
 
+## Retrabalho obrigatório das skills a partir de análise de vídeo
+
+Toda análise de referência ou de vídeo anterior que usar a skill `analise` deve entregar os **requisitos de análise e de controle de qualidade** descritos em [requisitos-analise.md](../../analise/escopos/requisitos-analise.md), com evidência por requisito. Esse conteúdo não é opcional nem depende do pedido do usuário: é obrigação da skill de análise e do retrabalho das skills.
+
+- Se a análise omitir um ou mais dos requisitos de análise e de controle de qualidade, registre o caso em `factory_revisoes` com `ocorrencia` estável `analise-requisitos-incompletos`, `etapa=analise`, `evidencia` com os requisitos faltantes e `esperado` com a cobertura completa. Trate como checagem omitida, com impacto no detalhe do vídeo.
+- Os requisitos 26–33 (cabelo, penteado por personagem, roupa com peça/dobra/costura, adereço de mão, prop legível, expressão por beat, boca sincronizada, contato mão–objeto) são insumo obrigatório da trava `detalhe-trabalhado` do perfil `cartoon-3d` e das skills `assets`, `animacao` e `edicao`.
+- Quando um ponto revelar uma regra que a skill da etapa não possui, atualize a fonte da skill correspondente com termo concreto e verificável — não com "capricho" ou "qualidade". Exemplo: trocar "cabelo estilizado" por "copa, mecha, raiz e brilho, com penteado por personagem".
+- Regra extraída de referência de outro canal entra como hipótese até a métrica do próprio canal confirmar; cite a referência e o número medido no caso.
+
 ## Registrar e corrigir no canal
 
 - Confira a conta e o formato. Leia o estado do projeto, a skill da etapa e as leituras e travas do perfil. Reabra a etapa quando uma trava tiver falhado. Preserve evidência, corrija o que estiver no escopo e repita as verificações relacionadas antes de concluir.

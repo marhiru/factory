@@ -13,6 +13,13 @@ Por frame (unidades já em px da largura 1080, por frame a 30 fps):
   mag      magnitude média do fluxo
   sharp    variância do Laplaciano normalizada pela mediana do plano (queda = motion blur)
 Máscara: faixa de legenda (0,60-0,80 da altura) e topo (0-0,07: marca d'água/HUD).
+
+Troca de cena (origem a4 p2, caso 24): entre duas imagens de cenas diferentes o fluxo óptico não tem correspondência e devolve
+uma "velocidade" sem sentido (teste controlado: corte seco com câmera parada mede 56,5 px/f num quadro). Um quadro só é marcado
+como troca de cena se as DUAS provas concordarem: histograma HSV muda (correlação < 0,6) E o fluxo não explica a imagem nova
+(resíduo do warp >= 0,9 da diferença bruta). Salto de câmera dentro da mesma cena mantém o histograma (0,79-0,99 nos casos
+reais reprovados) e continua medido. Só o quadro marcado ISOLADO (corte de 1 quadro) tem `mag` trocado pela média dos vizinhos; sequências (dissolve/dip) ficam brutas; `mag_bruto`, `hist` e
+`resid` ficam no JSON e os quadros são listados na saída. Teste: camera_selftest.py.
 """
 import sys, json, argparse
 import numpy as np, cv2
@@ -28,13 +35,16 @@ fps = cap.get(cv2.CAP_PROP_FPS) or 30
 W0 = cap.get(cv2.CAP_PROP_FRAME_WIDTH)
 w = a.w; k = W0 / w                      # fator para px do vídeo original
 rows = []
-prev = None; i = 0
+prev = None; i = 0; hprev = None
+HIST_CORTE, RESID_CORTE = 0.6, 0.9
 while True:
     ok, fr = cap.read()
     if not ok: break
     g = cv2.cvtColor(cv2.resize(fr, (w, int(fr.shape[0] * w / fr.shape[1])), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2GRAY)
     h = g.shape[0]
     lap = cv2.Laplacian(g, cv2.CV_32F).var()
+    hsv = cv2.cvtColor(cv2.resize(fr, (w, int(fr.shape[0] * w / fr.shape[1])), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2HSV)
+    hist = cv2.calcHist([hsv], [0, 1], None, [32, 32], [0, 180, 0, 256]); cv2.normalize(hist, hist)
     if prev is not None:
         fl = cv2.calcOpticalFlowFarneback(prev, g, None, 0.5, 4, 21, 3, 7, 1.5, 0)
         m = np.ones((h, w), bool); m[int(.60*h):int(.80*h)] = False; m[:int(.07*h)] = False
@@ -54,9 +64,23 @@ while True:
         c = fl[int(.35*h):int(.6*h), int(.3*w):int(.7*w), 0].mean()
         e = np.r_[fl[int(.35*h):int(.6*h), :int(.15*w), 0].ravel(), fl[int(.35*h):int(.6*h), int(.85*w):, 0].ravel()].mean()
         inv = int(c*e < 0 and abs(c) > .15 and abs(e) > .15)
-        rows.append(dict(f=i, tx=tx*k, ty=ty*k, zoom=(sc-1)*100, rot=rot, par=par, inv=inv, mag=float(mag.mean())*k, lap=float(lap)))
-    prev = g; i += 1
+        hc = float(cv2.compareHist(hprev, hist, cv2.HISTCMP_CORREL)); resid = None; corte = False
+        if hc < HIST_CORTE:  # candidato a troca de cena: o fluxo explica a imagem nova? (warp do quadro anterior pelo fluxo de volta)
+            flb = cv2.calcOpticalFlowFarneback(g, prev, None, 0.5, 4, 21, 3, 7, 1.5, 0)
+            gx, gy = np.meshgrid(np.arange(w, dtype=np.float32), np.arange(h, dtype=np.float32))
+            wp = cv2.remap(prev, gx + flb[..., 0], gy + flb[..., 1], cv2.INTER_LINEAR).astype(np.float32)
+            resid = float(np.abs(wp - g)[m].mean() / (np.abs(prev.astype(np.float32) - g)[m].mean() + 1e-3)); corte = resid >= RESID_CORTE
+        rows.append(dict(f=i, tx=tx*k, ty=ty*k, zoom=(sc-1)*100, rot=rot, par=par, inv=inv, mag=float(mag.mean())*k, mag_bruto=float(mag.mean())*k, lap=float(lap),
+                         hist=hc, resid=resid, corte_cena=corte))
+    prev = g; hprev = hist; i += 1
 cap.release()
+# quadros de troca de cena: fluxo sem correspondência -> média dos vizinhos válidos (o bruto fica em mag_bruto)
+# só o corte ISOLADO (1 quadro, vizinhos válidos dos dois lados) é trocado: sequências (dissolve/dip/borrão) ficam brutas e listadas
+iso = lambda j: rows[j]["corte_cena"] and 0 < j < len(rows) - 1 and not rows[j - 1]["corte_cena"] and not rows[j + 1]["corte_cena"]
+cortes_cena = [r["f"] for j, r in enumerate(rows) if iso(j)]
+seq_invalida = [r["f"] for j, r in enumerate(rows) if r["corte_cena"] and not iso(j)]
+for j, r in enumerate(rows):
+    if iso(j): r["mag"] = float((rows[j - 1]["mag"] + rows[j + 1]["mag"]) / 2); r["tx"] = r["ty"] = r["zoom"] = r["rot"] = 0.0
 
 # cortes -> planos
 cut = [0]
@@ -88,32 +112,31 @@ for a_, b_ in zip(cut[:-1], cut[1:]):
     seg = [r for r in rows if a_ < r["f"] <= b_ - 1]
     s = stats(seg)
     if s: s["ini"] = a_; s["fim"] = b_; planos.append(s)
-out = dict(video=a.video, fps=fps, frames=i, planos=planos, por_frame=[{k_: (round(v,3) if isinstance(v,float) else v) for k_, v in r.items()} for r in rows])
+out = dict(video=a.video, fps=fps, frames=i, planos=planos, trocas_de_cena=cortes_cena, fluxo_invalido_sequencia=seq_invalida, por_frame=[{k_: (round(v,3) if isinstance(v,float) else v) for k_, v in r.items()} for r in rows])
 o = a.o or a.video.rsplit("/",1)[0] + "/camera.json"
 json.dump(out, open(o, "w"))
 for p in planos:
     print(f"{p['ini']:5d}-{p['fim']:5d} {p['dur']:5.1f}s {p['dominante']:14s} net tx{p['net']['tx']:7.0f} ty{p['net']['ty']:7.0f} z{p['net']['zoom']:6.1f}% rot{p['net']['rot']:5.1f}° | mag med {p['mag_med']:5.1f} p95 {p['mag_p95']:5.1f} max {p['mag_max']:5.1f} | par {p['par_med']:.2f} orb {p['orbita_frac']:.2f} blur {p['blur_hi']:.2f}")
 print("->", o)
+print("trocas de cena isoladas (fluxo sem correspondência, mag = média dos vizinhos; bruto em mag_bruto):", cortes_cena if cortes_cena else "nenhuma")
+if seq_invalida: print("fluxo sem correspondência em sequência (dissolve/dip), mantido BRUTO:", seq_invalida)
 
 if a.confere:
-    from scipy.signal import find_peaks, savgol_filter
-    mag = np.array([r["mag"] for r in rows]); sm = savgol_filter(mag, 7, 2) if len(mag) > 9 else mag
-    pk, _ = find_peaks(sm, height=6, distance=8, prominence=4)
-    wh, gl = [], []
-    for p in pk:
-        h = sm[p]; lo = p
-        while lo > 0 and sm[lo] > h * .25: lo -= 1
-        hi = p
-        while hi < len(sm) - 1 and sm[hi] > h * .25: hi += 1
-        (wh if (h >= 35 and hi - lo <= 16) else gl).append((hi - lo, float(h), (p - lo) / max(hi - lo, 1)))
-    med = lambda L, i: float(np.median([x[i] for x in L])) if L else None
-    chk = [("mediana px/f 3,5-6", 3.5 <= float(np.median(mag)) <= 6, round(float(np.median(mag)), 1)),
-           ("parados <= 6 %", float(np.mean(mag < .5)) <= .06, round(float(np.mean(mag < .5)), 3)),
-           ("glide dur 22-38 f", (not gl) or 22 <= med(gl, 0) <= 38, med(gl, 0)), ("glide pico <= 22", (not gl) or med(gl, 1) <= 22, med(gl, 1)),
-           ("glide simetria 0,4-0,6", (not gl) or .4 <= med(gl, 2) <= .6, med(gl, 2)),
-           ("whips existem (>= 1 por 15 s)", len(wh) >= max(1, int(i / fps / 15)), len(wh)),
-           ("whip dur 9-14 f", (not wh) or 9 <= med(wh, 0) <= 14, med(wh, 0)), ("whip pico 40-60", (not wh) or 40 <= med(wh, 1) <= 60, med(wh, 1))]
+    # r12e (a4 caso 42): segmentação por vales verdadeiros + transição através de corte = 1 evento + deduplicação (camera_eventos.py).
+    # Mesmo sinal, mesmos limiares, mesmos alvos. A medição pela segmentação antiga sai junto (ANTIGA) para rastreio; o gate é a NOVA.
+    import os
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from camera_eventos import eventos, criterios
+    mag = np.array([r["mag"] for r in rows])
+    idx = {r["f"]: k for k, r in enumerate(rows)}
+    trocas_i = [idx[f] for f in cortes_cena + seq_invalida if f in idx]
+    ev_new, ev_old = eventos(mag, trocas_i, True), eventos(mag, trocas_i, False)
+    ref = lambda e: dict(f_pico=rows[e["pico_i"]]["f"], f_ini=rows[e["lo"]]["f"], f_fim=rows[e["hi"]]["f"], larg=e["larg"], pico=round(e["pico"], 1), tipo=e["tipo"])
+    out["eventos"] = [ref(e) for e in ev_new]; out["eventos_segmentacao_antiga"] = [ref(e) for e in ev_old]
+    json.dump(out, open(o, "w"))
+    for n, ok, v in criterios(mag, ev_old): print("ANTIGA", ("OK  " if ok else "FALHA"), n, "->", v)
     bad = 0
-    for n, ok, v in chk:
+    for n, ok, v in criterios(mag, ev_new):
         print(("OK  " if ok else "FALHA"), n, "->", v); bad += (not ok)
+    print("eventos (nova):", ", ".join(f"{e['tipo']} f{rows[e['pico_i']]['f']} [{rows[e['lo']]['f']}-{rows[e['hi']]['f']}] {e['larg']}f {e['pico']:.0f}" for e in ev_new if e["tipo"] == "whip"))
     sys.exit(1 if bad else 0)

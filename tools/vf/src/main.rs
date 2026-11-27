@@ -242,6 +242,9 @@ enum Cmd {
         /// aceito por compatibilidade (estrito já é o padrão)
         #[arg(long, hide = true)]
         strict: bool,
+        /// imprime o relatório completo na saída (padrão: resumo curto; o completo continua em qa.md)
+        #[arg(long)]
+        completo: bool,
         /// factory.yaml com `qa_excecoes: [{check, motivo}]` (padrão: ./factory.yaml se existir)
         #[arg(long)]
         factory: Option<PathBuf>,
@@ -368,7 +371,7 @@ enum Cmd {
         #[arg(trailing_var_arg = true, allow_hyphen_values = true, value_name = "CHAVE=VALOR")]
         args: Vec<String>,
     },
-    /// Relatórios estilo Studio: vf relatorio video=ID [janela=todas|d1|d3|d7|d28|total] | vf relatorio [tipo= desde= ate= busca= tag= min_views= ordenar= limite=] [janela=d7] [platform=yt|tiktok] -> out/relatorios/*.md|json|html
+    /// Relatórios estilo Studio: vf relatorio video=ID [janela=todas|d1|d3|d7|d28|total] | vf relatorio [tipo= desde= ate= busca= tag= min_views= ordenar= limite=] [janela=d7] [platform=yt|tiktok] [completo=1] -> out/relatorios/*.md|json|html
     #[command(alias = "report")]
     Relatorio {
         #[arg(trailing_var_arg = true, allow_hyphen_values = true, value_name = "CHAVE=VALOR")]
@@ -533,7 +536,7 @@ fn real_main() -> Result<()> {
             util::write_json(&dir.join("pontos.json"), &p)?;
             print!("{}", pontos::resumo(&p));
         }
-        Cmd::Qa { input, formato, out, plan, freeze, sheet_every, lenient, strict: _, factory, voice, formats: fp, d } => {
+        Cmd::Qa { input, formato, out, plan, freeze, sheet_every, lenient, strict: _, completo, factory, voice, formats: fp, d } => {
             util::ensure_dir(&out)?;
             let fmt = formats::get(fp.as_deref(), &formato)?;
             let plan_v = match plan {
@@ -546,6 +549,11 @@ fn real_main() -> Result<()> {
             let exceptions = factory.as_deref().map(qa::load_exceptions).unwrap_or_default();
             let o = qa::QaOpts { plan: plan_v.as_ref(), freeze_frames: freeze, strict: !lenient, exceptions, voice: voice.as_deref() };
             let worst = qa::run_qa(&fa, &formato, &fmt, &o, &out)?;
+            if completo {
+                print!("{}", std::fs::read_to_string(out.join("qa.md"))?);
+            } else {
+                print!("{}", qa::resumo(&out.join("qa.md"), &out.join("qa.json"), worst));
+            }
             if worst == qa::Level::FAIL {
                 eprintln!("QA REPROVADO ({}): corrija ou registre a exceção com motivo em factory.yaml > qa_excecoes", if lenient { "leniente" } else { "estrito" });
                 std::process::exit(1);

@@ -7,3 +7,12 @@ bin/vf-mygo
 
 ## 
 proj/
+
+# Python / Node: cache e ambientes locais
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+
+# vf analyze: metadado bruto do download (yt-dlp, MB por vídeo, regenerável; não é medição)
+ref/**/source.info.json

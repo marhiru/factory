@@ -6,13 +6,14 @@ classificação de picos do camera.py (savgol 7/2, find_peaks altura 6, distânc
 whip = pico >= 35 e largura <= 16 f).
 
 Uso:  python3 -I camera-picos.py <camera.json do camera.py> <planos.json> [--selftest]
-planos.json: [{"id": "2b-balanca", "f0": 253, "f1": 356}, ...] (exporte do shots/story do projeto).
+planos.json: [{"id": "2b-balanca", "f0": 253, "f1": 356, "n": 6}, ...] (exporte do shots/story; n = quadros de transição de cada lado do corte de entrada, opcional).
 
 Aponta, além das medianas:
   HOLD PARADO   plano com mediana < 3,5 px/f e sem motivo registrado (loop/gancho): falta push/órbita/track
   SALTO         pico de whip (>= 35 px/f) a mais de 8 f de qualquer corte: a câmera "pula" dentro do plano (chaves de trilho
                 coladas, recuo curto demais). Não é whip: corrija a curva, não a métrica.
   WHIP FORA     whip de transição com largura fora de 9-14 f ou pico fora de 40-60 px/f
+  POP           quadro marcado pelo camera.py como troca de cena longe de qualquer corte: defeito visual (corrija)
   CORTE         pico de 6 f num corte seco/dip: o verificador o conta como glide curto (puxa a mediana do glide para baixo)
 Sai 0 sempre (é diagnóstico); a trava continua sendo camera.py --confere.
 """
@@ -51,6 +52,17 @@ def diagnostico(rows, planos, parados_ok=()):
     return float(np.median(mag)), achados
 
 
+def fora_de_corte(trocas, planos, tol=2):
+    """camera.py marca 'troca de cena' por fluxo sem correspondência; fora de um corte planejado isso é POP visual (borrão que liga
+    de uma vez, quadro trocado), não troca de cena: deve ser corrigido, nunca aceito (origem a4 p2 r10: whip com borrão linear)."""
+    cortes = [p["f0"] for p in planos[1:]]
+    # transição planejada (planos[i]["n"] = quadros de cada lado do corte): o INTERIOR da janela é fade/zoom/whip desenhado e pode não ter
+    # correspondência óptica; o 1º e o último quadro da janela e tudo fora dela continuam acusando (lá estavam os pops reais da a4 r10a)
+    janelas = [(p["f0"] - p["n"] + 1, p["f0"] + p["n"] - 1) for p in planos[1:] if p.get("n")]
+    dentro = lambda f: any(a <= f <= b for a, b in janelas)
+    return [f for f in trocas if min((abs(f - c) for c in cortes), default=999) > tol and not dentro(f)]
+
+
 def selftest():
     # série sintética com os três defeitos do a4 r7: hold parado, salto de 4 f dentro do plano, whip de 6 f a 114 px/f
     f = np.arange(300); mag = np.full(300, 4.2)
@@ -69,6 +81,11 @@ def selftest():
     _, ach2 = diagnostico([dict(f=int(i), mag=float(v)) for i, v in zip(f, mag2)], planos)
     assert not ach2, f"selftest: falso positivo {ach2}"
     print("ok versão corrigida sem achados")
+    assert fora_de_corte([150, 163], planos) == [163], "selftest: POP fora de corte"
+    pj = [dict(id="A", f0=0, f1=150), dict(id="B", f0=150, f1=300, n=6)]
+    assert fora_de_corte([147, 144, 156, 170], pj) == [144, 156, 170], "selftest: janela da transição (interior aceito, bordas acusam)"
+    print("ok janela de transição: interior aceito, 1º/último quadro e fora acusam")
+    print("ok detecta POP (fluxo inválido fora de corte)")
 
 
 if __name__ == "__main__":
@@ -76,5 +93,6 @@ if __name__ == "__main__":
     d = json.load(open(sys.argv[1])); planos = json.load(open(sys.argv[2]))
     ok_parados = [a.split("=", 1)[1] for a in sys.argv if a.startswith("--parado-ok=")]
     med, ach = diagnostico(d["por_frame"], planos, ok_parados)
+    for f in fora_de_corte(d.get("trocas_de_cena", []), planos): ach.append(("POP", next((p["id"] for p in planos if p["f0"] <= f < p["f1"]), "?"), f"f{f}: fluxo sem correspondência fora de corte (defeito visual)"))
     print(f"mediana {med:.2f} px/f")
     for t, p, s in ach: print(f"{t:12s} {p:16s} {s}")

@@ -4,7 +4,7 @@ Fórmula dos shorts de explicação que escalam para dezenas de milhões de view
 números em `skills/analise/escopos/cartoon.md#evidências-canal-de-shorts-história-absurda--mecanismo`). Uma história curta e exagerada, com um enigma físico,
 social ou psicológico, que só fecha quando o mecanismo real é revelado nos últimos 10-15 s.
 
-> Medição própria (nov/2026, n=2, `history-in-minutes`): Shorts nesta forma seguraram 75 % do vídeo e 54-58 % chegaram ao fim, contra 16 % do Short "E se…" do `principal`, mas com hook rate menor (51-64 %). O ponto fraco é o 1º segundo, não o corpo: combine esta estrutura com o frame 0 e a 1ª frase de [Gancho de Short](ganchos.md#gancho-de-short-0-3-s-lições-medidas-no-canal-principal). Comparativo completo em `ganchos.md#hook-rate--retenção-são-eixos-independentes-4-shorts-próprios-novembro2026-hipótese`.
+> Medição própria (nov/2026, n=4 Shorts de `history-in-minutes`): nesta forma o tempo assistido sobre todas as views foi 33-44 % e o hook rate 51-64 %, com 1.000-1.700 views; nenhum expandiu. (O 75 % que a API mostra para Peste e Festa só conta views engajadas.) Hipótese em teste: o beat 2 com "Veja," + contexto aos 5-8 s é onde a retenção cai; ver `ganchos.md#hook-rate-e-tempo-assistido-nos-6-shorts-próprios-corrigido-em-2611-base-única-todas-as-views` e `ref/estudo-shorts-proprios-2026-11.md`.
 
 ## Ritmo da fala (medido)
 - **195-225 wpm**, 210-240 palavras, 60-65 s.

@@ -432,11 +432,14 @@ vf publish out/final_yt-short.mp4 platform=yt,tiktok account=canal-a,canal-b at=
   `factory.yaml > publicacao.enviados`.
 
 ### `vf agenda`
-Posts agendados do TikTok (a API do TikTok não agenda). Ficam em `~/.config/vf/agenda/` e saem na hora marcada.
+Posts agendados do TikTok (a API do TikTok não agenda) e, com `local=1`, do YouTube. Ficam em `~/.config/vf/agenda/` e saem na hora marcada.
+No YouTube o padrão continua sendo o `publishAt` nativo. Marque a conta uma vez com `vf agenda local <conta>` (ou use `local=1` num comando; `local=0` força o nativo); `vf publish <mp4> platform=yt account=<conta> at="2026-11-28 17:00" local=1` guarda o pedido aqui e o executor sobe o vídeo **público** na hora (o vídeo só é enviado nesse momento, e o Mac precisa estar ligado).
 ```bash
 vf agenda install           # uma vez: LaunchAgent roda "vf agenda run" a cada 5 min (Linux: imprime a linha do crontab)
 vf agenda                   # (ou list) pendentes, falhos, últimos feitos e se o executor está ligado
 vf agenda run               # posta agora o que já venceu
+vf agenda local principal    # YouTube: toda publicação com at= dessa conta passa pela agenda (sem precisar de local=1)
+vf agenda local principal off   # volta ao publishAt nativo
 vf agenda cancel id=<id>    # cancela um pendente
 vf agenda retry id=<id>     # devolve um que falhou para a fila
 vf agenda uninstall         # desliga o executor (os pendentes ficam guardados)
@@ -679,6 +682,7 @@ open ref/xxxx/analysis.md ref/xxxx/sheets/
 | "cota da API do Google esgotada" | esperar o dia virar (horário do Pacífico); upload custa ~1600 de 10000 unidades/dia |
 | "token recusado (HTTP 401)" | logar de novo; app em modo teste expira em 7 dias |
 | "post direto precisa do escopo video.publish" | ativar o Direct Post no app do TikTok e `vf auth platform=tiktok direct=1` |
+| "non_sandbox_target" no login do TikTok | app em sandbox: cadastre o `@` da conta em **Sandbox → Target Users** ou envie o app para auditoria/produção |
 | relatório cheio de "—" num vídeo novo | normal: a Analytics atrasa 24-72 h; o Studio (extensão) preenche parte antes |
 | "nada capturado" no `vf studio` | abrir as análises do vídeo no Studio com a extensão carregada; `vf studio status` |
 | "vf não conectado" na extensão | `vf studio instalar` e recarregar a extensão |

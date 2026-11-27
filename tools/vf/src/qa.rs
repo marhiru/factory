@@ -462,6 +462,40 @@ pub fn run_qa(fa: &FrameAnalysis, fmt_name: &str, fmt: &Format, o: &QaOpts, out:
             sheets: sheets.iter().map(|s| s.display().to_string()).collect(),
         },
     )?;
-    print!("{md}");
     Ok(worst)
+}
+
+/// Resumo curto para o agente: só o que reprova, avisa ou exige decisão.
+/// O relatório completo (tabela de planos, sheets, loudness) continua em `qa.md`/`qa.json`.
+pub fn resumo(md_path: &Path, json_path: &Path, worst: Level) -> String {
+    let checks: Vec<Value> = std::fs::read(json_path)
+        .ok()
+        .and_then(|b| serde_json::from_slice::<Value>(&b).ok())
+        .and_then(|v| v.get("checks").cloned())
+        .and_then(|c| c.as_array().cloned())
+        .unwrap_or_default();
+    let mut out = format!("# QA — resultado {:?}\n\n", worst);
+    let relevantes: Vec<&Value> = checks
+        .iter()
+        .filter(|c| c["level"].as_str() != Some("OK"))
+        .collect();
+    if relevantes.is_empty() {
+        out.push_str("Todas as checagens passaram.\n");
+    } else {
+        out.push_str(&format!("{} checagem(ns) fora de OK:\n\n", relevantes.len()));
+        for c in relevantes {
+            out.push_str(&format!(
+                "- **{}** {}: {}\n",
+                c["level"].as_str().unwrap_or("?"),
+                c["name"].as_str().unwrap_or("?"),
+                c["detail"].as_str().unwrap_or("")
+            ));
+        }
+    }
+    out.push_str(&format!(
+        "\nRelatório completo: {} · dados: {}\n",
+        md_path.display(),
+        json_path.display()
+    ));
+    out
 }

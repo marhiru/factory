@@ -104,7 +104,7 @@ impl Modo {
 
 const PUBLISH_KEYS: &[&str] = &[
     "platform", "platforms", "title", "description", "caption", "legenda", "tags", "category", "meta", "thumb", "ia", "o", "out", "account", "conta",
-    "mode", "modo", "at", "agendar", "formato", "idioma", "lang", "comentarios", "duet", "stitch", "capa_ms", "kids",
+    "mode", "modo", "at", "agendar", "local", "formato", "idioma", "lang", "comentarios", "duet", "stitch", "capa_ms", "kids",
 ];
 
 /// metadados do envio: meta=<json> e/ou chaves avulsas (as avulsas vencem)
@@ -249,7 +249,33 @@ pub fn publish_run(args: &[String], da_agenda: bool) -> Result<Vec<Value>> {
         let mut m = meta_de(&kv, fallback.clone())?;
         for acct in contas_de(&kv, p, false) {
             let a = acct.as_deref();
-            let res = if p == "yt" {
+            // YouTube: agenda local se local=1, ou (sem local=) se a conta foi marcada com `vf agenda local <conta>`
+            let local = p == "yt"
+                && match kv.get("local") {
+                    Some(_) => kv.flag("local"),
+                    None => at.is_some() && !da_agenda && auth::resolve("yt", a).map(|c| crate::agenda::is_local("yt", &c)).unwrap_or(false),
+                };
+            let res = if let (true, Some(t), false) = (local, at, da_agenda) {
+                // YouTube com local=1: em vez do publishAt nativo, a agenda local (`vf agenda`, executor a cada 5 min)
+                // sobe o vídeo como PÚBLICO na hora marcada. O vídeo fica no disco até lá; o Mac precisa estar ligado.
+                for w in yt_check_meta(&mut m, &formato)? {
+                    eprintln!("aviso: {w}");
+                }
+                let mut job: Vec<String> = vec![std::fs::canonicalize(&file)?.display().to_string()];
+                for (k, v) in kv.pairs() {
+                    if !matches!(k.as_str(), "at" | "agendar" | "local" | "platform" | "platforms" | "account" | "conta" | "mode" | "modo") {
+                        job.push(format!("{k}={v}"));
+                    }
+                }
+                job.push("platform=yt".into());
+                job.push("mode=publico".into());
+                if let Some(c) = a {
+                    job.push(format!("account={c}"));
+                }
+                // falhar agora, e não na hora do post
+                let (conta, _) = auth::token("yt", a)?;
+                crate::agenda::enqueue(&job, t, "yt", &conta)?
+            } else if p == "yt" {
                 for w in yt_check_meta(&mut m, &formato)? {
                     eprintln!("aviso: {w}");
                 }

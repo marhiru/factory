@@ -89,7 +89,7 @@ personagem principal como `feito`, cumpra todos os critérios abaixo, observáve
    - O volume se divide em massas organizadas e repetidas: rolos, cachos, tranças ou mechas com 2–3 níveis de tamanho.
      Não vale massa única lisa nem riscos soltos.
    - Os cachos têm volume (sombra e ponta enrolada) e caem em direção coerente: canudo lateral, cacho longo no ombro.
-   - **A vista costas cobre a nuca.** Rode `figurino-antes-depois.mjs --nuca`: pele branca acima do queixo ≤ 0,08.
+   - **Cobertura de cabelo conforme o desenho aprovado.** Para a peruca da rainha deste exemplo, a vista costas cobre a nuca. Rode `figurino-antes-depois.mjs --nuca`: pele branca acima do queixo ≤ 0,08. Esse teste é específico deste papel e paleta; não exige nuca coberta nem pele branca de outros personagens.
      A Maria r8 tinha 0,374 (reprovado); a r9 tem 0,021.
 2. **Roupa com construção de época, não um cone colorido.**
    - Silhueta do corte certo (ex.: panier nos quadris).
@@ -106,8 +106,23 @@ personagem principal como `feito`, cumpra todos os critérios abaixo, observáve
    - Leque: gomos plissados alternando luz e sombra, borda em festões, varetas e rebite.
    - Cada detalhe mede ≥ 2 px na altura de celular (prancha, faixa CELULAR).
 5. **Sem ruído e sem trocar a identidade.**
-   - Mesmas cores da paleta, pele branca uniforme e mesmas poses.
+   - Mesmas cores da paleta, tom de pele definido na identidade do projeto e mesmas poses (neste exemplo, o `custom` exige pele branca uniforme).
    - Detalhe novo explica construção (costura, dobra, camada, fixação). Textura aleatória e pontinhos não contam.
+6. **O elenco inteiro, não só o protagonista.** Os critérios 2 a 5 valem para todos os papéis do `ELENCO` e para as
+   variantes de multidão (`mulher(v)`, `povo(v)`). Exemplo reprovado × aprovado:
+   `exemplos/figurino-elenco-antes-reprovado-depois-aprovado.jpg`. Defeitos reais que reprovam:
+   - **Tronco sem roupa:** o tronco é só um feijão com botões. Cada figurante precisa de pelo menos 1 peça sobre a
+     camisa (colete com borda e bolso, lenço com nó, fichu cruzado, corpete laçado ou avental de cintura). A multidão
+     varia a peça, não só a cor.
+   - **Peça que lê como outra:** casaca desenhada como saia curta lê como kilt. Casaca tem abas que abrem e deixam as
+     pernas à mostra no meio, forro dobrado, bolso com botões e racha nas costas.
+   - **Babado ou touca de contas soltas:** lê como dentes. Use franzido contínuo em festões.
+   - **Peça declarada que nunca aparece:** por exemplo `avental: v % 3 === 1 ? undefined : undefined`. Confira na folha
+     que cada campo do `deco` gera tinta visível.
+   - **Barba fantasma:** o torso continua por baixo da cabeça. Recortar o torso (`clip`) ou repintar o contorno dele
+     sem limitar ao que fica abaixo do queixo desenha uma barba no rosto. Toda repintura do torso fica abaixo do queixo.
+   - **Variante que herda cor fixa do original:** uma anágua turquesa numa dama amarela, por exemplo. Derive as cores
+     secundárias da cor da variante.
 
 Como provar:
 1. Guarde a versão anterior do `elenco.ts` (`out/<parte>/assets-<rev>/elenco.ts.<rev>`). O código novo entra por
@@ -120,6 +135,8 @@ Como provar:
    celular (360 x 640).
 4. Rode `cartao-limites.mjs` com a folga real: o resultado precisa ser 0 CORTA.
 5. Avise o impacto nas outras partes que usam o mesmo papel.
+6. No elenco inteiro, gere a folha do projeto (frente, lado e costas, por exemplo `scripts/elenco-folha.mjs`) antes e
+   depois. Rode a prancha de cada papel principal e quadros reais com multidão em todas as partes que usam o elenco.
 
 ### Móveis e volumes que recebem atores
 

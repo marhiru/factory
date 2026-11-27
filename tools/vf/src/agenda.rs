@@ -1,6 +1,8 @@
 //! Agenda local de posts: `vf publish ... platform=tiktok at=...` grava o pedido aqui, porque a API do TikTok
 //! não agenda. `vf agenda run` posta o que venceu; `vf agenda install` liga um LaunchAgent (macOS) que roda
-//! isso a cada 5 min. O YouTube não passa por aqui: usa o publishAt nativo e publica mesmo com o Mac desligado.
+//! isso a cada 5 min. O YouTube usa por padrão o publishAt nativo (publica mesmo com o Mac desligado); com
+//! `vf publish ... platform=yt at=... local=1` (ou conta marcada com `vf agenda local <conta>`) o pedido também
+//! vem para cá e o vídeo sobe como público na hora.
 //!
 //!   ~/.config/vf/agenda/pendente/<id>.json   {id, quando, plataforma, conta, cwd, args}
 //!   ~/.config/vf/agenda/feito/<id>.json      + resultado
@@ -58,10 +60,53 @@ pub fn enqueue(args: &[String], quando: i64, plataforma: &str, conta: &str) -> R
     Ok(json!({ "plataforma": plataforma, "conta": conta, "estado": format!("agendado localmente para {}", tempo::local(quando)), "agenda_id": id, "cancelar": format!("vf agenda cancel id={id}") }))
 }
 
+fn local_path() -> PathBuf {
+    dir("").join("local.json")
+}
+
+/// a conta usa a agenda local no YouTube (em vez do publishAt nativo)? Ajuste: `vf agenda local <conta> [off]`.
+pub fn is_local(plataforma: &str, conta: &str) -> bool {
+    read(&local_path()).and_then(|v| v.get(plataforma)?.as_array().map(|a| a.iter().any(|x| x.as_str() == Some(conta)))).unwrap_or(false)
+}
+
+fn local_cmd(args: &[String]) -> Result<()> {
+    let mut v = read(&local_path()).unwrap_or_else(|| json!({}));
+    let lista = |v: &Value| -> Vec<String> { v.get("yt").and_then(|x| x.as_array()).map(|a| a.iter().filter_map(|x| x.as_str().map(String::from)).collect()).unwrap_or_default() };
+    let (conta, off) = match args {
+        [] => {
+            let l = lista(&v);
+            println!("contas do YouTube com agenda local: {}", if l.is_empty() { "nenhuma".into() } else { l.join(", ") });
+            println!("ligar: vf agenda local <conta>   desligar: vf agenda local <conta> off");
+            return Ok(());
+        }
+        [c] => (c.as_str(), false),
+        [c, o] if matches!(o.as_str(), "off" | "desligar" | "0") => (c.as_str(), true),
+        _ => bail!("uso: vf agenda local [<conta> [off]]"),
+    };
+    let conta = crate::auth::resolve("yt", Some(conta))?;
+    let mut l = lista(&v);
+    l.retain(|c| c != &conta);
+    if !off {
+        l.push(conta.clone());
+    }
+    v["yt"] = json!(l);
+    std::fs::create_dir_all(dir(""))?;
+    crate::util::write_json(&local_path(), &v)?;
+    if off {
+        println!("YouTube/{conta}: volta ao publishAt nativo");
+    } else {
+        println!("YouTube/{conta}: vf publish ... at=... agora passa pela agenda local (sobe como público na hora; precisa de vf agenda install e do Mac ligado). `local=0` num comando força o publishAt nativo.");
+    }
+    Ok(())
+}
+
 pub fn run(args: &[String]) -> Result<()> {
+    if args.first().map(|s| s.as_str()) == Some("local") {
+        return local_cmd(&args[1..]);
+    }
     let (action, rest) = match args.first().map(|s| s.as_str()) {
         Some(a @ ("list" | "ls" | "run" | "cancel" | "retry" | "install" | "uninstall")) => (a, &args[1..]),
-        Some(x) if !x.contains('=') => bail!("ação desconhecida: {x} (list | run | cancel id= | retry id= | install | uninstall)"),
+        Some(x) if !x.contains('=') => bail!("ação desconhecida: {x} (list | run | cancel id= | retry id= | local <conta> [off] | install | uninstall)"),
         _ => ("list", args),
     };
     let kv = Kv::parse(rest, &[])?;

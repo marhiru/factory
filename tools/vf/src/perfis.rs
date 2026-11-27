@@ -378,6 +378,9 @@ pub fn run(args: &[String]) -> Result<()> {
             match kv.get("etapa") {
                 Some(e) => {
                     for x in mapa.get(e).into_iter().flatten() {
+                        if sub == "leitura" && !Path::new(x).is_file() {
+                            eprintln!("aviso: leitura inexistente: {x}");
+                        }
                         println!("{x}");
                     }
                 }
@@ -433,6 +436,30 @@ mod tests {
                 assert!(Path::new(f).is_file(), "{n}: {f} não existe");
             }
         }
+    }
+
+    /// O bloco `leitura:` gravado em cada proj/*/factory.yaml é o que o agente lê ao abrir o projeto:
+    /// nenhum caminho dele pode apontar para arquivo inexistente (eram 20 em 26/11/2026; Plano Mestre v4, item 1.1).
+    #[test]
+    fn leitura_gravada_nos_projetos_existe() {
+        let proj = r().join("proj");
+        let Ok(rd) = std::fs::read_dir(&proj) else { return };
+        let mut ruins = vec![];
+        for e in rd.flatten() {
+            let f = e.path().join("factory.yaml");
+            let Ok(t) = std::fs::read_to_string(&f) else { continue };
+            let mut dentro = false;
+            for l in t.lines() {
+                if l.starts_with("leitura:") { dentro = true; continue; }
+                if dentro && !l.starts_with(' ') && !l.is_empty() { dentro = false; }
+                if !dentro { continue; }
+                if let Some(c) = l.trim().strip_prefix("- ") {
+                    let c = c.trim_matches('"');
+                    if !Path::new(c).is_file() { ruins.push(format!("{}: {c}", f.display())); }
+                }
+            }
+        }
+        assert!(ruins.is_empty(), "leitura inexistente em factory.yaml ({}):\n{}", ruins.len(), ruins.join("\n"));
     }
 
     #[test]

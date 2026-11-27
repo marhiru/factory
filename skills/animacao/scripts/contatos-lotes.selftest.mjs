@@ -1,0 +1,10 @@
+import { consolidar } from "./contatos-lotes.mjs";
+const ok = (c, m) => { if (!c) { console.error("FALHOU", m); process.exit(1); } console.log("ok", m); };
+const L = (a, b, o = {}) => ({ a, b, exit: 0, viol: 0, lista: Array.from({ length: b - a + 1 }, (_, k) => a + k), ...o });
+ok(consolidar([L(0, 4), L(5, 9)], 10, "h", "h").falhas.length === 0, "cobertura completa passa");
+ok(consolidar([L(0, 4), L(5, 9, { lista: [5, 6, 8, 9] })], 10, "h", "h").falhas.some((x) => x.startsWith("faltam")), "lacuna (quadro 7 não checado) reprova");
+ok(consolidar([L(0, 5), L(5, 9)], 10, "h", "h").falhas.some((x) => x.startsWith("repetidos")), "quadro repetido reprova");
+ok(consolidar([L(0, 4), L(5, 9, { exit: 1 })], 10, "h", "h").falhas.length > 0, "lote com exit 1 (timeout) reprova");
+ok(consolidar([L(0, 4, { viol: 2 }), L(5, 9)], 10, "h", "h").falhas.length > 0, "violação reprova");
+ok(consolidar([L(0, 4), L(5, 9)], 10, "h", "x").falhas.length > 0, "código mudou reprova");
+ok(consolidar([L(0, 4), L(10, 14)], 15, "h", "h").falhas.some((x) => x.startsWith("faltam 5")), "lote inteiro ausente (5-9) reprova");

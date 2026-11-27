@@ -456,7 +456,7 @@ pub fn run(args: &[String]) -> Result<()> {
     let kv = Kv::parse(args, &[])?;
     kv.check_known(&[
         "platform", "platforms", "account", "conta", "video", "janela", "beats", "tipo", "privacidade", "desde", "ate", "busca", "tag", "min_views",
-        "ordenar", "ordem", "limite", "max", "html", "o", "out", "studio",
+        "ordenar", "ordem", "limite", "max", "html", "o", "out", "studio", "completo",
     ])?;
     let mut plats = kv::platforms(&kv)?;
     if plats.is_empty() {
@@ -469,6 +469,7 @@ pub fn run(args: &[String]) -> Result<()> {
     }
     let filtros = Filtros::de(&kv)?;
     let html = !matches!(kv.get("html"), Some("0" | "false" | "nao" | "não"));
+    let completo = matches!(kv.get("completo"), Some("1" | "true" | "sim"));
     let dir = kv.get("o").or(kv.get("out")).map(PathBuf::from).unwrap_or_else(|| if Path::new("out").is_dir() { PathBuf::from("out/relatorios") } else { PathBuf::from("relatorios") });
     std::fs::create_dir_all(&dir)?;
     let max = kv.get("max").and_then(|x| x.parse().ok()).unwrap_or(200usize);
@@ -477,7 +478,7 @@ pub fn run(args: &[String]) -> Result<()> {
         let p = if p == "ttb" { "tiktok" } else { p };
         for acct in pf::contas_de(&kv, if p == "yt" { "yt" } else { "tiktok" }, true) {
             let r = if p == "yt" { yt(&kv, acct.as_deref(), &videos, &janelas, &filtros, max) } else { tt(acct.as_deref(), &videos, &filtros, max).map(|r| vec![r]) };
-            match r.and_then(|rels| rels.iter().try_for_each(|rel| salvar(&dir, rel, html))) {
+            match r.and_then(|rels| rels.iter().try_for_each(|rel| salvar(&dir, rel, html, completo))) {
                 Ok(()) => {}
                 Err(e) => {
                     eprintln!("erro em {p}{}: {e:#}\n", acct.map(|x| format!("/{x}")).unwrap_or_default());
@@ -492,18 +493,82 @@ pub fn run(args: &[String]) -> Result<()> {
     Ok(())
 }
 
-fn salvar(dir: &Path, rel: &Value, html: bool) -> Result<()> {
+fn salvar(dir: &Path, rel: &Value, html: bool, completo: bool) -> Result<()> {
     let base = rel["arquivo"].as_str().unwrap_or("relatorio").to_string();
     let md = markdown(rel);
-    crate::util::write_json(&dir.join(format!("{base}.json")), rel)?;
-    std::fs::write(dir.join(format!("{base}.md")), &md)?;
-    println!("{md}");
-    eprintln!("→ {}", dir.join(format!("{base}.md")).display());
+    let md_path = dir.join(format!("{base}.md"));
+    let json_path = dir.join(format!("{base}.json"));
+    crate::util::write_json(&json_path, rel)?;
+    std::fs::write(&md_path, &md)?;
+    if completo {
+        println!("{md}");
+    } else {
+        print!("{}", resumo(rel, &md_path, &json_path));
+    }
+    eprintln!("→ {}", md_path.display());
     if html {
         std::fs::write(dir.join(format!("{base}.html")), pagina(rel))?;
         eprintln!("→ {}", dir.join(format!("{base}.html")).display());
     }
     Ok(())
+}
+
+/// Resumo curto para o agente: apenas o suficiente para decidir o próximo passo.
+/// O relatório completo (tabelas, curva, comentários) continua no .md e no .json.
+fn resumo(rel: &Value, md_path: &Path, json_path: &Path) -> String {
+    let mut out = String::new();
+    let tipo = rel["tipo_relatorio"].as_str().unwrap_or("");
+    if tipo == "video" {
+        let v = &rel["video"];
+        let titulo = v["titulo"].as_str().unwrap_or("");
+        let titulo = if titulo.is_empty() { v["id"].as_str().unwrap_or("") } else { titulo };
+        out += &format!("# {}\n\n", esc_md(titulo));
+    } else {
+        out += &format!("# Relatório — {}\n\n", rel["plataforma"].as_str().unwrap_or("canal"));
+    }
+    if let Some(avisos) = rel["avisos"].as_array() {
+        for a in avisos {
+            if let Some(t) = a.as_str() {
+                out += &format!("- AVISO: {}\n", esc_md(t));
+            }
+        }
+        if !avisos.is_empty() { out.push('\n'); }
+    }
+    let cols = rel["janelas"].as_array().cloned().unwrap_or_default();
+    let principal = rel["principal"].as_str().unwrap_or("");
+    for c in &cols {
+        let j = c["janela"].as_str().unwrap_or("");
+        if j != principal { continue; }
+        out += &format!("Janela: {} · {}\n\n", c["janela_nome"].as_str().unwrap_or(j), periodo(c));
+        let m = &rel["medianas"][j];
+        let chaves = ["views", "intencionais", "pct", "retencao_media", "likes"];
+        out += "| Métrica | Valor | Mediana | Δ |\n|---|---|---|---|\n";
+        for (k, label, f) in linhas_de(rel) {
+            if !chaves.contains(k) { continue; }
+            let val = get(c, k);
+            let med = get(m, k);
+            out += &format!(
+                "| {} | {} | {} | {} |\n",
+                esc_md(label),
+                fmtv(val, *f),
+                fmtv(med, *f),
+                val.map(|x| delta(x, med)).unwrap_or("—".into())
+            );
+        }
+        let ret = if c["retencao"].is_object() { c["retencao"].clone() } else { c["m"]["retencao"].clone() };
+        if ret.is_object() {
+            out += &format!("\nRetenção média: {} · relativa: {}\n", fmtv(get(&ret, "media"), Fmt::Frac), fmtv(get(&ret, "relativa_media"), Fmt::Horas));
+            let quedas = ret["maiores_quedas"].as_array().cloned().unwrap_or_default();
+            if !quedas.is_empty() {
+                out.push_str("Maiores quedas: ");
+                let parts: Vec<String> = quedas.iter().take(3).map(|q| format!("{} s (−{})", fmt_dec(num(q, "s"), 1), fmt_pct(num(q, "queda")))).collect();
+                out += &parts.join(", ");
+                out.push('\n');
+            }
+        }
+    }
+    out += &format!("\nRelatório completo: {} · dados: {}\n", md_path.display(), json_path.display());
+    out
 }
 
 fn slug(s: &str) -> String {
@@ -1504,6 +1569,24 @@ mod tests {
 #[cfg(test)]
 mod demo {
     use super::*;
+
+    #[test]
+    fn resumo_e_muito_menor_que_o_relatorio() {
+        let rel = json!({
+            "tipo_relatorio": "video", "plataforma": "yt", "principal": "total", "tipo_pares": "short",
+            "video": { "id": "abc", "titulo": "Teste", "tipo": "short", "publicado": "2026-11-10T15:00:00Z", "duracao_s": 58.0 },
+            "janelas": [{ "janela": "total", "janela_nome": "desde a publicação", "inicio": "2026-11-10", "fim": "2026-11-24", "views": 418.0, "retencao": { "media": 0.58, "relativa_media": 1.1, "maiores_quedas": [{ "s": 5.2, "queda": 0.4 }] } }],
+            "medianas": { "total": { "n": 12, "views": 390.0 } },
+            "avisos": ["Analytics com atraso"]
+        });
+        let md = markdown(&rel);
+        let curto = resumo(&rel, Path::new("out.md"), Path::new("out.json"));
+        assert!(curto.len() * 2 < md.len(), "resumo {} vs completo {}", curto.len(), md.len());
+        assert!(curto.contains("Analytics com atraso"));
+        assert!(curto.contains("Teste"));
+        assert!(curto.contains("Visualizações"));
+    }
+
     /// VF_DEMO_OUT=<pasta> cargo test demo_paginas -- --ignored : grava exemplos de MD/HTML para conferência visual
     #[test]
     #[ignore]

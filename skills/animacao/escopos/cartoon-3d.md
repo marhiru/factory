@@ -125,6 +125,17 @@ Palavra de impacto: zoom ou whip no pico da palavra, reação 0-3 f antes.
    - **CORTE**: corte seco e dip de 3 f viram pico de 6 f que o verificador conta como glide curto. Não esconda; se pesar na
      mediana do glide, prefira transição suave com a câmera andando (gramática do perfil), e leve qualquer dúvida sobre o
      verificador ao Diretor com evidência.
+   **Troca de cena no verificador (a4 p2, caso 24):** entre duas cenas o fluxo óptico não tem correspondência e inventa
+   velocidade (corte seco com câmera parada media 56,5 px/f). `camera.py` agora marca só o quadro ISOLADO em que o histograma
+   muda (< 0,6) e o fluxo não explica a imagem (resíduo ≥ 0,9) e troca esse valor pela média dos vizinhos (bruto em `mag_bruto`).
+   Salto de câmera dentro da mesma cena mantém o histograma e continua medido; `analise/scripts/camera_selftest.py` prova os 4 casos
+   (corte, whip no plano, salto real, whip com corte). Não use isso para esconder whip forte: o pico dos dois lados continua contando.
+   **Segmentação de eventos (a4 caso 42, `analise/scripts/camera_eventos.py`):** a janela de um glide/whip não atravessa um vale
+   verdadeiro (fora de corte e abaixo de 50 % do pico menor); o vale num corte não separa (transição pelo corte = 1 evento); janelas que
+   coincidem (IoU > 0,7) contam uma vez. Mesmo sinal, limiares e alvos. O `--confere` imprime também a segmentação ANTIGA para
+   rastreio e grava `eventos` no JSON: confira a lista de whips contra os cortes planejados (whip só em transição; marcha/ator nunca).
+   Limite: o sinal continua sendo o fluxo global; para separar ator de câmera use `animacao/scripts/camera-vs-ator.py`.
+   Testes: `camera_eventos_selftest.py` (10 casos) + `camera_selftest.py` (4 casos).
    Prova antes do render final: prévia completa em 540 px ampliada para 1080 (`ffmpeg -vf scale=1080:1920`) mede igual ao final
    (a4: 0,55 vs 0,57 px/f na balança) e passa `camera.py --confere` com código 0; `camera-picos.py --selftest` cobre os três defeitos.
 
@@ -192,7 +203,7 @@ prefira uma máscara/estado contínuo no mesmo globo a cascas opacas concorrente
 Card virado para a câmera não tem espessura, mas o corpo que ele representa tem: trate cada ator como uma **coluna**
 (raio ~0,2 m; saia longa de sino ~0,36 m, vezes a escala) e o móvel pela caixa real. Implementação de referência:
 `templates/remotion-three/src/videos/cartoon/contatos.ts` (checagem pura), `fisica.ts` (mola, atraso, peso, pano), `pano.ts` (card subdividido que deforma abaixo da cintura) e
-`contatos.selftest.ts` (`node --experimental-strip-types contatos.selftest.ts`: casos reais da mesa, da pilha, do pulo e da
+`contatos.selftest.ts` + `contatos-malha.ts`/`contatos-malha.selftest.ts` (`node --experimental-strip-types contatos.selftest.ts`: casos reais da mesa, da pilha, do pulo e da
 mola pura). Runner: `scripts/contatos-check.mjs` (a composição loga `CONTATO\t{json}` no modo `inputProps.contatos`).
 
 1. **Layout antes de atuar.** Ninguém fica com o pé dentro da pegada de um móvel nem no mesmo z de uma face dele (z-fighting
@@ -209,5 +220,35 @@ mola pura). Runner: `scripts/contatos-check.mjs` (a composição loga `CONTATO\t
    (`pano: { sway, flare }` no palco): balançam atrasadas na caminhada, fecham na subida do pulo e abrem no pouso.
 6. **Sem tremulação gratuita.** `sin(t·k)` contínuo só para ação real (dança, abanar, marchar, vaiar); figurante reage a um
    gatilho e assenta. A mola é função pura do tempo (integra o histórico): o Remotion renderiza fora de ordem.
-7. **Prova temporal.** `contatos-check` com código 0 em **todos** os quadros + preview antes/depois de cada ação com contato.
+7. **Caixa só nomeia o candidato (origem a4 r10).** Cenário com malhas mescladas (mesa + escrivaninha num mesh) tem caixa que cobre o
+   vão entre os móveis: confirme a colisão com a geometria real (raio de paridade a partir do centro da coluna + 8 raios de
+   comprimento r a 2 alturas). No a4 o golpista "dentro da mesa" da p2 era falso positivo; a dama no plano da mesa da p1 continua
+   detectada (teste com os dois casos). Não feche falso positivo mexendo na cena: corrija o verificador e prove com o teste.
+8. **Um palco para todas as partes.** Pano, folga do cartão e registro de contatos vivem num só `stage.ts` reexportado pelas
+   outras partes; correção feita só na parte 1 deixou a p2 com roupa rígida e sem regressão. Quem anda ganha pano automático pela
+   fase do passo (`mode` march/stroll + `phase`), só quando a cena não passa pano explícito (sem dobrar).
+9. **Raio de contato = roupa desenhada (origem a4 r10).** Figurino mais largo muda o volume do corpo: a coluna de contato usa a
+   meia-largura da barra da saia longa (`larg × cabeça`, rainha ≈ 0,57 m), 0,26 m para saia curta/abas de casaca e 0,2 m para o resto.
+   Mudou a largura no assets? Rode o contatos-check das partes afetadas antes de liberar.
+10. **Borrão de transição ∝ intensidade²** (whip, zoom, dip): borrão linear liga ~30 px num único quadro no começo e no fim do
+   whip (pop). `camera.py` marca esse quadro como fluxo sem correspondência e `camera-picos.py` o acusa como **POP** quando não
+   cai num corte planejado: corrija a transição, nunca aceite.
+   **Efeito que lê `inputBuffer` (borrão de transição, DOF caseiro) precisa de passo próprio** (a4 p2 r10, caso 31): marque
+   `attributes: EffectAttribute.CONVOLUTION`. Sem isso o `EffectComposer` o funde com tone/grade e o buffer chega sem graduação:
+   toda transição fica leitosa/dessaturada e a cor volta num salto no último quadro (pop que já estava no final antigo). Prova:
+   saturação média por quadro contínua dentro da transição (sem degrau no último quadro).
+11. **Espaço entre filas com a escala real (a4 r11c).** Ao mover figurantes para uma faixa estreita, separe as filas acima de
+   0,7 × (r1 + r2) com o raio já multiplicado pela escala do ator (passante de longe a 1,9× tem raio ~0,38 m; com saia longa 0,7 m).
+   Corrigir um defeito (sebe) estreitando a faixa criou outro (ultrapassagem sobreposta); rode contatos no plano inteiro após mover gente.
+12. **Prova longa em lotes.** Contatos/trilha de um vídeo inteiro numa corrida só acumulam memória e caem por timeout quando a máquina
+   aperta. Use `contatos-lotes.mjs` (lotes em processos novos + consolidação que reprova lacuna, repetição, exit != 0, violação ou código
+   alterado). Ao interromper uma prévia, encerre também os navegadores dela antes de começar a prova.
+13. **Reprovou a câmera depois de mexer na atuação? Primeiro separe ator de câmera (a4 p2, caso 42).** O `mag` do camera.py é o
+   fluxo médio da imagem inteira: um ator grande andando rápido sobe a métrica com a câmera intacta. Rode
+   `scripts/camera-vs-ator.py <aprovado.json> <novo.json> [f0 f1]`: se o fundo (tx/ty/zoom do RANSAC) é igual e só o mag muda,
+   o veredito é ATOR (provas no a4: r11×r12 ATOR; r12×r13 IGUAL; whips r10b×r11 CAMERA). Não altere limites nem a câmera.
+   Depois leia a trilha: `PASSO_RAPIDO` (stroll/march > 1,6 m/s × escala) aponta o ator. Causa típica: consertar um teleporte com
+   `curso()` de ponta a ponta partindo do repouso, cujo pico é ~1,9× a média (Rousseau a 2,64 m/s). Conserto certo: caminhada
+   na velocidade normal desde a entrada e frenagem linear só no fim, chegando ao ponto de parada no tempo exato.
+14. **Prova temporal.** `contatos-check` com código 0 em **todos** os quadros + preview antes/depois de cada ação com contato.
    Still isolado e folha de 2 q/s não aprovam (foi assim que o defeito da mesa do a4 passou por três revisões).

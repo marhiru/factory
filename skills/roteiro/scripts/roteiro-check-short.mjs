@@ -2,7 +2,9 @@
 // Trava do roteiro de Short (hook rate, retenção e gatilho de ação). Roda ANTES da aprovação humana
 // (tempos estimados pelo wpm) e de novo depois do `vf align` (tempos reais).
 // Regras vêm das medições dos Shorts próprios (nov/2026): ver templates/ganchos.md#onde-os-shorts-próprios-perdem-gente
-// uso: bun roteiro-check-short.mjs [roteiro/beats.json] [--wpm 210]
+// uso: bun roteiro-check-short.mjs [roteiro/beats.json] [--wpm 210] [--gravar-copy]
+// --gravar-copy grava os campos derivados de "copy" (duracao_s, wpm, numero_na_1a_frase, posicao_da_resposta_pct,
+// ritmo_recompensa_s; beat2 só se vazio) no próprio beats.json. Os demais campos de copy são do roteirista.
 // ERRO reprova (código 1): só estrutura mínima. AVISO é hipótese de n pequeno e NÃO reprova, por mais que se acumulem:
 // o Short do Brasil (xTA8sc7RC4Y) disparava 8 deles e estourou (4.900 views, hook rate 76,4 %). Use os avisos como
 // lista de testes A/B, não como regra. Ao medir o resultado, atualize templates/ganchos.md.
@@ -89,9 +91,54 @@ if (last) {
   if (key.length && !key.some((w) => lw.includes(w)) && !/volta|de novo|começ|primeir/i.test(lw)) warns.push(`fecho não faz callback do gancho (loop): repita uma palavra/imagem do começo para provocar replay (Peste: 58% chegaram ao fim)`);
 }
 
+// 6) variáveis de copy (Plano Mestre v4, C2): cada vídeo vira um ponto de dados em factory_resultados.
+// Campos derivados são calculados aqui; os de julgamento são do roteirista e conferidos pelo revisor.
+// Bloco ausente só avisa; valor fora da lista reprova (o dado não entraria na análise dos experimentos).
+const COPY_ENUM = {
+  abertura: ["pergunta-hipotetica", "afirmacao-absurda", "data-e-cena", "mito-desmontado", "2a-pessoa"],
+  beat2: ["descricao", "aposta"],
+  fecho: ["pergunta-2-lados", "cliffhanger-parte-2", "callback", "nenhum"],
+};
+const COPY_BOOL = ["stake_nacional", "promessa_titulo_entregue"];
+const firstSent = sentences(f0?.texto)[0] ?? "";
+const totalWords = beats.reduce((n, b) => n + words(b.texto).length, 0);
+const payoff = beats.find((b) => b.tipo === "payoff");
+const novos = beats.filter((b) => ["escalada", "virada", "revelacao", "payoff", "reganho"].includes(b.tipo)).map((b) => b._a);
+const gaps = novos.slice(1).map((x, i) => x - novos[i]);
+const derivado = {
+  numero_na_1a_frase: NUM.test(firstSent),
+  duracao_s: Math.round(D),
+  wpm: D > 0 ? Math.round((totalWords / D) * 60) : null,
+  posicao_da_resposta_pct: payoff && D > 0 ? Math.round((payoff._a / D) * 100) : null,
+  ritmo_recompensa_s: gaps.length ? Number((gaps.reduce((a, b) => a + b, 0) / gaps.length).toFixed(1)) : null,
+  beat2_sugerido: b2 ? (DESCRIBE.test((sentences(b2.texto)[0] ?? "").trim()) ? "descricao" : "aposta") : null,
+};
+const C = B.copy;
+if (!C || typeof C !== "object") warns.push(`sem bloco "copy" (C2): preencha abertura, stake_nacional, beat2, fecho, promessa_titulo_entregue e serie; derivados calculados abaixo`);
+else {
+  for (const [k, vals] of Object.entries(COPY_ENUM)) {
+    if (C[k] == null) warns.push(`copy.${k} vazio (valores: ${vals.join(" | ")})`);
+    else if (!vals.includes(C[k])) errs.push(`copy.${k} = "${C[k]}" fora da lista (${vals.join(" | ")})`);
+  }
+  for (const k of COPY_BOOL) {
+    if (C[k] == null) warns.push(`copy.${k} vazio (true | false)`);
+    else if (typeof C[k] !== "boolean") errs.push(`copy.${k} precisa ser true ou false`);
+  }
+  if (C.beat2 && derivado.beat2_sugerido && C.beat2 !== derivado.beat2_sugerido) warns.push(`copy.beat2 = "${C.beat2}", mas a 1ª frase do beat 2 parece "${derivado.beat2_sugerido}": o revisor confere`);
+  if (C.serie != null && !(Number.isInteger(C.serie) && C.serie >= 0)) errs.push(`copy.serie precisa ser inteiro (0 = avulso, N = parte N)`);
+}
+if (args.includes("--gravar-copy")) {
+  B.copy = { ...(C ?? {}), ...Object.fromEntries(Object.entries(derivado).filter(([k]) => k !== "beat2_sugerido")) };
+  if (!B.copy.beat2 && derivado.beat2_sugerido) B.copy.beat2 = derivado.beat2_sugerido;
+  if (B.copy.numero_na_1a_frase == null) B.copy.numero_na_1a_frase = derivado.numero_na_1a_frase;
+  for (const b of B.beats ?? []) { delete b._a; delete b._b; }
+  fs.writeFileSync(p, JSON.stringify(B, null, 1) + "\n");
+}
+
 const status = errs.length ? "REPROVADO" : warns.length ? "APROVADO COM AVISOS" : "APROVADO";
 console.log(`roteiro-check-short · ${p} · ${D.toFixed(0)} s (${src}) · ${beats.length} beats`);
 for (const e of errs) console.log(`  ERRO   ${e}`);
 for (const w of warns) console.log(`  AVISO  ${w}`);
+console.log(`  COPY   derivado: ${JSON.stringify(derivado)}${args.includes("--gravar-copy") ? " (gravado em copy)" : ""}`);
 console.log(status);
 process.exit(errs.length ? 1 : 0);

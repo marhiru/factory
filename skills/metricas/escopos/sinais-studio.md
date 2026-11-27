@@ -51,7 +51,8 @@ com a extensão e rodar `vf relatorio video=<ID>`).
 1. Compare com a mediana do canal (`medianas.short.continuaram`) e diga o **n**; com n < 5 é hipótese. Cuidado: a mediana do canal inclui o próprio vídeo analisado (com n=2, ela é a média dos dois); compare com o vídeo individual anterior (`videos[].studio.metricas.continuaram`), não só com `medianas`. `principal`: Terra 56,7 %, Brasil 68,5 %.
 2. Cruze com a **curva de retenção** (`retencao.curva`, 1 s por ponto): a queda dos 0-10 s é o gancho "real". No "Terra" a audiência foi de 116 % (replays) a 81 % em 10 s; as maiores quedas (6-10 s) ficam logo depois do gancho, é a transição para o contexto que perde gente.
 3. Cruze com o **primeiro frame/1ª frase** do arquivo (extraia frames em 0, 0,5, 1, 2, 3 s e transcreva com `vf`/whisper-cli): frame vazio, aposta tardia e estímulos competindo são as causas mais prováveis.
-4. **Hook rate e retenção são independentes:** no próprio acervo, Shorts com hook rate 51-64 % tiveram 75 % de retenção e outros com 57-68 % tiveram 44 %. Não conclua "o vídeo é bom" por um só; diagnostique cada eixo e mande a correção ao dono certo (gancho → roteiro/edição do 1º segundo; retenção → estrutura do roteiro).
+4. **Leia a retenção relativa junto da absoluta** (`retencao.curva[].relativa`: 0,5 = mediana de vídeos de duração parecida): o Brasil tinha 95-117 % de retenção absoluta no começo, mas relativa de 0,45 aos 5-10 s e 0,77 no fim; a absoluta sozinha escondia onde estava o ponto fraco.
+5. **Use sempre a mesma base de tempo assistido.** `averageViewPercentage`/`averageViewDuration` da Analytics contam só as visualizações **engajadas** (Terra 55 %, Peste 43 %, Festa 55 % das views); o Studio dá horas sobre todas as views. Para comparar vídeos use `horas × 3600 ÷ views ÷ duração` (ou `estimatedMinutesWatched × 60 ÷ views ÷ duração`). Comparar 75 % (engajadas) com 60 % (todas) induziu uma conclusão errada neste acervo.
 5. Separe: hook rate (feed) → retenção (curva) → interação (curtida/comentário/inscrito). Um gancho melhor não compensa fecho sem ação.
 
 Limites que sempre vão no relatório:
@@ -61,7 +62,7 @@ Limites que sempre vão no relatório:
 - **Hook rate muda enquanto o vídeo se expande** (Brasil: 68,5 % com 2.000 views → 76,4 % com 4.900): capture de novo em 24-48 h e compare no mesmo ponto. A página pública atrasa horas atrás do Studio (3.724 × 4.900): cite a fonte e o horário.
 - **2ª onda:** o vídeo pode parecer morto entre a 5ª e a 13ª hora e voltar na manhã seguinte (Brasil: 1.243 views em 4 h, ~80 em 8 h, depois 350-700/h). Não conclua "plateau" antes de ~24 h.
 - **Platô de ~1.000-1.600 views no 1º-3º dia** (curva idade d1≈d3) = o teste inicial não passou: o gargalo é hook rate (visto × deslizou), não SEO nem título. Procure a maior queda da curva entre 2 e 11 s e cruze com a transcrição desse trecho.
-- **Fonte do tráfego pode distorcer o hook rate:** no Terra o Studio mostrou 70 % de "Páginas do canal" e 20 % de Feed; "continuaram assistindo" mede só quem veio do feed. Confira `studio.trafego` antes de comparar.
+- **`trafego_48h` do Studio é a janela dos ÚLTIMOS 48 h da captura, não a origem das views da vida do vídeo.** Vídeos antigos e parados mostram "Páginas do canal ~75 %" (Terra, Peste e Festa, capturados dias depois); isso é o resto de views de um vídeo morto, não prova de que o feed nunca o distribuiu. Para a origem de vida inteira use `videos[].trafego` da Analytics (precisa de token válido).
 - `tipo = short?` (só pela duração) não entra nas medianas de Short: um Short de 32 s pode ficar de fora da comparação até a Analytics classificar.
 - Curva em duas ondas (pico nas primeiras 4 h, vale, e retomada após ~15 h) é distribuição do feed testando de novo; só chame de viral depois de 24-48 h.
 

@@ -1,0 +1,149 @@
+# Registro de regras de copy (Plano Mestre v4, item C4). Fonte única do status de cada regra de gancho, beat 2, ritmo e fecho.
+#
+# status:
+#   hipotese   — padrão observado em n pequeno; vira AVISO ou "teste", nunca bloqueio.
+#   candidata  — efeito na direção certa num experimento, abaixo do limiar ou sem replicação.
+#   regra      — passou na regra de decisão do plano v4 §7: (i) efeito > mínimo detectável do desenho, (ii) mesmo sentido nos
+#                dois canais ou em dois lotes seguidos, (iii) ≥ 20 vídeos por braço (≥ 93 para taxa de expansão), (iv) métrica de
+#                guarda sem piora.
+#   descartada — efeito invertido em dois lotes.
+# As skills (templates/ganchos.md, templates/short.md, scripts/roteiro-check-short.mjs) só tratam como regra o que está
+# `regra` aqui. Revisão a cada 20 vídeos publicados, com os dados de factory_resultados.
+# Estrutura mínima (gancho primeiro, payoff, fecho, 30-75 s, sem saudação) não é copy: continua como ERRO no check.
+#
+# evidencia: ids dos vídeos (brasil xTA8sc7RC4Y, terra rGHJYQ4cTNs, peste hG2MVBZ6wmE, festa wuXBs0A6-14,
+#            maria1 zeKjtq4HPSA, maria2 -Tenub7AVbo). Números de ref/estudo-shorts-proprios-2026-11.md (26/11/2026).
+
+atualizado: 2026-11-26
+proxima_revisao: "após 20 vídeos publicados com bloco copy"
+
+regras:
+  - id: beat2-sobe-aposta
+    texto: "O beat 2 (3-8 s) sobe a aposta (nova imagem + nova consequência), em vez de descrever o cenário."
+    status: hipotese
+    evidencia: [terra, peste, festa, brasil]
+    efeito: "maior queda da curva cai na costura gancho→contexto em 4 de 4 vídeos com curva (-9 a -27 pts); o Brasil expandiu mesmo assim"
+    n: 4
+    experimento: E1
+    onde_aparece: [templates/short.md beat 2, templates/ganchos.md, roteiro-check-short aviso "beat 2 abre descrevendo"]
+    criterio_revisao: "E1 com ≥ 20 vídeos por braço; métrica primária: queda máxima em 2-11 s"
+
+  - id: abertura-pergunta-hipotetica-nossa
+    texto: "Abrir com pergunta hipotética de algo próximo ('E se o Brasil…') rende mais hook rate que data-e-cena."
+    status: hipotese
+    evidencia: [brasil, peste]
+    efeito: "Brasil 77,2% × Peste 50,7% de hook rate; temas e canais diferentes"
+    n: 2
+    experimento: E2
+    onde_aparece: [templates/ganchos.md, roteiro-check-short aviso "abre com data e cena"]
+    criterio_revisao: "E2, 3 braços × ≥ 20"
+
+  - id: aposta-na-1a-frase
+    texto: "A primeira frase carrega o número ou a consequência mais forte."
+    status: hipotese
+    evidencia: [brasil]
+    efeito: "contrariada: o Brasil abriu sem número e chegou a 77,2%"
+    n: 1
+    experimento: E2
+    onde_aparece: [templates/short.md checklist, roteiro-check-short aviso "1ª frase sem número"]
+    criterio_revisao: "E2"
+
+  - id: frame0-com-sujeito
+    texto: "O frame 0 já mostra o sujeito, a 1ª palavra legendada e movimento."
+    status: hipotese
+    evidencia: [brasil]
+    efeito: "contrariada: frame 0 do Brasil era mapa genérico"
+    n: 1
+    experimento: null
+    onde_aparece: [templates/short.md checklist, templates/ganchos.md]
+    criterio_revisao: "sem experimento previsto; manter como aviso"
+
+  - id: um-estimulo-no-1o-segundo
+    texto: "Um só ponto de foco no primeiro segundo."
+    status: hipotese
+    evidencia: [brasil]
+    efeito: "contrariada: emoji + BRASIL + legenda juntos e 76,4%"
+    n: 1
+    experimento: null
+    onde_aparece: [templates/ganchos.md]
+    criterio_revisao: "sem experimento previsto"
+
+  - id: duracao-curta
+    texto: "Short de 30-40 s sustenta mais tempo assistido (todas as views) que 55-65 s."
+    status: hipotese
+    evidencia: [brasil, terra, festa, peste, maria1, maria2]
+    efeito: "Brasil 32 s com 60% contra 28-44% dos de 55-111 s; confundido com tema e canal"
+    n: 6
+    experimento: E3
+    onde_aparece: [roteiro-check-short aviso "fora do alvo 45-65 s" (contradiz esta hipótese; revisar após E3)]
+    criterio_revisao: "E3 com tema pareado"
+
+  - id: ritmo-recompensa-curto
+    texto: "Um dado novo a cada ≤ 5 s eleva o tempo assistido."
+    status: hipotese
+    evidencia: [brasil, terra]
+    efeito: "Brasil ~4 s entre números; Terra 55 s antes da virada (16% até o fim)"
+    n: 2
+    experimento: E5
+    onde_aparece: [roteiro-check-short COPY ritmo_recompensa_s]
+    criterio_revisao: "E5"
+
+  - id: stake-nacional-numero-recorde
+    texto: "Tema de identidade/orgulho nacional com número recorde aumenta hook rate e expansão no principal."
+    status: hipotese
+    evidencia: [brasil]
+    efeito: "único vídeo que expandiu"
+    n: 1
+    experimento: E6
+    onde_aparece: [skills/canal/templates/pauta.md (critério a testar, C5)]
+    criterio_revisao: "E6"
+
+  - id: resposta-entregue
+    texto: "Entregar a resposta prometida no título/gancho, sem cliffhanger de parte 2."
+    status: hipotese
+    evidencia: [maria1, maria2]
+    efeito: "Maria 2 (1.200) < Maria 1 (1.700); Maria 2 não respondeu a pergunta do título"
+    n: 1
+    experimento: E4
+    onde_aparece: [copy.promessa_titulo_entregue, checklist do revisor (C6)]
+    criterio_revisao: "E4 com ≥ 10 séries"
+
+  - id: fecho-pergunta-2-lados
+    texto: "Fecho com pergunta de dois lados, falada e escrita por ≥ 2 s, gera mais comentários que 'comenta aí' curto."
+    status: hipotese
+    evidencia: [brasil, festa]
+    efeito: "Brasil 0,08% de comentários com CTA de 0,5 s; Festa 0,82% sem pedido explícito; queda de -18 pts aos 28-31 s no Brasil coincide com o fecho"
+    n: 2
+    experimento: E8
+    onde_aparece: [templates/short.md checklist, roteiro-check-short avisos de fecho, kit mapas-3d]
+    criterio_revisao: "E8; até lá o fecho fica constante nos lotes"
+
+  - id: gatilho-de-compartilhamento
+    texto: "Pedir compartilhamento ('mande para quem…') gera expansão."
+    status: hipotese
+    evidencia: [brasil, terra, peste, festa]
+    efeito: "compartilhamentos 0-1 em todos, inclusive no que expandiu (97,7% feed): sem sinal de que share seja alavanca"
+    n: 4
+    experimento: null
+    onde_aparece: [templates/short.md checklist, templates/ganchos.md]
+    criterio_revisao: "medir comentários/curtidas em E8; não prometer viralidade por share"
+
+  - id: wpm-195-225
+    texto: "Fala a 195-225 wpm como os virais medidos."
+    status: hipotese
+    evidencia: [brasil, peste]
+    efeito: "Brasil expandiu a 167 wpm; Peste a 214 não expandiu"
+    n: 2
+    experimento: null
+    onde_aparece: [roteiro-check-short aviso de wpm]
+    criterio_revisao: "variável registrada em copy.wpm; analisar após 20 vídeos"
+
+  - id: serie-parte-2
+    texto: "Dividir um tema em partes aumenta as views totais."
+    status: hipotese
+    evidencia: [maria1, maria2]
+    efeito: "parte 2 teve menos views que a 1"
+    n: 1
+    experimento: E4
+    onde_aparece: [copy.serie]
+    criterio_revisao: "≥ 5 séries comparadas (C9)"

@@ -24,7 +24,7 @@ comum:
   canal: [skills/canal/SKILL.md]
   roteiro: [skills/roteiro/templates/ganchos.md, skills/roteiro/templates/beats.schema.md]
   edicao: [skills/edicao/SKILL.md, skills/edicao/templates/publicacao.md]
-  analise: [skills/analise/SKILL.md]
+  analise: [skills/analise/SKILL.md, skills/analise/escopos/requisitos-analise.md]
 
 perfis:
   cartoon-3d:
