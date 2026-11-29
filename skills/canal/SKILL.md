@@ -64,9 +64,9 @@ Mantenha `pauta.md` com 30+ ideias com nota (critérios no template). Produza se
 Use a skill `metricas` (fluxo `auditoria`) para puxar e ler as métricas dos últimos vídeos com `vf analytics platform=yt|tiktok` (depois de `vf auth`; retenção por vídeo com `video=ID`, ver `skills/edicao/escopos/plataformas.md#plataformas-autorização-publicação-agenda-e-analíticos`), ou o usuário exporta do Studio/cola os números, para `metricas.md` e tire **uma** decisão por semana:
 | Sinal | Leitura | Ação |
 |---|---|---|
-| Viewed vs. swiped < 70% | gancho/primeiro frame fracos | reescrever os 3 próximos ganchos; frame 0 = a ação absurda |
-| APV < 80% num short | queda no meio | olhar o gráfico: o beat da queda vira regra no template |
-| Um tema explode (10x a média) | subnicho validado | 3 vídeos derivados na pauta (mesma engrenagem, outro caso) |
+| Viewed vs. swiped < 70% | alerta para investigar escolha de assistir no contexto do canal | comparar mesma idade e formato; conferir quadro inicial e testar uma hipótese |
+| APV < 80% num short | consumo agregado merece investigação | conferir definição e denominador; localizar queda somente com curva e testar o trecho |
+| Um tema explode (10x a média) | sinal exploratório, sujeito à base e idade | propor derivados originais com hipótese registrada; validar por repetição antes de adotar |
 | Views caem em série | fadiga do formato ou cópia | trocar o tipo de mecanismo/cenário, nunca a voz ou o elenco |
 
 ## Regras de originalidade (anti-"conteúdo inautêntico")
@@ -76,3 +76,9 @@ O YouTube agrupa vídeos parecidos (*semantic IDs*) e desmonetiza conteúdo repe
 - Imitadores diretos desse canal não decolaram (o YouTube agrupa vídeos parecidos por *semantic IDs* e tem política contra conteúdo inautêntico/repetitivo desde jul/2025).
 - O canal tem **pelo menos 3 marcas próprias**: elenco, voz, paleta/mundo, bordão de abertura, ou um elemento visual recorrente.
 - Nada de reenviar o mesmo vídeo com mudanças mínimas; recortes de um longo viram shorts com edição própria (`recorte`).
+
+## Pauta e revisão de cenários “e se”
+
+Para o `principal`, escreva na pauta o que muda para o público brasileiro, o interesse em jogo e uma posição ou alternativa que se possa discutir com fatos. A direção editorial confirmada em 28/11/2026 é oferecer base para o espectador defender uma ideia de interesse nacional. Se a consequência recair no exterior, demonstre a conexão com o Brasil ou registre a exceção editorial. Use curiosidade, rankings e comentários como insumos para investigar a pauta, preservando fontes e incerteza.
+
+Na revisão semanal, compare Shorts de mesma idade pública no próprio canal. Registre o sinal que motiva a pauta, a variável a testar e a regra de decisão. Um pico isolado gera uma hipótese de pauta. Use os limiares existentes como alertas e a curva temporizada para investigar abandono, quando houver. Antes de replicar uma estrutura, documente as diferenças de duração, voz, tema e horário.

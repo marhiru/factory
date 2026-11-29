@@ -103,3 +103,7 @@ Igual. Sem chat, as marcas são só de volume. Com as pessoas em tela cheia, o c
 Método e régua de escolha vieram do pacote `cortes-de-live`, portado para Rust no `vf cortes` (ver [ORIGEM.md](ORIGEM.md)).
 
 ---
+
+## Verificação editorial de recortes
+
+Selecione trechos que já entreguem contexto, consequência e algum desfecho na fala original. Revise se o gancho e a última frase mantêm o sentido fora da gravação completa. No `principal`, procure uma consequência compreensível para o público e preserve a posição de quem fala. Parâmetros de duração, ritmo de voz e quantidade de números medidos em mapas narrados pertencem aos respectivos experimentos.

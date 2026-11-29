@@ -27,6 +27,7 @@ O núcleo acima vale para todo perfil. O resto fica em `escopos/` e só entra qu
 | **[requisitos de análise e de controle de qualidade](escopos/requisitos-analise.md)** | **sempre, em qualquer análise de referência e em qualquer perfil — obrigatório mesmo que o perfil não liste mais nada** |
 | [animado](escopos/animado.md) | só ao reconstruir filme animado/pintado |
 | [cartoon](escopos/cartoon.md) | perfis `cartoon-3d` e `cartoon-2d` |
+| [estilo-distancia](escopos/estilo-distancia.md) | medir ritmo/câmera/tensão do nosso render contra uma referência (ferramenta; leia o escopo do growth antes de decidir pelo número) |
 | [origem](escopos/origem.md) | só para saber a origem e a licença do método (nunca automático) |
 | [pessoas](escopos/pessoas.md) | só ao regerar pessoas (reverso, perfil ia-video) |
 | [reverso](escopos/reverso.md) | só no modo "reverter" (reconstruir um vídeo) |
@@ -179,3 +180,10 @@ direta da referência.
 Ao estudar um canal novo, cubra as mesmas dimensões: números (ritmo, fala, movimento, cor, `pontos.json`, `cortes.json`, `legendas.json`), fórmula de roteiro, texto e legenda (tinta, trocas pelos pixels), como o mundo é feito, FX com receita, os 5 pontos de qualidade (posicionamento, identidade, câmera, luz, FX), operação (cadência, títulos, descrição) e o que **não** copiar; depois distribua pela tabela acima. Meça o movimento com o campo `slow` do `frames.jsonl` que o próprio `vf analyze` já gravou (não rode `vf frames` de novo) e compare com os nossos vídeos via `vf qa`.
 
 ---
+
+## Análise de referências e pesquisas do canal
+
+- Registre por observação o vídeo, a versão analisada, o tempo e a prova visual, sonora ou de dados. Use as categorias fato medido, interpretação e hipótese causal. Cruze transcrição, quadros e curva quando disponível.
+- Em Shorts “e se” do `principal`, localize a primeira resposta à hipótese, a virada e o desfecho. Marque quem sofre cada consequência e o trecho que dá ao público uma posição discutível. No V1 minério, a substituição pelo comprador desloca a consequência para a receita do Brasil. No V2 Itaipu, a exposição de recordes antes de desenvolver a consequência vira hipótese de teste. A posição da queda só pode ser examinada com a curva correspondente.
+- Em comentários, informe tamanho e ordenação da amostra, cobertura de respostas e sobreposição das categorias. No V1, a Análise viu 16 comentários legíveis e Métricas coletou 10 principais. Use temas como industrialização, valor agregado e humor para formular pautas. Registre quando mudanças de título, respostas do canal ou divergências nas séries impedirem atribuição.
+- Nos Shorts próprios estudados em novembro de 2026, quatro curvas permitiram localizar quedas na transição do gancho para o contexto. O vídeo Brasil/comida expandiu apesar dessa queda. Use o trecho de contexto para formular um teste, com exemplos temporizados. Encaminhe cada checagem reaproveitável à skill que a executa.

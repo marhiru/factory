@@ -26,6 +26,7 @@ Você é o diretor de produção. Esta skill abre o projeto, decide qual skill d
 | 4. Edição, export e QA | `video-factory:edicao` | `out/final_<formato>.mp4`, `out/qa_<formato>/qa.md` |
 | 5. Rascunho, postagem e agenda | `video-factory:edicao` | `vf publish` (rascunho; posta/agenda só se o usuário pedir) |
 | 6. Métricas e metadata | `video-factory:metricas` | `vf analytics` → relatório, `meta_<ID>.json`, lições para o roteiro |
+| Growth (por canal; antes do lote e do publish; semanal) | `video-factory:growth` | nicho e vizinhança, cadência e risco, plano de 90 dias, **preflight R1/R2** antes de publicar, `growth.md` do canal |
 
 Caminhos do plugin: `${CLAUDE_PLUGIN_ROOT}` (no shell, use o valor absoluto). A CLI fica em `VF=${CLAUDE_PLUGIN_ROOT}/bin/vf`. Se ela não existir, compile com `${CLAUDE_PLUGIN_ROOT}/scripts/build.sh` (precisa de Rust/cargo). Para usar fora do plugin (terminal do usuário), `${CLAUDE_PLUGIN_ROOT}/scripts/install.sh` põe `vf`, `vf-mygo`, `vf-novo` e `vf-render-hf` no PATH (`~/.local/bin`). Rode `$VF doctor` uma vez por sessão para checar ffmpeg, whisper-cli, yt-dlp e Bun.
 
@@ -56,6 +57,7 @@ O núcleo acima vale para todo perfil. O resto fica em `escopos/` e só entra qu
 |---|---|
 | [cartoon](escopos/cartoon.md) | perfis `cartoon-3d` e `cartoon-2d` |
 | [ferramental](escopos/ferramental.md) | só ao executar/alterar scripts JS/TS (Bun, tsgo) |
+| [harness](escopos/harness.md) | regras da fábrica e o que as impõe (hooks do plugin, `regras.yaml`, `regras-check.mjs`): ao criar/alterar uma regra, hook ou trava |
 
 ## Comandos
 
@@ -212,3 +214,13 @@ No perfil `mapas-3d`, antes da prévia, confira se cada país destacado tem `pol
 Na prévia de `mapas-3d`, confira todo contador na resolução de entrega: texto com unidade integralmente dentro das bordas, `casas` explícito para valores fracionários e chegada ao número final ainda durante a fala correspondente. Reduza `tamanho` quando houver recorte e ajuste `duracao_contagem` quando o valor final chegar tarde. Caso V2/V3 vizinhos: unidade de 3 bilhões MWh cortada e 5,3 mi t arredondado; nova prévia deve mostrar ambos completos.
 
 Ao adaptar um export do YouTube para TikTok, repita `vf qa -f tiktok` no arquivo exato: a aprovação do YouTube não cobre o teto de bitrate do TikTok. Se `vf export` recodificar e ainda exceder o teto, não repita apenas o CRF: aplique VBV (`ffmpeg -c:v libx264 -crf 20 -maxrate 10M -bufsize 20M -c:a copy`) em novo arquivo para o teto de 12 Mb/s, preserve o anterior e rode QA novamente. Caso C10 vizinhos: CRF17 produziu 12,3–13,5 Mb/s apesar do preset TikTok; manter revisão aberta para corrigir o exportador.
+
+No TikTok em `mode=rascunho`, diferencie upload aceito, `SEND_TO_USER_INBOX` e acesso do dono ao vídeo: esse status indica notificação pela API, não comprova que ela está visível na interface. Antes de concluir a entrega manual, confirme que o dono abriu o vídeo a partir da notificação; se não localizar, mantenha acesso pendente, confira a identidade da conta sem confundir display_name com @ e investigue a tela de navegação sem reenviar nem expor conversas. Caso C10: três retornos SEND_TO_USER_INBOX, mas dono sem notificação visível.
+
+## Aplicar pesquisas ao fluxo de produção
+
+Quando uma análise mudar o processo, incorpore a ação e a prova de aceitação na skill da etapa que a executa. Relatórios, coletas e renders servem de evidência nos projetos ou em `ref/`. Na revisão, verifique se cada etapa consegue aplicar a instrução diretamente.
+
+Para um novo teste editorial, registre no projeto e na pauta a evidência, a hipótese e suas alternativas, a única variável principal, a comparação, a métrica e o critério definidos antes de publicar. Anote as condições mantidas e as diferenças inevitáveis. Em originais derivados do C10, três pares comparáveis são uma opção exploratória. Relate todos os pares, inclusive resultados negativos. Um caso isolado abre investigação. Um resultado repetido pode justificar adoção provisória no canal.
+
+No briefing do canal `principal`, peça uma resposta concreta para “o que esse tema significa para nós, espectadores?”. Antes da aprovação, localize no roteiro a consequência que importa para o público brasileiro e a alternativa discutível com base em fatos. Confira a passagem pelo briefing, roteiro e export. Registre a adoção do procedimento e acompanhe separadamente a eficácia editorial.

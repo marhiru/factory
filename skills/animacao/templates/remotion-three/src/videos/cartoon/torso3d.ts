@@ -1,10 +1,12 @@
-// Torso 3D do elenco (three.js): corpo de verdade (tronco, braços e pernas em 2 ossos, mãos, botas) animado por rig3d.ts, com a CABEÇA-card 2D ancorada no
+// Torso 3D do elenco (three.js): SÓ O TRONCO é 3D (volume, luz two-tone, contorno do InkPass). Braços e pernas (2 ossos cada, rig3d.ts) são TRAÇOS 2D de nanquim voltados para a câmera,
+// mãos = pontos de tinta e pés = sapatinhos chatos 2D (decisão do usuário, 27/11: pés/pernas 3D leem como boneco de plástico, não como o desenho). Animado por rig3d.ts, com a CABEÇA-card 2D ancorada no
 // pescoço (Palco.cabeca). Os meshes ficam na camada 0: o InkPass os contorna (silhueta/profundidade/dobra) com o mesmo nanquim do cenário e a luz two-tone
 // do mundo (shade.ts twoTone). Cores vêm do Outfit do Papel (jaqueta, calça, botas; membros escuros como no desenho 2D).
 // LIMITES desta fatia: sem saia/capa/casaca/avental (deco do elenco.ts é 2D); escala fixa 1 (adulto); props = qualquer THREE.Object3D preso à mão (cartaz 3D, etc.),
 // os props-card do elenco.ts (leque, tocha...) ainda não têm versão 3D.
 import * as THREE from "three";
 import { INK, mix } from "./toon";
+import { NOINK } from "./ink";
 import { twoTone } from "./shade";
 import { juntas, vistaCabeca, M, type Pose3, type V3 } from "./rig3d";
 import type { Papel } from "./elenco";
@@ -24,10 +26,15 @@ export class Torso3D {
     const o = papel.outfit, braco = mat(mix(o.jacket, INK, 0.5)), perna = mat(mix(o.pants, INK, 0.55)), jaqueta = mat(o.jacket), bota = mat(o.boots), pele = mat(INK);
     const cap = (r: number, l: number, m: THREE.Material) => { const g = new THREE.CapsuleGeometry(r, l, 4, 10), me = new THREE.Mesh(g, m); me.castShadow = true; this.root.add(me); return me; };
     this.tronco = cap(0.16, M.TORSO - 0.32, jaqueta); this.tronco.scale.set(1.3, 1, 0.62);
-    for (let i = 0; i < 4; i++) this.mb.push(cap(0.026, 1, braco));              // braço: 2 ossos x 2 lados
-    for (let i = 0; i < 4; i++) this.pernas.push(cap(0.03, 1, perna));
-    for (let i = 0; i < 2; i++) { const h = new THREE.Mesh(new THREE.SphereGeometry(0.04, 12, 10), pele); this.root.add(h); this.maos.push(h);
-      const b = new THREE.Mesh(new THREE.BoxGeometry(0.085, 0.06, 0.17), bota); b.castShadow = true; this.root.add(b); this.botas.push(b); }
+    void braco; void perna; void bota;
+    // MEMBROS EM TRAÇO 2D (como no desenho do elenco): braços e pernas são faixas finas de nanquim voltadas para a câmera (camada NOINK, sem contorno),
+    // mãos = pontos de tinta, pés = sapatinho chato 2D. SÓ o tronco é 3D (corpo com volume, luz two-tone e contorno do InkPass).
+    const tinta = new THREE.MeshBasicMaterial({ color: INK, side: THREE.DoubleSide }), faixa = new THREE.PlaneGeometry(1, 1), disco = new THREE.CircleGeometry(0.5, 20);
+    const f2 = (g: THREE.BufferGeometry) => { const m = new THREE.Mesh(g, tinta); m.layers.set(NOINK); this.root.add(m); return m; };
+    for (let i = 0; i < 4; i++) this.mb.push(f2(faixa));
+    for (let i = 0; i < 4; i++) this.pernas.push(f2(faixa));
+    for (let i = 0; i < 2; i++) { this.maos.push(f2(disco)); this.botas.push(f2(disco)); }
+    void pele;
     const d = papel.deco, sa = d.saia, ca = d.casaca;
     if (sa || ca) {
       this.roupaH = sa ? (sa.curta !== undefined ? 0.3 : M.HIP_Y - 0.05) : Math.min(M.HIP_Y - 0.1, ca!.comp * 0.48);
@@ -37,11 +44,13 @@ export class Torso3D {
     }
     parent.add(this.root);
   }
-  /** segmento a -> b com uma cápsula de raio fixo (comprimento do cilindro = distância; as tampas ficam nas pontas) */
-  private seg(m: THREE.Mesh, a: V3, b: V3) {
-    tmp.set(b[0] - a[0], b[1] - a[1], b[2] - a[2]); const L = tmp.length(); if (L < 1e-6) { m.visible = false; return; }
+  /** traço a -> b: faixa fina voltada para a câmera, girada para a direção projetada do segmento (pontas redondas = discos nos joints) */
+  private seg(m: THREE.Mesh, a: V3, b: V3, cam: THREE.Camera, w = 0.034) {
+    const R = tmp.setFromMatrixColumn(cam.matrixWorld, 0).clone(), U = tmp2.setFromMatrixColumn(cam.matrixWorld, 1).clone();
+    const dx = (b[0] - a[0]) * R.x + (b[1] - a[1]) * R.y + (b[2] - a[2]) * R.z, dy = (b[0] - a[0]) * U.x + (b[1] - a[1]) * U.y + (b[2] - a[2]) * U.z, L = Math.hypot(dx, dy);
+    if (L < 1e-4) { m.visible = false; return; }
     m.visible = true; m.position.set((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2);
-    m.quaternion.setFromUnitVectors(Y, tmp.normalize()); const r = (m.geometry as THREE.CapsuleGeometry).parameters.radius; m.scale.set(1, Math.max(0.05, (L + 0) / (1 + 2 * r)), 1);
+    m.quaternion.copy(cam.quaternion); m.rotateZ(Math.atan2(dy, dx) - Math.PI / 2); m.scale.set(w, L + w, 1);
   }
   /** raiz = pés no mundo. Devolve o QUEIXO (onde ancorar a cabeça-card) e a vista da cabeça para a câmera. */
   update(raiz: V3, p: Pose3, cam: THREE.Camera) {
@@ -52,10 +61,16 @@ export class Torso3D {
     this.tronco.quaternion.setFromRotationMatrix(mtx.makeBasis(lat, upv, f2));
     this.tronco.position.set((j.quadril[0] + j.pescoco[0]) / 2, (j.quadril[1] + j.pescoco[1]) / 2, (j.quadril[2] + j.pescoco[2]) / 2); this.tronco.scale.set(1.3, 1, 0.62);
     if (this.roupa) { this.roupa.position.set(j.quadril[0], j.quadril[1] + 0.03 - this.roupaH / 2, j.quadril[2]); this.roupa.rotation.set(0, p.yaw, 0); }
-    this.seg(this.mb[0], j.ombroE, j.cotoveloE); this.seg(this.mb[1], j.cotoveloE, j.maoE); this.seg(this.mb[2], j.ombroD, j.cotoveloD); this.seg(this.mb[3], j.cotoveloD, j.maoD);
-    this.seg(this.pernas[0], j.quadrilE, j.joelhoE); this.seg(this.pernas[1], j.joelhoE, j.peE); this.seg(this.pernas[2], j.quadrilD, j.joelhoD); this.seg(this.pernas[3], j.joelhoD, j.peD);
-    this.maos[0].position.set(...j.maoE); this.maos[1].position.set(...j.maoD);
-    for (const [i, pe] of [j.peE, j.peD].entries()) { this.botas[i].position.set(pe[0] + j.frente[0] * 0.04, pe[1] + 0.03, pe[2] + j.frente[2] * 0.04); this.botas[i].rotation.set(0, p.yaw, 0); }
+    const C = cam;
+    this.seg(this.mb[0], j.ombroE, j.cotoveloE, C); this.seg(this.mb[1], j.cotoveloE, j.maoE, C); this.seg(this.mb[2], j.ombroD, j.cotoveloD, C); this.seg(this.mb[3], j.cotoveloD, j.maoD, C);
+    this.seg(this.pernas[0], j.quadrilE, j.joelhoE, C); this.seg(this.pernas[1], j.joelhoE, j.peE, C); this.seg(this.pernas[2], j.quadrilD, j.joelhoD, C); this.seg(this.pernas[3], j.joelhoD, j.peD, C);
+    const face = (m: THREE.Mesh, p: V3, sx: number, sy: number, dx = 0, dy = 0) => { // disco 2D voltado para a câmera, deslocado (dx, dy) no plano da câmera
+      const R = tmp.setFromMatrixColumn(cam.matrixWorld, 0), U = tmp2.setFromMatrixColumn(cam.matrixWorld, 1);
+      m.position.set(p[0] + R.x * dx + U.x * dy, p[1] + R.y * dx + U.y * dy, p[2] + R.z * dx + U.z * dy); m.quaternion.copy(cam.quaternion); m.scale.set(sx, sy, 1); m.visible = true; };
+    face(this.maos[0], j.maoE, 0.07, 0.07); face(this.maos[1], j.maoD, 0.07, 0.07);
+    const Rv = tmp.setFromMatrixColumn(cam.matrixWorld, 0), sinal = j.frente[0] * Rv.x + j.frente[1] * Rv.y + j.frente[2] * Rv.z >= 0 ? 1 : -1;
+    const sob = Math.abs(j.frente[0] * Rv.x + j.frente[2] * Rv.z); // 1 = de perfil (sapato alongado), 0 = de frente/costas (sapato curto)
+    for (const [i, pe] of [j.peE, j.peD].entries()) face(this.botas[i], pe, 0.075 + 0.1 * sob, 0.05, sinal * (0.02 + 0.05 * sob), 0.02);
     for (const [lado, mao] of [["E", j.maoE], ["D", j.maoD]] as const) { const o = this.segura[lado]; if (o) { o.position.set(...mao); o.rotation.set(0, p.yaw, 0); } }
     // vista da cabeça para a câmera
     const cx = cam.position.x - raiz[0], cz = cam.position.z - raiz[2], cl = Math.hypot(cx, cz) || 1;

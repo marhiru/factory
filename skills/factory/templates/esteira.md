@@ -63,6 +63,14 @@ Fluxo de uma correção pedida pelo usuário: orquestrador → animador do lote 
 --pedido posicao|pose|novo-estado`, que precisa sair 0; o `snapshot` é feito quando o elenco é aprovado) → revisor. Se o continuísta reprovar, a correção volta; nunca
 se troca o asset por outro parecido.
 
+### 3c. Ciclo de revisão: revisor novo, prova e limite de rodadas
+(Ideia vinda do reelmimic, adaptada; os números abaixo são nossos e ajustáveis, não dele.)
+- **Revisor novo a cada rodada:** cada rodada usa uma instância nova de revisor, sem o histórico da anterior, e nunca quem fez ou corrigiu o trecho. Quem avalia o próprio trabalho não conta como revisão.
+- **Correção só vale com prova:** toda correção entrega o **antes e o depois** dos mesmos quadros e da mesma câmera em `out/revisao/rN/<cartao>_antes.png` e `<cartao>_depois.png` (ou um trecho curto dos dois). O revisor abre as duas imagens; correção sem prova é tratada como não feita. O continuísta continua conferindo identidade (acima).
+- **Veredito por cartão:** `passa` ou `falha`, com os quadros que sustentam e o defeito em uma linha. Defeito sem quadro não bloqueia nem reprova.
+- **Limite de rodadas:** rascunho/teste, 1 rodada leve; vídeo de canal, até 2 rodadas completas. Passou do limite com defeitos bloqueantes: pare e escale ao usuário com a lista dos defeitos restantes, em vez de repetir o ciclo.
+- **Olhar depois de renderizar** é imposto por hook (`skills/factory/escopos/harness.md`), não só por esta regra.
+
 Briefings específicos (acrescente ao padrão abaixo):
 - **diretor de câmera:** "Leia todos os cartões em ordem. Comece pelos `continuo_sugerido` (mesmo cenário em
   cartões vizinhos): confirme em `continuo_com` ou recuse com motivo. Para cada par confirmado, junte numa `scene`

@@ -3,7 +3,7 @@
 Plugin do Claude Code para uma fábrica de vídeo com IA: **YouTube longo, YouTube Shorts e TikTok**.
 
 - **Skill principal** `factory`: cria o projeto e conduz as etapas (referência → roteiro → assets/voz → animação → edição/QA → entrega), com estado em `factory.yaml`.
-- **Skills de etapa** com templates: `roteiro`, `assets`, `animacao`, `edicao`, `analise`, `canal` e `metricas` (analista de métricas e metadata YouTube/TikTok).
+- **Skills de etapa** com templates: `roteiro`, `assets`, `animacao`, `edicao`, `analise`, `canal`, `metricas` (analista de métricas e metadata YouTube/TikTok) e `growth` (time de growth: nicho, cadência, risco, plano de 90 dias e preflight R1/R2).
 - **CLI `vf` em Rust**: análise frame a frame, transcrição, voz local, alinhamento, mix, export, QA, publicação, agenda e métricas ([referência completa dos comandos](COMANDOS.md)).
 - **Renderer `vf-mygo` em Go** ([MyGo render](https://mygo.run/docs/plugins/render)): desenha o `data/edl.json` na GPU (Metal), sem navegador, ~5x mais rápido que o Remotion.
 
@@ -49,6 +49,7 @@ skills/
   animacao/scripts/beats2edl.mjs # beats com tempo -> primeiro corte (edl.json)
   edicao/templates/              # recorte (longo -> shorts), publicacao
   analise/                       # estudo de referências com vf analyze
+  growth/                        # time de growth: nicho/vizinhança, cadência, risco, plano 90 dias, preflight R1/R2 (growth.md por canal)
   metricas/                      # analista de métricas YT/TikTok: auditoria, retenção × roteiro, correção de metadata (vf analytics / vf meta)
 templates/projeto/               # esqueleto de cada projeto
 scripts/novo.sh                  # cria projeto

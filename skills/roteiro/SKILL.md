@@ -38,6 +38,7 @@ O template vem de `factory.yaml > roteiro_template` (do perfil ou do `custom:` d
 | `yt-long` (outros motores) | `templates/yt-long.md` | 8-20 min |
 | qualquer um | `templates/ganchos.md` | biblioteca de aberturas |
 | Short cartoon (além do template) | `templates/oficio-profissional.md` | arco, 8 primeiros segundos, laços, falas, anti-tiques, rubrica |
+| qualquer vídeo com história | `templates/climax.md` | clímax primeiro: acúmulo → respiro → golpe na batida → pausa; variação e arco |
 
 ## Processo
 1. **Pesquisa antes de escrever.** Liste os fatos com fonte no topo do `SCRIPT.md`. Só entra no roteiro fato com fonte. Número sem fonte sai do texto.
@@ -58,3 +59,16 @@ Com `data/words.json` pronto (skill `assets`), rode `$VF align roteiro/beats.jso
 - História, personagens e voz sempre **originais**. Referências servem só pela fórmula, nunca citadas no vídeo.
 - Sem CTA no meio de shorts. No longo, no máximo um CTA leve depois do primeiro pico de valor e outro no fim.
 - O vídeo termina na última palavra útil: sem outro, sem "é isso, pessoal".
+
+## Pesquisa e valor editorial em cenários “e se”
+
+No `SCRIPT.md` do `principal`, registre antes de aprovar a fala:
+
+- A premissa, os atores e a cadeia causal até a resposta à pergunta inicial.
+- O que muda para quem assiste, qual interesse brasileiro está em jogo e que posição ou alternativa a pessoa pode discutir.
+- A fonte de cada fato, com unidade, período e recorte. Explique os limites da hipótese, incluindo custos, dependência ou substituição quando pertinentes.
+- O beat que entrega a consequência e o significado para o público. Se o efeito for externo, demonstre a ligação com o Brasil ou registre a exceção.
+
+Selecione números por função explicativa. Use perguntas finais ligadas à decisão narrada quando ajudarem. Humor e convite para comentar podem complementar a consequência. Preserve a promessa do título mesmo em séries. No V1, a industrialização apareceu como alternativa nos comentários e pede verificação própria. No V2, a sequência de recordes antes do efeito motivou um teste de resposta mais cedo. No V3 café, a pesquisa separou a estimativa de volume na safra da receita no ano civil e tratou preço, repasse e produção como efeitos condicionais.
+
+Use os experimentos e as marcas de tempo em [Ganchos de Shorts](templates/ganchos.md) para decidir o que testar no segundo beat, na primeira frase, na entrega da resposta e no intervalo entre recompensas. Preserve avisos do verificador como diagnóstico de roteiro, conforme as regras do perfil.
