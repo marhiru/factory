@@ -72,3 +72,16 @@ No `SCRIPT.md` do `principal`, registre antes de aprovar a fala:
 Selecione números por função explicativa. Use perguntas finais ligadas à decisão narrada quando ajudarem. Humor e convite para comentar podem complementar a consequência. Preserve a promessa do título mesmo em séries. No V1, a industrialização apareceu como alternativa nos comentários e pede verificação própria. No V2, a sequência de recordes antes do efeito motivou um teste de resposta mais cedo. No V3 café, a pesquisa separou a estimativa de volume na safra da receita no ano civil e tratou preço, repasse e produção como efeitos condicionais.
 
 Use os experimentos e as marcas de tempo em [Ganchos de Shorts](templates/ganchos.md) para decidir o que testar no segundo beat, na primeira frase, na entrega da resposta e no intervalo entre recompensas. Preserve avisos do verificador como diagnóstico de roteiro, conforme as regras do perfil.
+
+### Ciclo 29/11 (gasolina, café, Itaipu): checagens antes de aprovar
+
+Fonte: [estudo do ciclo 29/11](../../ref/c10-brasil/ciclo-29-11-gasolina-cafe-itaipu.md). Regras D1 e D2 são correção de falha; H2–H6 são hipóteses em teste.
+
+- **Comparação causal (D1):** antes de pôr dois números lado a lado como causa, escreva no `SCRIPT.md` por que a comparação é condição necessária e não só ordem de grandeza. Escolha final binária só quando as duas opções forem alternativas reais. Caso gasolina v1: produção 2025 × refino 2026 e "refinarias ou etanol" foram retirados.
+- **Número de fluxo (D2):** unidade, período e recorte na fala ou no texto em cena ("366 milhões de litros de gasolina A, set/2026, ANP"). Fluxo mensal não vira dependência fixa nem falta automática.
+- **Furo da premissa (H2):** registre o "na verdade…" que um conhecedor apontaria e como o roteiro o resolve. Caso Itaipu: usina binacional, e o comentário mais longo corrigiu a premissa.
+- **Números (H3):** no máximo 2, em escala humana; traduza unidades técnicas (MWh, b/d).
+- **Virada e ressalvas (H4):** uma virada perto de 60 % do vídeo. A ressalva necessária aparece uma vez, curta; o condicional anti-alarmismo continua. Caso café: 5 ressalvas e fecho morno.
+- **Duração (H5):** alvo de 25–32 s; acima de 40 s, registre o motivo.
+- **Fecho (H6):** pergunta de lado que se responde com opinião, ligada à decisão narrada.
+- Registre no `SCRIPT.md` quais hipóteses o vídeo segue e qual é a variável testada. O status oficial de cada hipótese (H1–H8) está em [regras-copy.yaml](regras-copy.yaml) (`premissa-sem-furo`, `max-2-numeros-escala-humana`, `uma-virada-poucas-ressalvas`, `recorte-nos-brasil` e evidências novas em `frame0-com-sujeito`, `duracao-curta`, `fecho-pergunta-2-lados`); só vira regra por lá.

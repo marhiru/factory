@@ -81,3 +81,7 @@ Uma timeline em segundos com clipes `scene | image | video | text | color`, faix
 Em cenários “e se”, confira o quadro inicial em tamanho de celular. Nos mapas, o país e o contexto da hipótese precisam aparecer cedo. Registre os quadros e tempos antes, durante e depois da virada. Troque o destaque junto com a fala que muda quem é afetado. No V1 minério, a virada passa do comprador à perda de receita no Brasil. Use contadores, setas e efeitos para tornar essa relação legível.
 
 Quando o briefing pedir loop, alinhe câmera, destaques e texto do fim à abertura. Compare o primeiro e o último quadro, confira a primeira mudança visual no render e preserve a capa separada quando o briefing assim indicar. No V3 café, a aproximação revisada antecipou a primeira mudança forte para 0,17 s. Use o caso como prova do ajuste daquele render.
+
+### Perfil `mapas-3d`
+
+Checagens de prévia, faixa de botões, geometria, contador e capa: [escopo mapas-3d](escopos/mapas-3d.md) (lido via `vf perfil leitura etapa=animacao`).

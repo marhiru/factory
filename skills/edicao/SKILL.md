@@ -130,3 +130,9 @@ Promoção local não equivale a aprovação final: se faltar reprodução em mo
 No MP4 exato de cada formato, revise com som e em tamanho de celular. Registre os tempos do quadro inicial, da troca de referente, dos dados legíveis e da resposta final. Confirme a sincronia da fala com a imagem e as legendas. Quando o briefing pedir loop, revise o último trecho e a retomada em repetição. No motor de mapas, os fades fixos da música podem abrir um buraco na emenda. O mix separado com transição entre fim e início é uma opção verificada no arquivo local do V3 café. Registre separadamente a conferência no player, quando disponível.
 
 Na publicação, guarde a versão da metadata, a conta, a visibilidade de envio e o horário público confirmado com fuso. Se houver alteração autorizada, registre vídeo, campo, antes e depois, motivo e fonte. Para mudanças externas, registre o intervalo verificável e os campos desconhecidos. Aplique as instruções de aprovação da etapa.
+
+Ciclo 29/11 ([estudo](../../ref/c10-brasil/ciclo-29-11-gasolina-cafe-itaipu.md)):
+- **Capa (D5):** não envie a capa do motor sem conferir; no caso gasolina ela saiu com a legenda cortada. Use o quadro 0 limpo, regerado do MP4 exato, ou um instante fora de legenda ativa.
+- **Revisão com som (D6):** o não listado pode subir com a revisão humana com som pendente, registrada. Antes de **tornar público**, alguém assiste ao MP4 exato no celular com som; sem isso, a entrega fica "não listado, revisão pendente".
+- **Faixa de botões:** se a folha mostrar texto, selo ou pino na faixa direita de 120 px, devolva à Animação; a prevenção está na prévia (D4).
+- **Evidências:** copie `qa.md` para `out/evidencias/<hash>/`; o check da Growth o exige.

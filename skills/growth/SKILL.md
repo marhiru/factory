@@ -107,3 +107,11 @@ Falha = lista de ajustes ao dono da etapa (roteiro, metadata, edição); não pu
 - `canal novo`: roda `nicho` antes da entrevista, e `canal <nome>` depois do kit.
 - `metricas`: o `semana` é o consumidor das conclusões dela; nenhuma coleta própria.
 - Estado: `<pasta do canal>/growth.md` (fora do `factory.yaml`), para não sujar o estado do vídeo.
+
+## Lições do ciclo 29/11 (gasolina, café, Itaipu)
+
+Fonte: [estudo do ciclo](../../ref/c10-brasil/ciclo-29-11-gasolina-cafe-itaipu.md).
+- **Funil de 3 portas:** gancho (continuaram), primeira onda (teste no feed) e segunda onda (expansão). Diagnostique em qual porta o vídeo parou antes de propor causa. Continuaram entre 66 e 68 % não separou o minério dos outros: compare comentários, inscritos e público BR por view.
+- **Snapshot pós-envio (D8):** depois do `vf publish`, leia título, descrição e tags publicados e compare com o preflight e `publicacao_<formato>.json`. Tag fora do preflight é alteração externa: registre e proponha remoção ao dono. Tag sem relação com o vídeo (finanças no minério; "notícias", "diesel" e "investimentos" na gasolina) é risco de spam de metadados.
+- **Licença de voz (D7):** voz fornecida pelo dono com licença comercial não verificada não bloqueia não listado nem público; bloqueia monetização até ser confirmada.
+- **Experimentos:** H1–H9 do estudo entram em `growth.md > experimentos` com métrica e refutação. Sem `growth.md`, registre a pendência no preflight.

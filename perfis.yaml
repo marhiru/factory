@@ -159,10 +159,14 @@ perfis:
     precisa: [bun]
     render_s_por_s: 4.0
     leitura:
-      roteiro: [skills/roteiro/templates/short.md]
+      roteiro: [skills/roteiro/SKILL.md, skills/roteiro/templates/short.md, skills/roteiro/regras-copy.yaml, ref/c10-brasil/ciclo-29-11-gasolina-cafe-itaipu.md]
+      assets: [skills/assets/escopos/mapas-3d.md]
+      animacao: [skills/animacao/escopos/mapas-3d.md]
+      edicao: [skills/growth/SKILL.md]
     travas:
-      roteiro: [aprovacao_lote]
-      edicao: [vf-qa-estrito]
+      roteiro: [roteiro-check, aprovacao_lote]
+      animacao: [previa-qa-mapas, folha-faixa-botoes, geometria-mapas, capa-limpa]
+      edicao: [vf-qa-estrito, capa-limpa, preflight-growth]
 
   cortes:
     descricao: "cortes verticais de live, podcast ou vídeo longo: câmera em cima, jogo embaixo, legenda palavra por palavra (skill cortes)"

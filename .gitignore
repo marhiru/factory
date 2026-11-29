@@ -5,7 +5,9 @@ tools/vf/target/
 !templates/**/*.mp4
 bin/vf-mygo
 
-## 
+## File/Folders generated via tests of tools
+ref/
+analytics/
 proj/
 
 # Python / Node: cache e ambientes locais

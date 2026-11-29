@@ -51,9 +51,9 @@ regras:
   - id: frame0-com-sujeito
     texto: "O frame 0 já mostra o sujeito, a 1ª palavra legendada e movimento."
     status: hipotese
-    evidencia: [brasil]
-    efeito: "contrariada: frame 0 do Brasil era mapa genérico"
-    n: 1
+    evidencia: [brasil, gasolina]
+    efeito: "contrariada: frame 0 do Brasil era mapa genérico; ciclo 29/11: gasolina 48% em continuaram (30 min, n=355) com título sobre mapa parado, sem número nem navio (H1/H8)"
+    n: 2
     experimento: null
     onde_aparece: [templates/short.md checklist, templates/ganchos.md]
     criterio_revisao: "sem experimento previsto; manter como aviso"
@@ -61,9 +61,9 @@ regras:
   - id: um-estimulo-no-1o-segundo
     texto: "Um só ponto de foco no primeiro segundo."
     status: hipotese
-    evidencia: [brasil]
-    efeito: "contrariada: emoji + BRASIL + legenda juntos e 76,4%"
-    n: 1
+    evidencia: [brasil, gasolina]
+    efeito: "contrariada: emoji + BRASIL + legenda juntos e 76,4%; ciclo 29/11: gasolina com título, fala e setas juntos nos 2 primeiros s e 48% (H8); aponta o contrário do Brasil, n pequeno"
+    n: 2
     experimento: null
     onde_aparece: [templates/ganchos.md]
     criterio_revisao: "sem experimento previsto"
@@ -71,9 +71,9 @@ regras:
   - id: duracao-curta
     texto: "Short de 30-40 s sustenta mais tempo assistido (todas as views) que 55-65 s."
     status: hipotese
-    evidencia: [brasil, terra, festa, peste, maria1, maria2]
-    efeito: "Brasil 32 s com 60% contra 28-44% dos de 55-111 s; confundido com tema e canal"
-    n: 6
+    evidencia: [brasil, terra, festa, peste, maria1, maria2, minerio, itaipu, cafe]
+    efeito: "Brasil 32 s com 60% contra 28-44% dos de 55-111 s; confundido com tema e canal; ciclo 29/11: minério 28 s ~58% assistido estimado, Itaipu 27 s ~55%, café 47 s ~44% (H5: alvo 25-32 s)"
+    n: 9
     experimento: E3
     onde_aparece: [roteiro-check-short aviso "fora do alvo 45-65 s" (contradiz esta hipótese; revisar após E3)]
     criterio_revisao: "E3 com tema pareado"
@@ -91,9 +91,9 @@ regras:
   - id: stake-nacional-numero-recorde
     texto: "Tema de identidade/orgulho nacional com número recorde aumenta hook rate e expansão no principal."
     status: hipotese
-    evidencia: [brasil]
-    efeito: "único vídeo que expandiu"
-    n: 1
+    evidencia: [brasil, minerio, itaipu]
+    efeito: "único vídeo que expandiu; ciclo 29/11: minério expandiu com 94% de público BR; Itaipu (tema binacional) 45,9% BR e sem 2ª onda (H1/H7)"
+    n: 3
     experimento: E6
     onde_aparece: [skills/canal/templates/pauta.md (critério a testar, C5)]
     criterio_revisao: "E6"
@@ -111,9 +111,9 @@ regras:
   - id: fecho-pergunta-2-lados
     texto: "Fecho com pergunta de dois lados, falada e escrita por ≥ 2 s, gera mais comentários que 'comenta aí' curto."
     status: hipotese
-    evidencia: [brasil, festa]
-    efeito: "Brasil 0,08% de comentários com CTA de 0,5 s; Festa 0,82% sem pedido explícito; queda de -18 pts aos 28-31 s no Brasil coincide com o fecho"
-    n: 2
+    evidencia: [brasil, festa, minerio, cafe]
+    efeito: "Brasil 0,08% de comentários com CTA de 0,5 s; Festa 0,82% sem pedido explícito; queda de -18 pts aos 28-31 s no Brasil coincide com o fecho; ciclo 29/11: minério 2,2 comentários/mil com pergunta que divide; café 0,6 com fecho morno (H6)"
+    n: 4
     experimento: E8
     onde_aparece: [templates/short.md checklist, roteiro-check-short avisos de fecho, kit mapas-3d]
     criterio_revisao: "E8; até lá o fecho fica constante nos lotes"
@@ -201,3 +201,43 @@ regras:
     onde_aparece: [templates/oficio-profissional.md §7, copy.arco]
     criterio_revisao: "≥ 20 vídeos por arco; métrica: retenção entre 60% e 100% da duração"
 
+  # --- Ciclo 29/11/2026 (gasolina, café, Itaipu × minério). Fonte: ref/c10-brasil/ciclo-29-11-gasolina-cafe-itaipu.md ---
+  - id: premissa-sem-furo
+    texto: "Antes de roteirizar, registrar o 'na verdade…' que um conhecedor apontaria e como o roteiro o resolve."
+    status: hipotese
+    evidencia: [itaipu]
+    efeito: "Itaipu: comentário mais longo corrigiu a premissa (usina binacional); 0,9 comentário/mil e 1 inscrito em 3,3 mil views"
+    n: 1
+    experimento: H2
+    onde_aparece: [SKILL.md 'Ciclo 29/11', SCRIPT.md]
+    criterio_revisao: "próximos 6 Shorts: contar comentários de correção factual por mil views"
+
+  - id: max-2-numeros-escala-humana
+    texto: "No máximo 2 números, em escala humana (proporção, dias, 'a cada 3'); unidade técnica só traduzida."
+    status: hipotese
+    evidencia: [minerio, itaipu]
+    efeito: "minério com 1 número em proporção expandiu; Itaipu empilhou MWh, dias e milhões e ficou plano no meio"
+    n: 2
+    experimento: H3
+    onde_aparece: [SKILL.md 'Ciclo 29/11']
+    criterio_revisao: "comparar % assistido em idade igual quando a curva sair (≥ 6 vídeos)"
+
+  - id: uma-virada-poucas-ressalvas
+    texto: "Uma virada perto de 60% do vídeo; a ressalva necessária aparece uma vez e curta (o condicional anti-alarmismo continua obrigatório)."
+    status: hipotese
+    evidencia: [minerio, cafe]
+    efeito: "minério com virada única; café com 5 ressalvas e fecho morno, sem 2ª onda"
+    n: 2
+    experimento: H4
+    onde_aparece: [SKILL.md 'Ciclo 29/11']
+    criterio_revisao: "curva de retenção entre 50% e 100% da duração, ≥ 6 vídeos"
+
+  - id: recorte-nos-brasil
+    texto: "Tema com o Brasil como protagonista ou peça de que o mundo precisa; tema binacional ou estrangeiro exige ponte explícita com o público BR."
+    status: hipotese
+    evidencia: [minerio, itaipu]
+    efeito: "minério 94% de views do Brasil e 2ª onda; Itaipu 45,9% e sem 2ª onda"
+    n: 2
+    experimento: H7
+    onde_aparece: [canal/SKILL.md 'Ciclo 29/11', SKILL.md 'Ciclo 29/11']
+    criterio_revisao: "meta > 85% de views do Brasil nos próximos 4 Shorts"

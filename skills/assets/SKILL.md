@@ -181,3 +181,5 @@ Como provar:
 ## Imagem e voz em cenários “e se”
 
 Prepare o sujeito e a premissa para leitura no primeiro quadro em tamanho de celular. Em mapas, separe os recursos que identificam os atores e mostram a consequência quando muda quem é afetado. Ouça no áudio real o gancho, números, nomes e virada. Meça duração e palavras por minuto após sincronizar. Preserve voz e estilo quando o teste for sobre outra variável. Use ritmo e duração observados como referência para testes. O V1 minério teve 85 palavras em 27,17 s, ou 187,7 palavras/min pela medição de produção. A análise visual estimou cerca de 182. Brasil/comida teve 79 palavras em 32 s, ou cerca de 148 palavras/min pela conta sobre o export inteiro. Para comparar com os 167 registrados na pesquisa, identifique o trecho de fala usado no denominador.
+
+Ciclo 29/11 ([estudo](../../ref/c10-brasil/ciclo-29-11-gasolina-cafe-itaipu.md)): voz enviada pelo dono (ElevenLabs) entra no inventário com plano e licença comercial como `pendente`, sem bloquear envio (D7). Meça as palavras/min do áudio real: a gasolina ficou em ~200 ppm contra a meta de 155. Avise a Edição para conferir a inteligibilidade dos números.
