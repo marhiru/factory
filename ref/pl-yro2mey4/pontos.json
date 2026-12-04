@@ -1,0 +1,96 @@
+{
+  "transicoes": {
+    "total": 9,
+    "suaves": 6,
+    "secas": 3,
+    "dissolve_frames_mediana": 7.0,
+    "dissolve_s_mediana": 0.233
+  },
+  "vida": {
+    "parados_pct": 0.26,
+    "mediana": 0.094
+  },
+  "luz": {
+    "quentes": 7,
+    "frios": 1,
+    "luma_min": 0.149,
+    "luma_max": 0.46,
+    "arco": "qqq·QFQ·qq",
+    "planos": [
+      {
+        "id": 1,
+        "t": 0.0,
+        "dur": 3.87,
+        "temp": 27,
+        "luma": 0.245
+      },
+      {
+        "id": 2,
+        "t": 3.87,
+        "dur": 6.8,
+        "temp": 26,
+        "luma": 0.24
+      },
+      {
+        "id": 3,
+        "t": 10.67,
+        "dur": 1.7,
+        "temp": 22,
+        "luma": 0.21
+      },
+      {
+        "id": 4,
+        "t": 12.37,
+        "dur": 8.3,
+        "temp": 4,
+        "luma": 0.23
+      },
+      {
+        "id": 5,
+        "t": 20.67,
+        "dur": 3.27,
+        "temp": 52,
+        "luma": 0.199
+      },
+      {
+        "id": 6,
+        "t": 23.93,
+        "dur": 4.73,
+        "temp": -58,
+        "luma": 0.309
+      },
+      {
+        "id": 7,
+        "t": 28.67,
+        "dur": 2.83,
+        "temp": 99,
+        "luma": 0.46
+      },
+      {
+        "id": 8,
+        "t": 31.5,
+        "dur": 3.17,
+        "temp": 8,
+        "luma": 0.149
+      },
+      {
+        "id": 9,
+        "t": 34.67,
+        "dur": 1.73,
+        "temp": 39,
+        "luma": 0.219
+      },
+      {
+        "id": 10,
+        "t": 36.4,
+        "dur": 2.67,
+        "temp": 21,
+        "luma": 0.238
+      }
+    ]
+  },
+  "legenda_faixa": [
+    0.69,
+    0.72
+  ]
+}

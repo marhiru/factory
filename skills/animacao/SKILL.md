@@ -1,76 +1,46 @@
 ---
 name: animacao
-description: "Etapa de ANIMAÇÃO da fábrica de vídeo (inclui o motor ESTÁTICO do vídeo longo com tema: zoom leve, cards e acabamento no HyperFrames): animação cutout 2D de verdade (personagens e props como sprites PNG com expressões, piscada, ciclos de caminhada/marcha/aceno, entradas, saídas e ações amarradas às palavras, sobre cenários/plates com câmera e parallax), exportação de sprites de qualquer código Canvas2D, clipes `scene` no data/edl.json renderizados pelo mygo (GPU) ou Remotion, mais motion graphics, clipes de vídeo IA e ponte para 3D (cartoon-3d-short) e mapas 3D. Inclui a trava edl-check: Ken Burns e cartelas NÃO contam como animação. Use na etapa de animação de um projeto video-factory ou para animar personagens/cenas de um vídeo."
+description: "Animação da fábrica: cutout 2D com sprites e plates no mygo/Remotion, desenho e atuação cartoon Canvas2D, personagens 2D iluminados em mundo 3D com three.js (template incluído), câmera, ink, DOF e pós; também motion graphics, vídeo IA, mapas 3D e motor estático para yt-long. Use para animar personagens/cenas ou preparar cenas e EDL de um projeto video-factory. Inclui edl-check e checagem visual; Ken Burns não conta como animação no perfil animado."
 ---
 
 # Animação (etapa 3 da fábrica)
+
+## Antes de qualquer passo: leituras e travas do perfil
+`$VF perfil leitura etapa=animacao` (o mesmo que `factory.yaml > leitura.animacao`): leia **todos** os arquivos listados antes de
+começar. Não são opcionais e não dependem de o usuário pedir: o perfil (`cartoon-3d` por padrão em short, `estatico` em
+long) já decidiu. A etapa só vira `feito` com as travas de `$VF perfil travas etapa=animacao` satisfeitas. Sem projeto
+(fora de uma pasta com `factory.yaml`), use `$VF perfil leitura etapa=animacao perfil=<perfil do canal ou padrão>`.
+
+
+Ferramental JS/TS: siga [Bun e tsgo/tsrs](../factory/escopos/ferramental.md#ferramental-javascript-e-typescript) ao executar ou alterar scripts e templates.
 
 Entrada: `roteiro/beats.json` com tempos (`vf align`), `data/words.json`, `assets/style-bible.md`. Saída: `data/edl.json` com **cenas animadas**, aprovado pelo `edl-check`, e stills de checagem conferidos.
 
 `VF=${CLAUDE_PLUGIN_ROOT}/bin/vf` · `VFM=${CLAUDE_PLUGIN_ROOT}/bin/vf-mygo` · `B2E=${CLAUDE_PLUGIN_ROOT}/skills/animacao/scripts/beats2edl.mjs` · `CHK=${CLAUDE_PLUGIN_ROOT}/skills/animacao/scripts/edl-check.mjs`
 
+## Escopos desta skill (carregue só o que o perfil ativo manda)
+
+O núcleo acima vale para todo perfil. O resto fica em `escopos/` e só entra quando o perfil (ou o passo) precisa; `$VF perfil leitura etapa=<etapa>` lista exatamente o que ler.
+
+| Escopo (`escopos/<nome>.md`) | Quando |
+|---|---|
+| [cartoon](escopos/cartoon.md) | perfis `cartoon-3d` e `cartoon-2d` |
+| [cartoon-2d](escopos/cartoon-2d.md) | perfil `cartoon-2d` (cutout mygo) |
+| [cartoon-3d](escopos/cartoon-3d.md) | perfil `cartoon-3d` (mundo 3D three.js) |
+| [estatico](escopos/estatico.md) | perfil `estatico` (yt-long com imagens) |
+| [fotos](escopos/fotos.md) | perfil `fotos` |
+| [ia-video](escopos/ia-video.md) | perfil `ia-video` |
+| [motion](escopos/motion.md) | perfil `motion` |
+
 ## Regra número 1: animar é obrigatório
 Stills com zoom e pan (Ken Burns) e cartelas de texto **não são animação**. Num vídeo animado, alguém ou algo **faz** alguma coisa em cada plano: entra, anda, marcha, acena, muda de expressão na palavra certa, um prop cai, um balão aparece.
 
 - Ken Burns é só respiro: no máximo 30% do tempo, e nunca mais de 6 s seguidos.
-- **Trava:** `node $CHK data/edl.json` precisa sair com código 0 (pelo menos 70% do tempo com animação real, e nenhum trecho sem animação acima de 6 s) antes de marcar `etapas.animacao: feito`. Se reprovar, a etapa continua `em_andamento`, sem exceção.
+- **Trava:** `bun $CHK data/edl.json` precisa sair com código 0 (pelo menos 70% do tempo com animação real, e nenhum trecho sem animação acima de 6 s) antes de marcar `etapas.animacao: feito`. Se reprovar, a etapa continua `em_andamento`, sem exceção.
 - Erro registrado: num projeto anterior (short de história), a fábrica entregou só stills com Ken Burns e marcou `animacao: feito`. Foi por isso que essa trava foi criada.
 
 ## Contrato: `data/edl.json`
 Uma timeline em segundos com clipes `scene | image | video | text | color`, faixas de áudio e legendas. A especificação completa, incluindo `scene` e o `sprite.json`, está em `templates/edl.schema.md`. Quem renderiza é o `renderer` do `factory.yaml`.
-
-## Pipeline cutout 2D (padrão dos motores `cutout-2d` e `remotion-2d`)
-1. **Elenco (sprites).** Cada personagem e prop vira um *pack* em `public/sprites/<nome>/`: PNGs com transparência e um `sprite.json`. Os estados são as expressões (cada uma com o frame de piscada) e os ciclos (marcha, passeio, aceno, dança e efeitos de 8 frames).
-   - Se o projeto desenha personagens em código (Canvas2D), use o exportador `templates/sprites/`. Registre os desenhos em `sprites/registry.ts` (tipo `Pack` de `types.ts`) e rode:
-     `REMOTION_BROWSER=<chrome-headless-shell> node sprites/export-sprites.mjs sprites/index.ts public/sprites`
-     Referência de tempo: 371 PNGs em ~4 min.
-   - Se os personagens vêm de imagem (ilustração, IA, banco), recorte em PNG com alpha, um arquivo por expressão e por frame de ciclo, e escreva o `sprite.json` à mão.
-   - O mínimo por personagem principal: 3 expressões com piscada e 1 ciclo. Coadjuvante: neutro, reação e um ciclo de comemoração.
-2. **Cenários (plates).** Um fundo por plano, **sem personagens**, em `public/img/plates/`.
-   - Se existe um mundo 3D (Remotion + three.js), renderize o mesmo quadro sem o elenco: um interruptor `nocast` no `stage()` e um still por plano (~1,8 s cada, ver `templates/remotion-three.md`).
-   - Se não existe, use ilustração, foto CC0 ou uma pintura gerada, no formato vertical ou horizontal certo.
-3. **Cenas.** Um clipe `scene` por plano: plate, `camera` (push ou pan, com parallax pela `depth`) e `actors`.
-   - Para cada ator: posição (`x`, `y` = ponto dos pés, em fração do quadro), altura `h`, `state` inicial, `keys` (movimento e troca de estado), `enter`/`exit` (`pop`, `slide-left/right`, `drop`, `rise`, `fade`), `idle` (`breathe`, `bob`, `sway`, `float`, `jitter`), `shadow` e `clip_y` (atrás de mesa ou muro).
-   - **Toda ação cai numa palavra:** `at_word: N` (o motor adianta 2 frames) ou o tempo calculado de `data/words.json`.
-   - Escreva as cenas como script com a biblioteca `vfscene.py` (o `novo.sh` copia para `roteiro/`, com o exemplo em `roteiro/cenas.py`: `init()`, `w(i)`, `find("palavra")`, `scene()`, `A()`, `fx()`, `st()`, `push()`, `pan()`, `save()`), não como JSON à mão: refazer depois de mudar a voz vira um comando.
-   - O `beats2edl.mjs` gera só um **animatic** de stills, útil para cronometrar. Ele não substitui as cenas.
-4. **Trava:** `node $CHK data/edl.json` precisa sair com código 0.
-5. **Checagem visual** (abaixo) e render.
-
-### Reaproveitar um projeto 3D ou animado que já existe
-Quando já existe um vídeo (Remotion + three.js, por exemplo) e a ideia é refazer ou derivar em cutout 2D:
-1. **Planos do original:** `$VF frames <video_original.mp4> -o ref/orig` gera `shots.json` com os cortes. Uma cena por plano mantém o ritmo que já funcionava.
-2. **Plates sem elenco:** adicione uma inputProp (`nocast`) que esconde o elenco no `stage()`/world do projeto e rode `templates/plates/plates.mjs --composition <Id> --frames <frame:nome,...> --scale 1.3333` (~1,8 s por plate).
-3. **Sprites dos mesmos desenhos:** importe as funções de desenho do projeto no `sprites/registry.ts` e use os construtores de `templates/sprites/packs.ts` (`front`, `side`, `fx`, `marchFrames`, `strollFrames`, `cheerFrames`, `danceFrames`).
-4. **Cenas:** `roteiro/cenas.py` com `vfscene.py`, posicionando os atores onde estavam no original (stills de `ref/orig` lado a lado com `-still`).
-
-Lições do primeiro projeto feito assim (short de 110 s, 33 cenas):
-- O QA pegou duas cenas sem vida (personagem sozinho sobre fundo desfocado, cenário escuro). Fundo liso ou desfocado pede mais câmera e uma ação a mais.
-- Um personagem sozinho num plano > 3 s precisa de pelo menos 2 ações (troca de expressão + gesto ou deslocamento).
-- Gerar a cena num script (`vfscene.py`) permitiu reajustar 33 cenas em segundos quando os tempos da voz mudaram.
-
-### FX de exagero (o que faz o short "explodir")
-Catálogo com receitas em `skills/analise/referencias/rickclips.md`, estudado num short de 6,5M views com o mesmo estilo de bonecos 2D em mundo 3D:
-- **Um FX de exagero por ato:**
-  - impacto com *hold* no ar: `rot` sobe em 0,15 s, segura ~0,8 s e cai;
-  - fúria/hipérbole no clímax: olhos vermelhos, chão rachando, onda de choque com flash;
-  - **mudança de clima** na explicação: noite, chuva, POV.
-- **Transição de assinatura** na passagem história → explicação: zoom-through no olho (clipe de 0,3 s com câmera `scale` 1,2 → 6 no olho) ou whip.
-- **Props-piada que contam a história:** placa-contador que vira de 7 para 0 na batida, letreiro com lâmpadas piscando (ciclo de 2 frames).
-- **Termo do fenômeno dentro do mundo:** placa de rodovia ou letreiro, e não cartela.
-- **Plano longo só com câmera trabalhando:** vários enquadramentos do mesmo cenário costurados por dissolves de 0,08 s.
-
-### Direção de animação (o que faz parecer vivo)
-- Personagem parado sempre respira (`idle: breathe`) e pisca sozinho (automático, 0,5-2,3 s). Na troca de expressão o motor fecha os olhos para esconder o corte.
-- **Reação antes da fala:** a expressão muda 0-3 frames antes da palavra (o `at_word` já faz isso).
-- Quem fala do lugar onde está: grupo reagindo em cascata, com 0,06-0,25 s entre cada um.
-- Prop entra com física: `drop` com quique, `pop` com mola. Impacto ganha um efeito de 0,3 s (burst).
-- Andar ou marchar = estado em ciclo + `keys` movendo `x`/`y`. Aproximar da câmera = `y` e `scale` crescendo juntos.
-- Balões de pensamento e boato entram em `pop` na palavra e flutuam (`idle: float`).
-- A câmera nunca para: push de 4-15% por plano, ou pan com `scale ≥ 1 + 2|x|`. Plano longo (> 5 s) ou fundo liso pede mais câmera e mais ação.
-
-## Motor `estatico` (yt-long com tema)
-Exceção à regra 1, só para vídeo longo: imagens curadas + `roteiro/cenas.py` (cópia de `templates/cenas/estatico.py`) → `data/edl.json` com `perfil: estatico` → `edl-check` no perfil estático → HyperFrames. Regras, cards e técnicas de edição em `templates/estatico.md`.
 
 ## Renderer: `mygo`, `hyperframes` ou `remotion`
 | | `mygo` (`bin/vf-mygo`) | `hyperframes` (`scripts/edl2hf.mjs`) | `remotion` (template `remotion-2d/`) |
@@ -85,21 +55,33 @@ Exceção à regra 1, só para vídeo longo: imagens curadas + `roteiro/cenas.py
 - A matemática de animação é a mesma nos três (`tools/vf-mygo/scene.go` = `src/lib/anim.ts`). Tipo de clipe novo precisa ser implementado nos dois, ou o projeto fica só no Remotion.
 
 ## Outros motores
-- **`ia-video`:** gere `data/shots.yaml` com `templates/ia-video.md`, produza os clipes (image-to-video a partir do plate e do elenco, para manter consistência) e use clipes `video`. Clipe com defeito (mãos, texto, morph) é cortado, nunca entregue. Clipes de IA contam como animação no `edl-check`.
-- **`remotion-three`:** delegue à skill **`cartoon-3d-short`**. O `beats.json` com tempos substitui a cronometragem manual.
 - **`mapas-3d`:** delegue à skill **`mapas-3d-videos-virais`**.
-- **Motion graphics** (gráfico, mapa 2D, diagrama): componente em `src/components/` + tipo de clipe novo. Cartela parada não conta como animação, o elemento precisa se construir ou se mover.
-- **`kenburns`:** só para trechos de respiro dentro de um vídeo animado, ou quando o usuário pedir explicitamente um vídeo de fotos (documentário de arquivo). Nesse caso, registre o pedido em `factory.yaml > notas` e rode o `edl-check` com `--min 0`.
+- Cada motor tem o seu escopo em `escopos/` (carregado só pelo perfil dele): `remotion-three` → `cartoon-3d`, `ia-video`, `motion`, `kenburns` → `fotos`.
 
 ## Checagem visual (sempre, antes da edição)
 1. Um still por cena, no momento da ação principal (`$VFM ... -still N`, ~3 s por still com sprites), juntado numa folha. Confira posição dos pés no chão do plate, escala coerente com a perspectiva, quem fica atrás de quê (`clip_y`), legibilidade no celular e safe zone.
 2. Render completo com o mygo e `$VF qa`. A folha densa (`out/qa_*/sheets`) mostra a animação quadro a quadro: confirme que as ações acontecem nas palavras certas.
 3. Congelamento no QA = cena sem vida suficiente. Aumente a câmera ou dê uma ação a alguém, não esconda o aviso.
-4. Só então marque `etapas.animacao: feito`, com o resultado do `edl-check` em `notas`.
+4. **Contatos e física em todos os quadros (perfis com mundo 3D):** `bun <skill>/scripts/contatos-check.mjs src/<entry>.ts <Composicao> <rotulo>` precisa sair com código 0 (nenhum corpo dentro de mesa/balcão/pilha, nenhum ator atravessando outro, pé sem afundar > 5 cm). Depois, previews curtos de cada ação com contato (mesa, prop na mão, porta/portão, caminhada que para) lidos em sequência densa, antes/depois. **Still isolado não aprova física nem contato.** Regras e teste representativo: escopo `cartoon-3d`, «Contato, física e roupas».
+4b. **Trilha, giro e rosto (perfis com mundo 3D; trava `trilha-atuacao`):** `bun <skill>/scripts/trilha-check.mjs src/<entry>.ts <Composicao> <rotulo> [--rosto-dispensa "motivo"]` precisa sair com código 0: sem `VIRA_SECO` (troca de vista sem giro = o "180° ao parar"), sem `SALTO`/`SURGE`/`SOME`, e com **close de rosto** (≥ 35 % da largura nos 6 primeiros segundos e ≥ 45 % em algum ponto; short de objeto-herói dispensa com motivo). Detalhes e causas medidas: `escopos/cartoon-3d.md#atuação-v2-...`.
+5. **Câmera medida (perfis com trava `camera-medida`):** antes do render final, prévia completa ampliada a 1080 passa `camera.py --confere` (código 0); se reprovar, `scripts/camera-picos.py` diz qual plano e qual transição causam cada número (escopo `cartoon-3d`, §6). Erro registrado (a4, caso 16): o r7 foi renderizado em 1080 sem medir a câmera e reprovou depois, por holds parados, whips de 6 f e um salto de crane em 4 f.
+6. **Preflight (perfis com trava `preflight`):** nenhum render final sem `$VF preflight previa=<prévia integral> dir=<projeto> [edl=data/<parte>/edl.json] [aprovado=<camera.json da última versão aprovada>] [legendado=<prévia legendada>]` com código 0. Ele roda `camera-limpo` (e `camera-legendado`), `edl-check`, `contatos` e `trilha` (comandos do projeto em `factory.yaml > preflight: {contatos: "...", trilha: "..."}`), grava `out/preflight/<rotulo>/preflight.json` com comandos, limites e hashes da prévia e do código. Checagem sem comando fica `pendente` e reprova; exceção só com `pular=nome:motivo`. **Caso 42:** se a câmera reprovar com `aprovado=`, o preflight roda `camera-vs-ator.py`; veredito ATOR = o fundo não mudou, só a atuação: corrija a velocidade/parada do ator na trilha, não a câmera, e não afrouxe limites.
+6. Só então marque `etapas.animacao: feito`, com o resultado do `edl-check`, do `contatos-check` e do `camera.py --confere` em `notas`.
+- Erro registrado (a4, revisão r6): aprovei a p1 por stills e folhas de 2 q/s; a dama ficava no plano da borda da mesa (z igual ao tampo: o card cortava a toalha e "picotava") e a Maria 10 cm atrás dela, por 175 quadros. Nenhum still escolhido mostrava o defeito com clareza. Por isso a checagem 4 roda em todos os quadros.
 
 ## Regras de movimento (padrão da fábrica)
 - Nenhum hold estático de 12 frames ou mais (o `vf qa` acusa).
-- Corte seco é o padrão. Fade (0,25-0,3 s) só em mudança de tempo ou lugar. Flash branco só logo depois do gancho.
+- Cutout/mygo: corte seco é o padrão; fade (0,25-0,3 s) só em mudança de tempo ou lugar; flash branco só logo depois do gancho. **No perfil `cartoon-3d`** vale a gramática medida do escopo `cartoon-3d` («Câmera 3D, transições…»: ≥ 75-80 % das transições suaves (whip, vapor→creme, oclusor, dissolve 4-8 f com a câmera andando), corte seco ≤ 20-25 %.
 - O visual reage 0-3 frames **antes** da palavra.
 - Plano médio nos shorts: 1,5-3 s. No longo: 3-6 s, até 8 s com movimento forte.
 - Texto na tela: no máximo 5 palavras, por no mínimo 1 s, e dentro da safe zone.
+
+## Gancho e consequência no quadro
+
+Em cenários “e se”, confira o quadro inicial em tamanho de celular. Nos mapas, o país e o contexto da hipótese precisam aparecer cedo. Registre os quadros e tempos antes, durante e depois da virada. Troque o destaque junto com a fala que muda quem é afetado. No V1 minério, a virada passa do comprador à perda de receita no Brasil. Use contadores, setas e efeitos para tornar essa relação legível.
+
+Quando o briefing pedir loop, alinhe câmera, destaques e texto do fim à abertura. Compare o primeiro e o último quadro, confira a primeira mudança visual no render e preserve a capa separada quando o briefing assim indicar. No V3 café, a aproximação revisada antecipou a primeira mudança forte para 0,17 s. Use o caso como prova do ajuste daquele render.
+
+### Perfil `mapas-3d`
+
+Checagens de prévia, faixa de botões, geometria, contador e capa: [escopo mapas-3d](escopos/mapas-3d.md) (lido via `vf perfil leitura etapa=animacao`).

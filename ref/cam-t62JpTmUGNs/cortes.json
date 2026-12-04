@@ -1,0 +1,66 @@
+{
+  "fps": 30.0,
+  "cortes": [
+    {
+      "frame": 471,
+      "t": 15.7,
+      "tipo": "dissolve 470-473"
+    },
+    {
+      "frame": 482,
+      "t": 16.066666,
+      "tipo": "dissolve 481-484"
+    },
+    {
+      "frame": 604,
+      "t": 20.133333,
+      "tipo": "dissolve 602-606"
+    },
+    {
+      "frame": 616,
+      "t": 20.533333,
+      "tipo": "dissolve 614-619"
+    },
+    {
+      "frame": 729,
+      "t": 24.3,
+      "tipo": "dissolve 727-731"
+    },
+    {
+      "frame": 740,
+      "t": 24.666666,
+      "tipo": "dissolve 738-742"
+    },
+    {
+      "frame": 851,
+      "t": 28.366666,
+      "tipo": "dissolve 850-853"
+    },
+    {
+      "frame": 863,
+      "t": 28.766666,
+      "tipo": "dissolve 861-865"
+    },
+    {
+      "frame": 1058,
+      "t": 35.266666,
+      "tipo": "dissolve 1056-1060"
+    },
+    {
+      "frame": 1069,
+      "t": 35.633333,
+      "tipo": "dissolve 1067-1072"
+    },
+    {
+      "frame": 1240,
+      "t": 41.333333,
+      "tipo": "seco"
+    },
+    {
+      "frame": 1343,
+      "t": 44.766666,
+      "tipo": "seco"
+    }
+  ],
+  "candidatos": []
+}

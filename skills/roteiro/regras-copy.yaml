@@ -1,0 +1,243 @@
+# Registro de regras de copy (Plano Mestre v4, item C4). Fonte única do status de cada regra de gancho, beat 2, ritmo e fecho.
+#
+# status:
+#   hipotese   — padrão observado em n pequeno; vira AVISO ou "teste", nunca bloqueio.
+#   candidata  — efeito na direção certa num experimento, abaixo do limiar ou sem replicação.
+#   regra      — passou na regra de decisão do plano v4 §7: (i) efeito > mínimo detectável do desenho, (ii) mesmo sentido nos
+#                dois canais ou em dois lotes seguidos, (iii) ≥ 20 vídeos por braço (≥ 93 para taxa de expansão), (iv) métrica de
+#                guarda sem piora.
+#   descartada — efeito invertido em dois lotes.
+# As skills (templates/ganchos.md, templates/short.md, scripts/roteiro-check-short.mjs) só tratam como regra o que está
+# `regra` aqui. Revisão a cada 20 vídeos publicados, com os dados de factory_resultados.
+# Estrutura mínima (gancho primeiro, payoff, fecho, 30-75 s, sem saudação) não é copy: continua como ERRO no check.
+#
+# evidencia: ids dos vídeos (brasil xTA8sc7RC4Y, terra rGHJYQ4cTNs, peste hG2MVBZ6wmE, festa wuXBs0A6-14,
+#            maria1 zeKjtq4HPSA, maria2 -Tenub7AVbo). Números de ref/estudo-shorts-proprios-2026-11.md (26/11/2026).
+
+atualizado: 2026-11-26
+proxima_revisao: "após 20 vídeos publicados com bloco copy"
+
+regras:
+  - id: beat2-sobe-aposta
+    texto: "O beat 2 (3-8 s) sobe a aposta (nova imagem + nova consequência), em vez de descrever o cenário."
+    status: hipotese
+    evidencia: [terra, peste, festa, brasil]
+    efeito: "maior queda da curva cai na costura gancho→contexto em 4 de 4 vídeos com curva (-9 a -27 pts); o Brasil expandiu mesmo assim"
+    n: 4
+    experimento: E1
+    onde_aparece: [templates/short.md beat 2, templates/ganchos.md, roteiro-check-short aviso "beat 2 abre descrevendo"]
+    criterio_revisao: "E1 com ≥ 20 vídeos por braço; métrica primária: queda máxima em 2-11 s"
+
+  - id: abertura-pergunta-hipotetica-nossa
+    texto: "Abrir com pergunta hipotética de algo próximo ('E se o Brasil…') rende mais hook rate que data-e-cena."
+    status: hipotese
+    evidencia: [brasil, peste]
+    efeito: "Brasil 77,2% × Peste 50,7% de hook rate; temas e canais diferentes"
+    n: 2
+    experimento: E2
+    onde_aparece: [templates/ganchos.md, roteiro-check-short aviso "abre com data e cena"]
+    criterio_revisao: "E2, 3 braços × ≥ 20"
+
+  - id: aposta-na-1a-frase
+    texto: "A primeira frase carrega o número ou a consequência mais forte."
+    status: hipotese
+    evidencia: [brasil]
+    efeito: "contrariada: o Brasil abriu sem número e chegou a 77,2%"
+    n: 1
+    experimento: E2
+    onde_aparece: [templates/short.md checklist, roteiro-check-short aviso "1ª frase sem número"]
+    criterio_revisao: "E2"
+
+  - id: frame0-com-sujeito
+    texto: "O frame 0 já mostra o sujeito, a 1ª palavra legendada e movimento."
+    status: hipotese
+    evidencia: [brasil, gasolina]
+    efeito: "contrariada: frame 0 do Brasil era mapa genérico; ciclo 29/11: gasolina 48% em continuaram (30 min, n=355) com título sobre mapa parado, sem número nem navio (H1/H8)"
+    n: 2
+    experimento: null
+    onde_aparece: [templates/short.md checklist, templates/ganchos.md]
+    criterio_revisao: "sem experimento previsto; manter como aviso"
+
+  - id: um-estimulo-no-1o-segundo
+    texto: "Um só ponto de foco no primeiro segundo."
+    status: hipotese
+    evidencia: [brasil, gasolina]
+    efeito: "contrariada: emoji + BRASIL + legenda juntos e 76,4%; ciclo 29/11: gasolina com título, fala e setas juntos nos 2 primeiros s e 48% (H8); aponta o contrário do Brasil, n pequeno"
+    n: 2
+    experimento: null
+    onde_aparece: [templates/ganchos.md]
+    criterio_revisao: "sem experimento previsto"
+
+  - id: duracao-curta
+    texto: "Short de 30-40 s sustenta mais tempo assistido (todas as views) que 55-65 s."
+    status: hipotese
+    evidencia: [brasil, terra, festa, peste, maria1, maria2, minerio, itaipu, cafe]
+    efeito: "Brasil 32 s com 60% contra 28-44% dos de 55-111 s; confundido com tema e canal; ciclo 29/11: minério 28 s ~58% assistido estimado, Itaipu 27 s ~55%, café 47 s ~44% (H5: alvo 25-32 s)"
+    n: 9
+    experimento: E3
+    onde_aparece: [roteiro-check-short aviso "fora do alvo 45-65 s" (contradiz esta hipótese; revisar após E3)]
+    criterio_revisao: "E3 com tema pareado"
+
+  - id: ritmo-recompensa-curto
+    texto: "Um dado novo a cada ≤ 5 s eleva o tempo assistido."
+    status: hipotese
+    evidencia: [brasil, terra]
+    efeito: "Brasil ~4 s entre números; Terra 55 s antes da virada (16% até o fim)"
+    n: 2
+    experimento: E5
+    onde_aparece: [roteiro-check-short COPY ritmo_recompensa_s]
+    criterio_revisao: "E5"
+
+  - id: stake-nacional-numero-recorde
+    texto: "Tema de identidade/orgulho nacional com número recorde aumenta hook rate e expansão no principal."
+    status: hipotese
+    evidencia: [brasil, minerio, itaipu]
+    efeito: "único vídeo que expandiu; ciclo 29/11: minério expandiu com 94% de público BR; Itaipu (tema binacional) 45,9% BR e sem 2ª onda (H1/H7)"
+    n: 3
+    experimento: E6
+    onde_aparece: [skills/canal/templates/pauta.md (critério a testar, C5)]
+    criterio_revisao: "E6"
+
+  - id: resposta-entregue
+    texto: "Entregar a resposta prometida no título/gancho, sem cliffhanger de parte 2."
+    status: hipotese
+    evidencia: [maria1, maria2]
+    efeito: "Maria 2 (1.200) < Maria 1 (1.700); Maria 2 não respondeu a pergunta do título"
+    n: 1
+    experimento: E4
+    onde_aparece: [copy.promessa_titulo_entregue, checklist do revisor (C6)]
+    criterio_revisao: "E4 com ≥ 10 séries"
+
+  - id: fecho-pergunta-2-lados
+    texto: "Fecho com pergunta de dois lados, falada e escrita por ≥ 2 s, gera mais comentários que 'comenta aí' curto."
+    status: hipotese
+    evidencia: [brasil, festa, minerio, cafe]
+    efeito: "Brasil 0,08% de comentários com CTA de 0,5 s; Festa 0,82% sem pedido explícito; queda de -18 pts aos 28-31 s no Brasil coincide com o fecho; ciclo 29/11: minério 2,2 comentários/mil com pergunta que divide; café 0,6 com fecho morno (H6)"
+    n: 4
+    experimento: E8
+    onde_aparece: [templates/short.md checklist, roteiro-check-short avisos de fecho, kit mapas-3d]
+    criterio_revisao: "E8; até lá o fecho fica constante nos lotes"
+
+  - id: gatilho-de-compartilhamento
+    texto: "Pedir compartilhamento ('mande para quem…') gera expansão."
+    status: hipotese
+    evidencia: [brasil, terra, peste, festa]
+    efeito: "compartilhamentos 0-1 em todos, inclusive no que expandiu (97,7% feed): sem sinal de que share seja alavanca"
+    n: 4
+    experimento: null
+    onde_aparece: [templates/short.md checklist, templates/ganchos.md]
+    criterio_revisao: "medir comentários/curtidas em E8; não prometer viralidade por share"
+
+  - id: wpm-195-225
+    texto: "Fala a 195-225 wpm como os virais medidos."
+    status: hipotese
+    evidencia: [brasil, peste]
+    efeito: "Brasil expandiu a 167 wpm; Peste a 214 não expandiu"
+    n: 2
+    experimento: null
+    onde_aparece: [roteiro-check-short aviso de wpm]
+    criterio_revisao: "variável registrada em copy.wpm; analisar após 20 vídeos"
+
+  - id: serie-parte-2
+    texto: "Dividir um tema em partes aumenta as views totais."
+    status: hipotese
+    evidencia: [maria1, maria2]
+    efeito: "parte 2 teve menos views que a 1"
+    n: 1
+    experimento: E4
+    onde_aparece: [copy.serie]
+    criterio_revisao: "≥ 5 séries comparadas (C9)"
+
+  # --- Ofício do roteiro (oficio-profissional.md, 27/11/2026). Evidência: transcrições das refs A (2,5 M) e B (35,5 M) em
+  # ref/cam-*/transcript.txt contra 5 roteiros nossos (Peste, Terra, República, Maria Antonieta, Melaço). n=2 externos + 5 nossos:
+  # todas hipótese; a trava só avisa. E12 (a registrar no plano v5 §6.2): roteiro com ofício (arco + falas + laços + rubrica ≥ 16) × roteiro padrão, mesmo tema, ≥ 20 por braço. Revisão: cruzar copy.arco/nota_oficio/falas_citadas com a curva após 20 vídeos publicados.
+  - id: tique-sorte-azar
+    texto: "A fórmula 'Por sorte… / Por azar…' como motor da escalada é um tique; no máximo um par por vídeo."
+    status: hipotese
+    evidencia: [peste, terra, republica, maria-a4, melaco]
+    efeito: "usada em 5 de 5 roteiros nossos (1-2×) e em 0 das 2 referências; vinha prescrita nos templates antigos"
+    n: 7
+    experimento: E12
+    onde_aparece: [templates/oficio-profissional.md §9, roteiro-check-short aviso 'por sorte/por azar']
+    criterio_revisao: "comparar hook rate e curva de vídeos com 0-1 par × 2+ pares, ≥ 20 por braço"
+
+  - id: falas-citadas-personagem
+    texto: "2-4 falas citadas de personagem (até 12 palavras) por vídeo: gancho, escalada, fecho."
+    status: hipotese
+    evidencia: [ref-A, ref-B]
+    efeito: "referências: 2-3 falas por vídeo; nossos 4 roteiros: 0 e 1 indireta"
+    n: 2
+    experimento: E12
+    onde_aparece: [templates/oficio-profissional.md §6, roteiro-check-short aviso 'falas citadas', copy.falas_citadas]
+    criterio_revisao: "≥ 20 vídeos por braço; integridade: nunca inventar fala de pessoa real como registro"
+
+  - id: beat2-contra-aposta
+    texto: "O beat 2 traz regra do jogo, zombaria ou objeto específico que complica a aposta, em vez de data/lugar/explicação."
+    status: hipotese
+    evidencia: [ref-A, ref-B, terra, peste, festa, brasil]
+    efeito: "refs abrem o beat 2 com contra-aposta; nossos 5 com data/lugar/explicação; o Brasil perdeu 17 pts em 5-8,5 s e expandiu mesmo assim"
+    n: 6
+    experimento: E1
+    onde_aparece: [templates/oficio-profissional.md §3, roteiro-check-short aviso 'beat 2 abre descrevendo']
+    criterio_revisao: "mesmo critério da regra beat2-sobe-aposta (E1)"
+
+  - id: lacos-abertos-a-cada-8s
+    texto: "Um laço novo (pergunta/aposta) abre a cada ≤ 8 s e nunca há zero laços abertos antes do payoff."
+    status: hipotese
+    evidencia: [brasil]
+    efeito: "Brasil: recompensa a cada ~4 s e hook rate 77,2%; ainda sem controle"
+    n: 1
+    experimento: E5
+    onde_aparece: [templates/oficio-profissional.md §10, roteiro-check-short aviso 'sem abrir laço novo', copy.lacos]
+    criterio_revisao: "≥ 20 vídeos; métrica: queda máxima da curva entre 5 e 30 s"
+
+  - id: mecanismo-no-climax
+    texto: "O mecanismo é o clímax da história (a analogia entra e a história continua), não um apêndice 'Veja, …' no fim."
+    status: hipotese
+    evidencia: [ref-A, ref-B]
+    efeito: "refs: analogia aos ~70% e a história segue até a piada final; nossos: pergunta + 'Veja,' perto do fim"
+    n: 2
+    experimento: E12
+    onde_aparece: [templates/oficio-profissional.md §7, copy.arco]
+    criterio_revisao: "≥ 20 vídeos por arco; métrica: retenção entre 60% e 100% da duração"
+
+  # --- Ciclo 29/11/2026 (gasolina, café, Itaipu × minério). Fonte: ref/c10-brasil/ciclo-29-11-gasolina-cafe-itaipu.md ---
+  - id: premissa-sem-furo
+    texto: "Antes de roteirizar, registrar o 'na verdade…' que um conhecedor apontaria e como o roteiro o resolve."
+    status: hipotese
+    evidencia: [itaipu]
+    efeito: "Itaipu: comentário mais longo corrigiu a premissa (usina binacional); 0,9 comentário/mil e 1 inscrito em 3,3 mil views"
+    n: 1
+    experimento: H2
+    onde_aparece: [SKILL.md 'Ciclo 29/11', SCRIPT.md]
+    criterio_revisao: "próximos 6 Shorts: contar comentários de correção factual por mil views"
+
+  - id: max-2-numeros-escala-humana
+    texto: "No máximo 2 números, em escala humana (proporção, dias, 'a cada 3'); unidade técnica só traduzida."
+    status: hipotese
+    evidencia: [minerio, itaipu]
+    efeito: "minério com 1 número em proporção expandiu; Itaipu empilhou MWh, dias e milhões e ficou plano no meio"
+    n: 2
+    experimento: H3
+    onde_aparece: [SKILL.md 'Ciclo 29/11']
+    criterio_revisao: "comparar % assistido em idade igual quando a curva sair (≥ 6 vídeos)"
+
+  - id: uma-virada-poucas-ressalvas
+    texto: "Uma virada perto de 60% do vídeo; a ressalva necessária aparece uma vez e curta (o condicional anti-alarmismo continua obrigatório)."
+    status: hipotese
+    evidencia: [minerio, cafe]
+    efeito: "minério com virada única; café com 5 ressalvas e fecho morno, sem 2ª onda"
+    n: 2
+    experimento: H4
+    onde_aparece: [SKILL.md 'Ciclo 29/11']
+    criterio_revisao: "curva de retenção entre 50% e 100% da duração, ≥ 6 vídeos"
+
+  - id: recorte-nos-brasil
+    texto: "Tema com o Brasil como protagonista ou peça de que o mundo precisa; tema binacional ou estrangeiro exige ponte explícita com o público BR."
+    status: hipotese
+    evidencia: [minerio, itaipu]
+    efeito: "minério 94% de views do Brasil e 2ª onda; Itaipu 45,9% e sem 2ª onda"
+    n: 2
+    experimento: H7
+    onde_aparece: [canal/SKILL.md 'Ciclo 29/11', SKILL.md 'Ciclo 29/11']
+    criterio_revisao: "meta > 85% de views do Brasil nos próximos 4 Shorts"

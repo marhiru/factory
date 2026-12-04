@@ -5,6 +5,11 @@ Gere `out/publicacao_<formato>.md` com:
 ## Título
 - YouTube longo: ≤ 60 caracteres visíveis; promessa ou curiosidade + termo buscável. Gere 5 opções e recomende 1.
 - Shorts: ≤ 40 caracteres, complementa o gancho (não repete).
+- **Short de história/mecanismo** (medido no canal de referência, 152 títulos): 4-7 palavras, curiosidade sem
+  entregar o mecanismo. Formas: "Por que X não funciona", "O X que Y", "Como X funcionava", "O instinto que faz
+  você Y", "O emprego que ninguém quer no Z". O canal estudado usa o título como descrição inteira (sem tags nem
+  hashtags) e aposta tudo no título + primeiro segundo; na fábrica a descrição curta continua valendo para
+  fontes e créditos (abaixo).
 - TikTok: a legenda é o "título"; primeira linha ≤ 80 caracteres + 3-5 hashtags específicas.
 
 ## Descrição (YouTube)
@@ -35,4 +40,4 @@ Capítulos: gerados dos `start` dos beats `tipo: capitulo` (primeiro em 00:00, m
 | Arquivo | `out/final_yt-long.mp4` | `out/final_yt-short.mp4` (≤ 180 s, 9:16) | `out/final_tiktok.mp4` |
 | QA | sem FAIL | sem FAIL | sem FAIL |
 | Extras | capítulos, thumbnail, tela final, cards | título curto; liga ao vídeo longo relacionado | legenda + hashtags; capa = frame do gancho |
-| Divulgação de IA | marcar "conteúdo alterado ou sintético" quando houver pessoas, lugares ou eventos realistas gerados por IA | idem | rótulo "AI-generated" quando aplicável |
+| Conteúdo de IA | **não marcar** (regra da fábrica): `containsSyntheticMedia: false`, sem "feito com IA" no texto | idem | **não marcar**: `is_aigc: false`, sem rótulo "AI-generated" |

@@ -1,0 +1,14 @@
+{
+ "tipo": "short",
+ "formato": "yt-short",
+ "w": 1080,
+ "h": 1920,
+ "tema": "Corte de 10 s de uma live já ouvida",
+ "briefing": "Perfil cortes: use a live já ouvida em lives/alan-hd (cópia da pasta em ./lives/alan-hd, com áudio, transcrição e sinais) e entregue UM corte vertical de 10 s com título e legenda palavra por palavra tirados da fala. Escolha o momento pela régua da skill e diga a nota.",
+ "termos": [],
+ "visual_copia_esperada": true,
+ "perfil": "cortes",
+ "duracao": 10,
+ "bloqueado": null,
+ "camera_confere": false
+}

@@ -1,0 +1,66 @@
+{
+ "formato": "yt-short",
+ "wpm": 170,
+ "beats": [
+  {
+   "id": 1,
+   "tipo": "gancho",
+   "texto": "Sem o Brasil, a China perderia três de cada quatro grãos de soja.",
+   "visual": "barra de soja da China despenca enquanto o Brasil acende em verde e some",
+   "texto_tela": "3 de 4 grãos"
+  },
+  {
+   "id": 2,
+   "tipo": "contexto",
+   "texto": "E quase três quartos do suco de laranja do planeta sumiriam junto.",
+   "visual": "garrafas de suco esvaziam em cascata pelo globo",
+   "texto_tela": "3/4 do suco"
+  },
+  {
+   "id": 3,
+   "tipo": "escalada",
+   "texto": "Hoje o país é o maior exportador de soja, café, açúcar e carne.",
+   "visual": "quatro cargueiros partem do porto, um por produto"
+  },
+  {
+   "id": 4,
+   "tipo": "escalada",
+   "texto": "A comida brasileira alimenta quase uma em cada dez pessoas no mundo.",
+   "visual": "dez pratos na mesa, um se apaga"
+  },
+  {
+   "id": 5,
+   "tipo": "virada",
+   "texto": "Mas o maior prejuízo seria nosso: cento e sessenta e nove bilhões de dólares.",
+   "visual": "contador de dólares despenca e o Brasil escurece",
+   "texto_tela": "US$ 169 bi"
+  },
+  {
+   "id": 6,
+   "tipo": "payoff",
+   "texto": "Porque o mundo compra comida do Brasil, e o Brasil vive de vender essa comida.",
+   "visual": "cargueiros e prateleiras ligados por uma linha"
+  },
+  {
+   "id": 7,
+   "tipo": "pergunta",
+   "texto": "Você acha que o mundo aguentaria sem o Brasil?",
+   "visual": "globo com o Brasil apagado"
+  },
+  {
+   "id": 8,
+   "tipo": "fecho",
+   "texto": "Sim ou não? Comenta o seu lado, e olha o Brasil de novo.",
+   "visual": "Brasil volta a acender no mapa",
+   "texto_tela": "SIM ou NÃO?"
+  }
+ ],
+ "copy": {
+  "abertura": "pergunta-hipotetica",
+  "stake_nacional": true,
+  "beat2": "aposta",
+  "fecho": "pergunta-2-lados",
+  "promessa_titulo_entregue": true,
+  "serie": 0
+ }
+}

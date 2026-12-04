@@ -1,0 +1,727 @@
+[
+  {
+    "word": "If",
+    "start": 0.06,
+    "end": 0.12
+  },
+  {
+    "word": "you",
+    "start": 0.12,
+    "end": 0.3
+  },
+  {
+    "word": "fall",
+    "start": 0.3,
+    "end": 0.55
+  },
+  {
+    "word": "asleep",
+    "start": 0.55,
+    "end": 0.92
+  },
+  {
+    "word": "holding",
+    "start": 0.92,
+    "end": 1.35
+  },
+  {
+    "word": "two",
+    "start": 1.35,
+    "end": 1.53
+  },
+  {
+    "word": "steel",
+    "start": 1.53,
+    "end": 1.84
+  },
+  {
+    "word": "balls,",
+    "start": 1.84,
+    "end": 2.3
+  },
+  {
+    "word": "you",
+    "start": 2.3,
+    "end": 2.45
+  },
+  {
+    "word": "might",
+    "start": 2.45,
+    "end": 2.71
+  },
+  {
+    "word": "wake",
+    "start": 2.71,
+    "end": 2.91
+  },
+  {
+    "word": "up",
+    "start": 2.91,
+    "end": 3.01
+  },
+  {
+    "word": "a",
+    "start": 3.01,
+    "end": 3.06
+  },
+  {
+    "word": "genius!",
+    "start": 3.06,
+    "end": 3.56
+  },
+  {
+    "word": "You",
+    "start": 3.9,
+    "end": 3.92
+  },
+  {
+    "word": "see,",
+    "start": 3.92,
+    "end": 4.03
+  },
+  {
+    "word": "first,",
+    "start": 4.03,
+    "end": 4.43
+  },
+  {
+    "word": "you",
+    "start": 4.43,
+    "end": 4.61
+  },
+  {
+    "word": "put",
+    "start": 4.61,
+    "end": 4.79
+  },
+  {
+    "word": "two",
+    "start": 4.79,
+    "end": 4.97
+  },
+  {
+    "word": "metal",
+    "start": 4.97,
+    "end": 5.26
+  },
+  {
+    "word": "plates",
+    "start": 5.26,
+    "end": 5.61
+  },
+  {
+    "word": "on",
+    "start": 5.61,
+    "end": 5.73
+  },
+  {
+    "word": "the",
+    "start": 5.73,
+    "end": 5.91
+  },
+  {
+    "word": "floor,",
+    "start": 5.91,
+    "end": 6.38
+  },
+  {
+    "word": "sit",
+    "start": 6.38,
+    "end": 6.56
+  },
+  {
+    "word": "down",
+    "start": 6.56,
+    "end": 6.8
+  },
+  {
+    "word": "right",
+    "start": 6.8,
+    "end": 7.1
+  },
+  {
+    "word": "above",
+    "start": 7.1,
+    "end": 7.4
+  },
+  {
+    "word": "them,",
+    "start": 7.4,
+    "end": 7.78
+  },
+  {
+    "word": "and",
+    "start": 7.78,
+    "end": 8.02
+  },
+  {
+    "word": "hold",
+    "start": 8.02,
+    "end": 8.31
+  },
+  {
+    "word": "a",
+    "start": 8.31,
+    "end": 8.32
+  },
+  {
+    "word": "steel",
+    "start": 8.32,
+    "end": 8.62
+  },
+  {
+    "word": "ball",
+    "start": 8.62,
+    "end": 8.86
+  },
+  {
+    "word": "in",
+    "start": 8.86,
+    "end": 9.04
+  },
+  {
+    "word": "each",
+    "start": 9.04,
+    "end": 9.22
+  },
+  {
+    "word": "hand.",
+    "start": 9.22,
+    "end": 9.66
+  },
+  {
+    "word": "Then,",
+    "start": 9.76,
+    "end": 9.99
+  },
+  {
+    "word": "you",
+    "start": 9.99,
+    "end": 10.15
+  },
+  {
+    "word": "just",
+    "start": 10.15,
+    "end": 10.37
+  },
+  {
+    "word": "let",
+    "start": 10.37,
+    "end": 10.53
+  },
+  {
+    "word": "yourself",
+    "start": 10.53,
+    "end": 11.01
+  },
+  {
+    "word": "drift",
+    "start": 11.01,
+    "end": 11.26
+  },
+  {
+    "word": "off.",
+    "start": 11.26,
+    "end": 11.64
+  },
+  {
+    "word": "Now,",
+    "start": 11.74,
+    "end": 11.94
+  },
+  {
+    "word": "here's",
+    "start": 11.94,
+    "end": 12.24
+  },
+  {
+    "word": "the",
+    "start": 12.24,
+    "end": 12.4
+  },
+  {
+    "word": "weird",
+    "start": 12.4,
+    "end": 12.67
+  },
+  {
+    "word": "part.",
+    "start": 12.67,
+    "end": 13.08
+  },
+  {
+    "word": "The",
+    "start": 13.28,
+    "end": 13.36
+  },
+  {
+    "word": "second",
+    "start": 13.36,
+    "end": 13.66
+  },
+  {
+    "word": "you",
+    "start": 13.66,
+    "end": 13.77
+  },
+  {
+    "word": "fall",
+    "start": 13.77,
+    "end": 14.0
+  },
+  {
+    "word": "asleep,",
+    "start": 14.0,
+    "end": 14.46
+  },
+  {
+    "word": "your",
+    "start": 14.46,
+    "end": 14.69
+  },
+  {
+    "word": "hands",
+    "start": 14.69,
+    "end": 14.98
+  },
+  {
+    "word": "go",
+    "start": 14.98,
+    "end": 15.09
+  },
+  {
+    "word": "limp,",
+    "start": 15.09,
+    "end": 15.44
+  },
+  {
+    "word": "the",
+    "start": 15.44,
+    "end": 15.63
+  },
+  {
+    "word": "balls",
+    "start": 15.63,
+    "end": 15.89
+  },
+  {
+    "word": "smash",
+    "start": 15.89,
+    "end": 16.18
+  },
+  {
+    "word": "into",
+    "start": 16.18,
+    "end": 16.41
+  },
+  {
+    "word": "the",
+    "start": 16.41,
+    "end": 16.58
+  },
+  {
+    "word": "plates,",
+    "start": 16.58,
+    "end": 17.04
+  },
+  {
+    "word": "and",
+    "start": 17.04,
+    "end": 17.21
+  },
+  {
+    "word": "the",
+    "start": 17.21,
+    "end": 17.38
+  },
+  {
+    "word": "noise",
+    "start": 17.38,
+    "end": 17.69
+  },
+  {
+    "word": "jolts",
+    "start": 17.69,
+    "end": 17.95
+  },
+  {
+    "word": "you",
+    "start": 17.95,
+    "end": 18.12
+  },
+  {
+    "word": "awake.",
+    "start": 18.12,
+    "end": 18.8
+  },
+  {
+    "word": "Sounds",
+    "start": 18.92,
+    "end": 19.14
+  },
+  {
+    "word": "like",
+    "start": 19.14,
+    "end": 19.37
+  },
+  {
+    "word": "the",
+    "start": 19.37,
+    "end": 19.54
+  },
+  {
+    "word": "worst",
+    "start": 19.54,
+    "end": 19.82
+  },
+  {
+    "word": "nap",
+    "start": 19.82,
+    "end": 19.99
+  },
+  {
+    "word": "ever!",
+    "start": 19.99,
+    "end": 20.42
+  },
+  {
+    "word": "But",
+    "start": 20.62,
+    "end": 20.7
+  },
+  {
+    "word": "Thomas",
+    "start": 20.7,
+    "end": 20.91
+  },
+  {
+    "word": "Edison",
+    "start": 20.91,
+    "end": 21.24
+  },
+  {
+    "word": "was",
+    "start": 21.24,
+    "end": 21.4
+  },
+  {
+    "word": "rumored",
+    "start": 21.4,
+    "end": 21.78
+  },
+  {
+    "word": "to",
+    "start": 21.78,
+    "end": 21.89
+  },
+  {
+    "word": "do",
+    "start": 21.89,
+    "end": 22.0
+  },
+  {
+    "word": "it",
+    "start": 22.0,
+    "end": 22.11
+  },
+  {
+    "word": "on",
+    "start": 22.11,
+    "end": 22.25
+  },
+  {
+    "word": "purpose.",
+    "start": 22.25,
+    "end": 22.84
+  },
+  {
+    "word": "That's",
+    "start": 22.84,
+    "end": 23.22
+  },
+  {
+    "word": "because",
+    "start": 23.22,
+    "end": 23.59
+  },
+  {
+    "word": "right",
+    "start": 23.59,
+    "end": 23.88
+  },
+  {
+    "word": "before",
+    "start": 23.88,
+    "end": 24.23
+  },
+  {
+    "word": "deep",
+    "start": 24.23,
+    "end": 24.47
+  },
+  {
+    "word": "sleep,",
+    "start": 24.47,
+    "end": 24.86
+  },
+  {
+    "word": "your",
+    "start": 24.86,
+    "end": 25.09
+  },
+  {
+    "word": "brain",
+    "start": 25.09,
+    "end": 25.38
+  },
+  {
+    "word": "hits",
+    "start": 25.38,
+    "end": 25.61
+  },
+  {
+    "word": "a",
+    "start": 25.61,
+    "end": 25.67
+  },
+  {
+    "word": "strange",
+    "start": 25.67,
+    "end": 26.08
+  },
+  {
+    "word": "halfway",
+    "start": 26.08,
+    "end": 26.49
+  },
+  {
+    "word": "state",
+    "start": 26.49,
+    "end": 26.78
+  },
+  {
+    "word": "called",
+    "start": 26.78,
+    "end": 27.25
+  },
+  {
+    "word": "hypnagogia,",
+    "start": 27.25,
+    "end": 27.96
+  },
+  {
+    "word": "where",
+    "start": 28.24,
+    "end": 28.39
+  },
+  {
+    "word": "it",
+    "start": 28.39,
+    "end": 28.54
+  },
+  {
+    "word": "starts",
+    "start": 28.54,
+    "end": 28.76
+  },
+  {
+    "word": "connecting",
+    "start": 28.76,
+    "end": 29.23
+  },
+  {
+    "word": "ideas",
+    "start": 29.23,
+    "end": 29.5
+  },
+  {
+    "word": "it",
+    "start": 29.5,
+    "end": 29.55
+  },
+  {
+    "word": "never",
+    "start": 29.55,
+    "end": 29.79
+  },
+  {
+    "word": "would",
+    "start": 29.79,
+    "end": 30.01
+  },
+  {
+    "word": "while",
+    "start": 30.01,
+    "end": 30.24
+  },
+  {
+    "word": "you're",
+    "start": 30.24,
+    "end": 30.52
+  },
+  {
+    "word": "awake.",
+    "start": 30.52,
+    "end": 30.96
+  },
+  {
+    "word": "Normally,",
+    "start": 31.12,
+    "end": 31.53
+  },
+  {
+    "word": "you",
+    "start": 31.53,
+    "end": 31.7
+  },
+  {
+    "word": "sink",
+    "start": 31.7,
+    "end": 31.93
+  },
+  {
+    "word": "right",
+    "start": 31.93,
+    "end": 32.22
+  },
+  {
+    "word": "past",
+    "start": 32.22,
+    "end": 32.46
+  },
+  {
+    "word": "it",
+    "start": 32.46,
+    "end": 32.56
+  },
+  {
+    "word": "and",
+    "start": 32.56,
+    "end": 32.75
+  },
+  {
+    "word": "forget",
+    "start": 32.75,
+    "end": 33.08
+  },
+  {
+    "word": "everything,",
+    "start": 33.08,
+    "end": 33.82
+  },
+  {
+    "word": "but",
+    "start": 33.82,
+    "end": 33.98
+  },
+  {
+    "word": "the",
+    "start": 33.98,
+    "end": 34.14
+  },
+  {
+    "word": "crash",
+    "start": 34.14,
+    "end": 34.41
+  },
+  {
+    "word": "yanks",
+    "start": 34.41,
+    "end": 34.66
+  },
+  {
+    "word": "you",
+    "start": 34.66,
+    "end": 34.83
+  },
+  {
+    "word": "out",
+    "start": 34.83,
+    "end": 35.04
+  },
+  {
+    "word": "right",
+    "start": 35.04,
+    "end": 35.41
+  },
+  {
+    "word": "in",
+    "start": 35.41,
+    "end": 35.53
+  },
+  {
+    "word": "the",
+    "start": 35.53,
+    "end": 35.55
+  },
+  {
+    "word": "middle",
+    "start": 35.55,
+    "end": 35.83
+  },
+  {
+    "word": "of",
+    "start": 35.83,
+    "end": 35.92
+  },
+  {
+    "word": "it.",
+    "start": 35.92,
+    "end": 36.04
+  },
+  {
+    "word": "So",
+    "start": 36.16,
+    "end": 36.25
+  },
+  {
+    "word": "you",
+    "start": 36.25,
+    "end": 36.37
+  },
+  {
+    "word": "wake",
+    "start": 36.37,
+    "end": 36.64
+  },
+  {
+    "word": "up",
+    "start": 36.64,
+    "end": 36.77
+  },
+  {
+    "word": "holding",
+    "start": 36.77,
+    "end": 37.24
+  },
+  {
+    "word": "the",
+    "start": 37.24,
+    "end": 37.44
+  },
+  {
+    "word": "idea",
+    "start": 37.44,
+    "end": 37.71
+  },
+  {
+    "word": "instead",
+    "start": 37.71,
+    "end": 38.18
+  },
+  {
+    "word": "of",
+    "start": 38.18,
+    "end": 38.33
+  },
+  {
+    "word": "the",
+    "start": 38.33,
+    "end": 38.51
+  },
+  {
+    "word": "balls.",
+    "start": 38.51,
+    "end": 39.08
+  }
+]

@@ -1,0 +1,1177 @@
+[
+  {
+    "word": "He",
+    "start": 0.02,
+    "end": 0.13
+  },
+  {
+    "word": "put",
+    "start": 0.13,
+    "end": 0.32
+  },
+  {
+    "word": "a",
+    "start": 0.32,
+    "end": 0.38
+  },
+  {
+    "word": "bronze",
+    "start": 0.38,
+    "end": 0.77
+  },
+  {
+    "word": "ball",
+    "start": 0.77,
+    "end": 1.03
+  },
+  {
+    "word": "in",
+    "start": 1.03,
+    "end": 1.16
+  },
+  {
+    "word": "a",
+    "start": 1.16,
+    "end": 1.22
+  },
+  {
+    "word": "dragon's",
+    "start": 1.22,
+    "end": 1.74
+  },
+  {
+    "word": "mouth",
+    "start": 1.74,
+    "end": 2.13
+  },
+  {
+    "word": "and",
+    "start": 2.13,
+    "end": 2.32
+  },
+  {
+    "word": "told",
+    "start": 2.32,
+    "end": 2.57
+  },
+  {
+    "word": "the",
+    "start": 2.57,
+    "end": 2.76
+  },
+  {
+    "word": "Emperor,",
+    "start": 2.76,
+    "end": 3.42
+  },
+  {
+    "word": "if",
+    "start": 3.42,
+    "end": 3.46
+  },
+  {
+    "word": "this",
+    "start": 3.46,
+    "end": 3.7
+  },
+  {
+    "word": "ever",
+    "start": 3.7,
+    "end": 3.92
+  },
+  {
+    "word": "falls",
+    "start": 3.92,
+    "end": 4.24
+  },
+  {
+    "word": "out,",
+    "start": 4.24,
+    "end": 4.64
+  },
+  {
+    "word": "run.",
+    "start": 4.64,
+    "end": 5.0
+  },
+  {
+    "word": "The",
+    "start": 5.18,
+    "end": 5.22
+  },
+  {
+    "word": "whole",
+    "start": 5.22,
+    "end": 5.49
+  },
+  {
+    "word": "court",
+    "start": 5.49,
+    "end": 5.8
+  },
+  {
+    "word": "burst",
+    "start": 5.8,
+    "end": 6.11
+  },
+  {
+    "word": "out",
+    "start": 6.11,
+    "end": 6.29
+  },
+  {
+    "word": "laughing.",
+    "start": 6.29,
+    "end": 7.02
+  },
+  {
+    "word": "You",
+    "start": 7.24,
+    "end": 7.26
+  },
+  {
+    "word": "see,",
+    "start": 7.26,
+    "end": 7.52
+  },
+  {
+    "word": "there",
+    "start": 7.52,
+    "end": 7.84
+  },
+  {
+    "word": "were",
+    "start": 7.84,
+    "end": 8.09
+  },
+  {
+    "word": "eight",
+    "start": 8.09,
+    "end": 8.41
+  },
+  {
+    "word": "dragons",
+    "start": 8.41,
+    "end": 8.86
+  },
+  {
+    "word": "coiled",
+    "start": 8.86,
+    "end": 9.22
+  },
+  {
+    "word": "around",
+    "start": 9.22,
+    "end": 9.61
+  },
+  {
+    "word": "a",
+    "start": 9.61,
+    "end": 9.67
+  },
+  {
+    "word": "giant",
+    "start": 9.67,
+    "end": 9.99
+  },
+  {
+    "word": "bronze",
+    "start": 9.99,
+    "end": 10.37
+  },
+  {
+    "word": "jar,",
+    "start": 10.37,
+    "end": 10.76
+  },
+  {
+    "word": "each",
+    "start": 10.76,
+    "end": 11.04
+  },
+  {
+    "word": "holding",
+    "start": 11.04,
+    "end": 11.52
+  },
+  {
+    "word": "a",
+    "start": 11.52,
+    "end": 11.6
+  },
+  {
+    "word": "ball",
+    "start": 11.6,
+    "end": 11.88
+  },
+  {
+    "word": "over",
+    "start": 11.88,
+    "end": 12.1
+  },
+  {
+    "word": "a",
+    "start": 12.1,
+    "end": 12.29
+  },
+  {
+    "word": "frog's",
+    "start": 12.29,
+    "end": 12.59
+  },
+  {
+    "word": "open",
+    "start": 12.59,
+    "end": 12.8
+  },
+  {
+    "word": "mouth.",
+    "start": 12.8,
+    "end": 13.24
+  },
+  {
+    "word": "But",
+    "start": 13.36,
+    "end": 13.41
+  },
+  {
+    "word": "the",
+    "start": 13.41,
+    "end": 13.58
+  },
+  {
+    "word": "Emperor",
+    "start": 13.58,
+    "end": 13.98
+  },
+  {
+    "word": "had",
+    "start": 13.98,
+    "end": 14.15
+  },
+  {
+    "word": "the",
+    "start": 14.15,
+    "end": 14.32
+  },
+  {
+    "word": "biggest",
+    "start": 14.32,
+    "end": 14.73
+  },
+  {
+    "word": "army",
+    "start": 14.73,
+    "end": 14.95
+  },
+  {
+    "word": "in",
+    "start": 14.95,
+    "end": 15.06
+  },
+  {
+    "word": "the",
+    "start": 15.06,
+    "end": 15.23
+  },
+  {
+    "word": "world,",
+    "start": 15.23,
+    "end": 15.68
+  },
+  {
+    "word": "and",
+    "start": 15.68,
+    "end": 15.79
+  },
+  {
+    "word": "he",
+    "start": 15.79,
+    "end": 15.9
+  },
+  {
+    "word": "wasn't",
+    "start": 15.9,
+    "end": 16.24
+  },
+  {
+    "word": "about",
+    "start": 16.24,
+    "end": 16.52
+  },
+  {
+    "word": "to",
+    "start": 16.52,
+    "end": 16.65
+  },
+  {
+    "word": "run",
+    "start": 16.65,
+    "end": 16.8
+  },
+  {
+    "word": "from",
+    "start": 16.8,
+    "end": 17.06
+  },
+  {
+    "word": "a",
+    "start": 17.06,
+    "end": 17.08
+  },
+  {
+    "word": "jar.",
+    "start": 17.08,
+    "end": 17.5
+  },
+  {
+    "word": "Weeks",
+    "start": 17.72,
+    "end": 17.81
+  },
+  {
+    "word": "later,",
+    "start": 17.81,
+    "end": 18.18
+  },
+  {
+    "word": "a",
+    "start": 18.18,
+    "end": 18.23
+  },
+  {
+    "word": "ball",
+    "start": 18.23,
+    "end": 18.46
+  },
+  {
+    "word": "fell,",
+    "start": 18.46,
+    "end": 18.8
+  },
+  {
+    "word": "but",
+    "start": 18.8,
+    "end": 18.97
+  },
+  {
+    "word": "nothing",
+    "start": 18.97,
+    "end": 19.38
+  },
+  {
+    "word": "happened,",
+    "start": 19.38,
+    "end": 20.03
+  },
+  {
+    "word": "not",
+    "start": 20.03,
+    "end": 20.13
+  },
+  {
+    "word": "even",
+    "start": 20.13,
+    "end": 20.36
+  },
+  {
+    "word": "a",
+    "start": 20.36,
+    "end": 20.41
+  },
+  {
+    "word": "ripple",
+    "start": 20.41,
+    "end": 20.76
+  },
+  {
+    "word": "in",
+    "start": 20.76,
+    "end": 20.87
+  },
+  {
+    "word": "the",
+    "start": 20.87,
+    "end": 21.04
+  },
+  {
+    "word": "Emperor's",
+    "start": 21.04,
+    "end": 21.56
+  },
+  {
+    "word": "wine.",
+    "start": 21.56,
+    "end": 22.1
+  },
+  {
+    "word": "Now",
+    "start": 22.28,
+    "end": 22.32
+  },
+  {
+    "word": "they",
+    "start": 22.32,
+    "end": 22.56
+  },
+  {
+    "word": "laughed",
+    "start": 22.56,
+    "end": 23.03
+  },
+  {
+    "word": "even",
+    "start": 23.03,
+    "end": 23.29
+  },
+  {
+    "word": "harder.",
+    "start": 23.29,
+    "end": 23.92
+  },
+  {
+    "word": "The",
+    "start": 24.14,
+    "end": 24.18
+  },
+  {
+    "word": "Emperor",
+    "start": 24.18,
+    "end": 24.51
+  },
+  {
+    "word": "called",
+    "start": 24.51,
+    "end": 24.86
+  },
+  {
+    "word": "it",
+    "start": 24.86,
+    "end": 24.98
+  },
+  {
+    "word": "the",
+    "start": 24.98,
+    "end": 25.16
+  },
+  {
+    "word": "world's",
+    "start": 25.16,
+    "end": 25.56
+  },
+  {
+    "word": "most",
+    "start": 25.56,
+    "end": 25.8
+  },
+  {
+    "word": "expensive",
+    "start": 25.8,
+    "end": 26.33
+  },
+  {
+    "word": "toy",
+    "start": 26.33,
+    "end": 26.51
+  },
+  {
+    "word": "and",
+    "start": 26.51,
+    "end": 26.69
+  },
+  {
+    "word": "threw",
+    "start": 26.69,
+    "end": 26.98
+  },
+  {
+    "word": "the",
+    "start": 26.98,
+    "end": 27.16
+  },
+  {
+    "word": "inventor",
+    "start": 27.16,
+    "end": 27.63
+  },
+  {
+    "word": "out",
+    "start": 27.63,
+    "end": 27.84
+  },
+  {
+    "word": "of",
+    "start": 27.84,
+    "end": 27.93
+  },
+  {
+    "word": "the",
+    "start": 27.93,
+    "end": 28.16
+  },
+  {
+    "word": "city,",
+    "start": 28.16,
+    "end": 28.46
+  },
+  {
+    "word": "jar",
+    "start": 28.46,
+    "end": 28.64
+  },
+  {
+    "word": "and",
+    "start": 28.64,
+    "end": 28.82
+  },
+  {
+    "word": "all.",
+    "start": 28.82,
+    "end": 29.26
+  },
+  {
+    "word": "So,",
+    "start": 29.28,
+    "end": 29.48
+  },
+  {
+    "word": "he",
+    "start": 29.48,
+    "end": 29.59
+  },
+  {
+    "word": "dragged",
+    "start": 29.59,
+    "end": 29.99
+  },
+  {
+    "word": "it",
+    "start": 29.99,
+    "end": 30.1
+  },
+  {
+    "word": "up",
+    "start": 30.1,
+    "end": 30.21
+  },
+  {
+    "word": "a",
+    "start": 30.21,
+    "end": 30.26
+  },
+  {
+    "word": "hill",
+    "start": 30.26,
+    "end": 30.49
+  },
+  {
+    "word": "outside",
+    "start": 30.49,
+    "end": 30.89
+  },
+  {
+    "word": "the",
+    "start": 30.89,
+    "end": 31.06
+  },
+  {
+    "word": "walls",
+    "start": 31.06,
+    "end": 31.32
+  },
+  {
+    "word": "and",
+    "start": 31.32,
+    "end": 31.58
+  },
+  {
+    "word": "lived",
+    "start": 31.58,
+    "end": 31.81
+  },
+  {
+    "word": "there",
+    "start": 31.81,
+    "end": 32.1
+  },
+  {
+    "word": "alone.",
+    "start": 32.1,
+    "end": 32.64
+  },
+  {
+    "word": "Then,",
+    "start": 32.86,
+    "end": 33.08
+  },
+  {
+    "word": "one",
+    "start": 33.08,
+    "end": 33.22
+  },
+  {
+    "word": "night,",
+    "start": 33.22,
+    "end": 33.67
+  },
+  {
+    "word": "a",
+    "start": 33.67,
+    "end": 33.74
+  },
+  {
+    "word": "ball",
+    "start": 33.74,
+    "end": 33.99
+  },
+  {
+    "word": "dropped,",
+    "start": 33.99,
+    "end": 34.58
+  },
+  {
+    "word": "then",
+    "start": 34.58,
+    "end": 34.83
+  },
+  {
+    "word": "another,",
+    "start": 34.83,
+    "end": 35.43
+  },
+  {
+    "word": "then",
+    "start": 35.43,
+    "end": 35.69
+  },
+  {
+    "word": "all",
+    "start": 35.69,
+    "end": 35.88
+  },
+  {
+    "word": "eight",
+    "start": 35.88,
+    "end": 36.28
+  },
+  {
+    "word": "at",
+    "start": 36.28,
+    "end": 36.33
+  },
+  {
+    "word": "once.",
+    "start": 36.33,
+    "end": 36.86
+  },
+  {
+    "word": "He",
+    "start": 37.04,
+    "end": 37.06
+  },
+  {
+    "word": "ran",
+    "start": 37.06,
+    "end": 37.17
+  },
+  {
+    "word": "to",
+    "start": 37.17,
+    "end": 37.29
+  },
+  {
+    "word": "the",
+    "start": 37.29,
+    "end": 37.5
+  },
+  {
+    "word": "city",
+    "start": 37.5,
+    "end": 37.73
+  },
+  {
+    "word": "gates,",
+    "start": 37.73,
+    "end": 38.16
+  },
+  {
+    "word": "screaming",
+    "start": 38.16,
+    "end": 38.73
+  },
+  {
+    "word": "for",
+    "start": 38.73,
+    "end": 38.92
+  },
+  {
+    "word": "everyone",
+    "start": 38.92,
+    "end": 39.43
+  },
+  {
+    "word": "to",
+    "start": 39.43,
+    "end": 39.55
+  },
+  {
+    "word": "get",
+    "start": 39.55,
+    "end": 39.74
+  },
+  {
+    "word": "out.",
+    "start": 39.74,
+    "end": 40.18
+  },
+  {
+    "word": "Hey,",
+    "start": 40.42,
+    "end": 40.53
+  },
+  {
+    "word": "it's",
+    "start": 40.53,
+    "end": 40.81
+  },
+  {
+    "word": "the",
+    "start": 40.81,
+    "end": 41.02
+  },
+  {
+    "word": "toy",
+    "start": 41.02,
+    "end": 41.23
+  },
+  {
+    "word": "guy!",
+    "start": 41.23,
+    "end": 41.68
+  },
+  {
+    "word": "Did",
+    "start": 41.84,
+    "end": 41.86
+  },
+  {
+    "word": "your",
+    "start": 41.86,
+    "end": 42.06
+  },
+  {
+    "word": "frogs",
+    "start": 42.06,
+    "end": 42.33
+  },
+  {
+    "word": "get",
+    "start": 42.33,
+    "end": 42.49
+  },
+  {
+    "word": "hungry",
+    "start": 42.49,
+    "end": 42.82
+  },
+  {
+    "word": "again?",
+    "start": 42.82,
+    "end": 43.28
+  },
+  {
+    "word": "The",
+    "start": 43.42,
+    "end": 43.46
+  },
+  {
+    "word": "guards",
+    "start": 43.46,
+    "end": 43.76
+  },
+  {
+    "word": "laughed",
+    "start": 43.76,
+    "end": 44.13
+  },
+  {
+    "word": "him",
+    "start": 44.13,
+    "end": 44.3
+  },
+  {
+    "word": "all",
+    "start": 44.3,
+    "end": 44.45
+  },
+  {
+    "word": "the",
+    "start": 44.45,
+    "end": 44.61
+  },
+  {
+    "word": "way",
+    "start": 44.61,
+    "end": 44.77
+  },
+  {
+    "word": "back",
+    "start": 44.77,
+    "end": 44.98
+  },
+  {
+    "word": "up",
+    "start": 44.98,
+    "end": 45.08
+  },
+  {
+    "word": "the",
+    "start": 45.08,
+    "end": 45.24
+  },
+  {
+    "word": "hill.",
+    "start": 45.24,
+    "end": 45.66
+  },
+  {
+    "word": "The",
+    "start": 45.82,
+    "end": 45.84
+  },
+  {
+    "word": "next",
+    "start": 45.84,
+    "end": 46.08
+  },
+  {
+    "word": "morning,",
+    "start": 46.08,
+    "end": 46.62
+  },
+  {
+    "word": "the",
+    "start": 46.62,
+    "end": 46.8
+  },
+  {
+    "word": "palace",
+    "start": 46.8,
+    "end": 47.16
+  },
+  {
+    "word": "was",
+    "start": 47.16,
+    "end": 47.34
+  },
+  {
+    "word": "a",
+    "start": 47.34,
+    "end": 47.4
+  },
+  {
+    "word": "pile",
+    "start": 47.4,
+    "end": 47.64
+  },
+  {
+    "word": "of",
+    "start": 47.64,
+    "end": 47.76
+  },
+  {
+    "word": "rubble.",
+    "start": 47.76,
+    "end": 48.34
+  },
+  {
+    "word": "Inside",
+    "start": 48.56,
+    "end": 48.71
+  },
+  {
+    "word": "the",
+    "start": 48.71,
+    "end": 48.89
+  },
+  {
+    "word": "jar",
+    "start": 48.89,
+    "end": 49.07
+  },
+  {
+    "word": "hung",
+    "start": 49.07,
+    "end": 49.31
+  },
+  {
+    "word": "a",
+    "start": 49.31,
+    "end": 49.37
+  },
+  {
+    "word": "heavy",
+    "start": 49.37,
+    "end": 49.67
+  },
+  {
+    "word": "pendulum,",
+    "start": 49.67,
+    "end": 50.28
+  },
+  {
+    "word": "with",
+    "start": 50.28,
+    "end": 50.52
+  },
+  {
+    "word": "a",
+    "start": 50.52,
+    "end": 50.56
+  },
+  {
+    "word": "rod",
+    "start": 50.56,
+    "end": 50.88
+  },
+  {
+    "word": "pointing",
+    "start": 50.88,
+    "end": 51.25
+  },
+  {
+    "word": "at",
+    "start": 51.25,
+    "end": 51.37
+  },
+  {
+    "word": "each",
+    "start": 51.37,
+    "end": 51.61
+  },
+  {
+    "word": "dragon.",
+    "start": 51.61,
+    "end": 52.24
+  },
+  {
+    "word": "The",
+    "start": 52.42,
+    "end": 52.46
+  },
+  {
+    "word": "slightest",
+    "start": 52.46,
+    "end": 52.94
+  },
+  {
+    "word": "nudge,",
+    "start": 52.94,
+    "end": 53.33
+  },
+  {
+    "word": "and",
+    "start": 53.33,
+    "end": 53.5
+  },
+  {
+    "word": "the",
+    "start": 53.5,
+    "end": 53.67
+  },
+  {
+    "word": "pendulum",
+    "start": 53.67,
+    "end": 54.14
+  },
+  {
+    "word": "swung",
+    "start": 54.14,
+    "end": 54.4
+  },
+  {
+    "word": "into",
+    "start": 54.4,
+    "end": 54.65
+  },
+  {
+    "word": "a",
+    "start": 54.65,
+    "end": 54.74
+  },
+  {
+    "word": "rod,",
+    "start": 54.74,
+    "end": 55.08
+  },
+  {
+    "word": "the",
+    "start": 55.08,
+    "end": 55.25
+  },
+  {
+    "word": "rod",
+    "start": 55.25,
+    "end": 55.42
+  },
+  {
+    "word": "snapped",
+    "start": 55.42,
+    "end": 55.84
+  },
+  {
+    "word": "the",
+    "start": 55.84,
+    "end": 55.98
+  },
+  {
+    "word": "dragon's",
+    "start": 55.98,
+    "end": 56.44
+  },
+  {
+    "word": "jaw",
+    "start": 56.44,
+    "end": 56.6
+  },
+  {
+    "word": "open,",
+    "start": 56.6,
+    "end": 57.06
+  },
+  {
+    "word": "and",
+    "start": 57.06,
+    "end": 57.11
+  },
+  {
+    "word": "the",
+    "start": 57.11,
+    "end": 57.26
+  },
+  {
+    "word": "ball",
+    "start": 57.26,
+    "end": 57.49
+  },
+  {
+    "word": "dropped.",
+    "start": 57.49,
+    "end": 58.02
+  },
+  {
+    "word": "One",
+    "start": 58.04,
+    "end": 58.24
+  },
+  {
+    "word": "ball",
+    "start": 58.24,
+    "end": 58.48
+  },
+  {
+    "word": "meant",
+    "start": 58.48,
+    "end": 58.8
+  },
+  {
+    "word": "a",
+    "start": 58.8,
+    "end": 58.86
+  },
+  {
+    "word": "nudge",
+    "start": 58.86,
+    "end": 59.18
+  },
+  {
+    "word": "from",
+    "start": 59.18,
+    "end": 59.44
+  },
+  {
+    "word": "far",
+    "start": 59.44,
+    "end": 59.63
+  },
+  {
+    "word": "away.",
+    "start": 59.63,
+    "end": 60.14
+  },
+  {
+    "word": "All",
+    "start": 60.36,
+    "end": 60.38
+  },
+  {
+    "word": "eight",
+    "start": 60.38,
+    "end": 60.6
+  },
+  {
+    "word": "meant",
+    "start": 60.6,
+    "end": 60.89
+  },
+  {
+    "word": "the",
+    "start": 60.89,
+    "end": 61.06
+  },
+  {
+    "word": "biggest",
+    "start": 61.06,
+    "end": 61.47
+  },
+  {
+    "word": "earthquake",
+    "start": 61.47,
+    "end": 62.06
+  },
+  {
+    "word": "the",
+    "start": 62.06,
+    "end": 62.23
+  },
+  {
+    "word": "Empire",
+    "start": 62.23,
+    "end": 62.59
+  },
+  {
+    "word": "had",
+    "start": 62.59,
+    "end": 62.75
+  },
+  {
+    "word": "ever",
+    "start": 62.75,
+    "end": 62.98
+  },
+  {
+    "word": "seen",
+    "start": 62.98,
+    "end": 63.21
+  },
+  {
+    "word": "was",
+    "start": 63.21,
+    "end": 63.38
+  },
+  {
+    "word": "right",
+    "start": 63.38,
+    "end": 63.67
+  },
+  {
+    "word": "underneath",
+    "start": 63.67,
+    "end": 64.26
+  },
+  {
+    "word": "them.",
+    "start": 64.26,
+    "end": 64.76
+  }
+]

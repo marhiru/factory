@@ -1,0 +1,49 @@
+# Regras da fábrica e o que as impõe. Princípio (do reelmimic): regra que só existe em prompt é desejo.
+# camada: hook | trava (perfil/CLI) | ferramenta (script cuja saída é a evidência) | prompt (só instrução: ninguém confere)
+# Cada item de `impoe` tem arquivo e âncora (texto que PRECISA existir no arquivo). `bun skills/factory/scripts/regras-check.mjs` confere tudo.
+regras:
+  - id: olhar-depois-de-renderizar
+    texto: Depois de renderizar, o agente abre a folha de contato/quadros antes de seguir ou terminar.
+    impoe:
+      - { camada: hook, arquivo: hooks/vf-harness.mjs, ancora: "olhar-depois-de-renderizar" }
+      - { camada: hook, arquivo: hooks/hooks.json, ancora: "vf-harness.mjs" }
+      - { camada: prompt, arquivo: skills/factory/templates/esteira.md, ancora: "Olhar depois de renderizar" }
+  - id: roteiro-check
+    texto: Roteiro só vira feito com o roteiro-check aprovado.
+    impoe:
+      - { camada: ferramenta, arquivo: skills/roteiro/scripts/roteiro-check.mjs, ancora: "roteiro" }
+      - { camada: trava, arquivo: perfis.yaml, ancora: "roteiro-check" }
+  - id: edl-check
+    texto: Animação só vira feita com o edl-check aprovado.
+    impoe:
+      - { camada: ferramenta, arquivo: skills/animacao/scripts/edl-check.mjs, ancora: "edl" }
+      - { camada: trava, arquivo: perfis.yaml, ancora: "edl-check" }
+  - id: qa-estrito
+    texto: Entrega só com o QA estrito saindo com código 0.
+    impoe:
+      - { camada: trava, arquivo: perfis.yaml, ancora: "vf-qa-estrito" }
+      - { camada: ferramenta, arquivo: tools/vf/src/qa.rs, ancora: "qa" }
+  - id: publicacao-rascunho-padrao
+    texto: vf publish sobe como rascunho; postar ou agendar só com pedido do usuário.
+    impoe:
+      - { camada: ferramenta, arquivo: tools/vf/src/platform.rs, ancora: "Modo::Rascunho" }
+  - id: sem-rotulo-ia
+    texto: Nenhum vídeo é marcado como conteúdo de IA por padrão (decisão do usuário, 23/11/2026).
+    impoe:
+      - { camada: ferramenta, arquivo: tools/vf/src/platform.rs, ancora: "nenhum vídeo sai marcado como conteúdo de IA" }
+  - id: sfx-licenca-registrada
+    texto: Todo efeito sonoro baixado entra com fonte, autor e licença no registro SFX-LICENCAS.md.
+    impoe:
+      - { camada: ferramenta, arquivo: skills/assets/scripts/sfx-fetch.mjs, ancora: "SFX-LICENCAS" }
+  - id: revisao-prova-e-limite
+    texto: Revisor novo a cada rodada, correção com antes e depois, limite de rodadas.
+    impoe:
+      - { camada: prompt, arquivo: skills/factory/templates/esteira.md, ancora: "3c. Ciclo de revisão" }
+  - id: preflight-r1-r2
+    texto: Antes de publicar, título, descrição, fala e imagem coerentes (recomendador e Semantic ID).
+    impoe:
+      - { camada: prompt, arquivo: skills/growth/SKILL.md, ancora: "Preflight R1/R2" }
+  - id: originalidade
+    texto: Copiar gramática, nunca tema, personagem, voz ou mundo de outro canal.
+    impoe:
+      - { camada: prompt, arquivo: skills/canal/SKILL.md, ancora: "Regras de originalidade" }

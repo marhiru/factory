@@ -1,15 +1,32 @@
+mod agenda;
 mod align;
 mod analyze;
+mod cortes;
+mod auth;
+mod init;
+mod kv;
+mod lote;
+mod net;
+mod platform;
 mod decode;
 mod export;
 mod formats;
 mod mix;
 mod frames;
+mod perfis;
+mod pontos;
+mod preflight;
+mod reverso;
 mod probe;
+mod relatorio;
 mod qa;
 mod sheet;
+mod studio;
+mod studio_dados;
+mod tempo;
 mod transcribe;
 mod util;
+mod voz;
 
 use anyhow::{Context, Result};
 use clap::{Args, Parser, Subcommand};
@@ -133,6 +150,76 @@ enum Cmd {
         #[command(flatten)]
         w: WhisperArgs,
     },
+    /// Folha de frames CONSECUTIVOS rotulados fN (timing de 1-3 frames, entradas, dissolves, flashes)
+    Faixa {
+        input: PathBuf,
+        #[arg(long)]
+        de: usize,
+        #[arg(long)]
+        ate: usize,
+        /// região x,y,w,h em px do original
+        #[arg(long)]
+        roi: Option<reverso::Roi>,
+        /// células no máximo (acima disso pula frames e avisa)
+        #[arg(long, default_value_t = 16)]
+        max: usize,
+        #[arg(short, long)]
+        out: Option<PathBuf>,
+    },
+    /// Trocas dentro de uma região, frame a frame (legenda entra/sai, elemento aparece) -> eventos.json
+    Eventos {
+        input: PathBuf,
+        #[arg(long)]
+        roi: reverso::Roi,
+        /// legenda branca: compara só a máscara de tinta branca (ignora o fundo que se mexe)
+        #[arg(long)]
+        branco: bool,
+        /// troca: diff médio 0-255 (padrão 6) ou, com --branco, % de pixels da máscara que mudaram (padrão 1)
+        #[arg(long)]
+        limiar: Option<f32>,
+        /// sem tinta: desvio de luma (padrão 8) ou, com --branco, % de tinta (padrão 0.5)
+        #[arg(long)]
+        vazio: Option<f32>,
+        #[arg(short, long, default_value = "eventos.json")]
+        out: PathBuf,
+    },
+    /// Caixa da tinta (texto/desenho) numa região: tamanho e peso de texto pela tinta, não a olho
+    Tinta {
+        input: PathBuf,
+        #[arg(long)]
+        t: Option<f64>,
+        #[arg(long)]
+        roi: reverso::Roi,
+        #[arg(long, default_value_t = 60)]
+        limiar: u8,
+    },
+    /// Original × nosso: tamanho/fps/frames, cortes faltando/sobrando/±1, offset do som, SSIM, piores momentos, lado a lado
+    Diff {
+        original: PathBuf,
+        nosso: PathBuf,
+        /// só estes instantes (s), ex.: 1.5,4.2; com still (PNG) passe um só
+        #[arg(long, value_delimiter = ',')]
+        at: Vec<f64>,
+        /// grava o lado a lado (original | nosso) dos piores momentos
+        #[arg(long)]
+        sbs: bool,
+        /// SSIM abaixo disso marca trecho ruim
+        #[arg(long, default_value_t = 0.6)]
+        ruim: f64,
+        #[arg(long, default_value_t = 6)]
+        piores: usize,
+        #[arg(short, long, default_value = "diff")]
+        out: PathBuf,
+        #[command(flatten)]
+        d: DecodeArgs,
+    },
+    /// Pontos de qualidade de uma pasta já analisada (vf analyze/frames): transições, vida, arco de luz, faixa da legenda
+    Pontos {
+        dir: PathBuf,
+        /// vídeo (padrão: source.* da pasta)
+        #[arg(long)]
+        video: Option<PathBuf>,
+    },
     /// QA do vídeo final contra o formato de entrega
     Qa {
         input: PathBuf,
@@ -156,6 +243,9 @@ enum Cmd {
         /// aceito por compatibilidade (estrito já é o padrão)
         #[arg(long, hide = true)]
         strict: bool,
+        /// imprime o relatório completo na saída (padrão: resumo curto; o completo continua em qa.md)
+        #[arg(long)]
+        completo: bool,
         /// factory.yaml com `qa_excecoes: [{check, motivo}]` (padrão: ./factory.yaml se existir)
         #[arg(long)]
         factory: Option<PathBuf>,
@@ -235,6 +325,73 @@ enum Cmd {
     Formats {
         #[arg(long)]
         formats: Option<PathBuf>,
+    },
+    /// Inicializa a pasta atual como projeto da fábrica: vf init type="short,long" platform="yt,tiktok"
+    /// [perfil=cartoon-3d motor=... idioma=pt duracao=60 canal=<pasta> dir=<pasta> --install --offline]
+    Init {
+        #[arg(trailing_var_arg = true, allow_hyphen_values = true, value_name = "CHAVE=VALOR")]
+        args: Vec<String>,
+    },
+    /// Cortes de live/podcast (perfil cortes): vf cortes preparar | achar "<assunto>" | ouvir "<link>" | conferir lives/<id> | cortar lives/<id>
+    Cortes {
+        #[command(subcommand)]
+        c: cortes::Cmd,
+    },
+    /// Lote diário (vários canais, 20+ vídeos/dia): vf lote init | dia [canais=a,b n=] | pagina | aprovar ok=1-3 refaz=4 nota4="..." | proximo | marca <id> <estado|inicio> | status
+    Lote {
+        #[arg(trailing_var_arg = true, allow_hyphen_values = true, value_name = "ARGS")]
+        args: Vec<String>,
+    },
+    /// Perfis (o que cada tipo de vídeo usa, lê e trava): vf perfil | resolve "<pedido>" | set <perfil> [dir=] | leitura [etapa=] | travas [etapa=]
+    Perfil {
+        #[arg(trailing_var_arg = true, allow_hyphen_values = true, value_name = "ARGS")]
+        args: Vec<String>,
+    },
+    /// Checagem na prévia antes do render final (cartoon-3d; trava preflight): vf preflight previa=<mp4> [dir=] [aprovado=<camera.json aprovado>] [legendado=<mp4>] [edl=] [pular="nome:motivo"] -> out/preflight/<rotulo>/preflight.json; sai 1 se reprovar
+    Preflight {
+        #[arg(trailing_var_arg = true, allow_hyphen_values = true, value_name = "CHAVE=VALOR")]
+        args: Vec<String>,
+    },
+    /// Contas nas plataformas (OAuth, várias por plataforma): vf auth platform=yt [account=<apelido>] [client=<json baixado>] | vf auth platform=tiktok key=<client_key> secret=<client_secret> | vf auth status | vf auth use platform=yt account=<apelido> | vf auth logout platform=yt account=<apelido>
+    Auth {
+        #[arg(trailing_var_arg = true, allow_hyphen_values = true, value_name = "CHAVE=VALOR")]
+        args: Vec<String>,
+    },
+    /// Envia/posta vídeo longo ou Short: vf publish <mp4> platform=yt,tiktok [mode=rascunho|privado|nao-listado|amigos|publico] [at="2026-11-20 18:00"|+2h] [meta=out/publicacao.json thumb=capa.jpg account=a,b]
+    Publish {
+        #[arg(trailing_var_arg = true, allow_hyphen_values = true, value_name = "ARQUIVO CHAVE=VALOR")]
+        args: Vec<String>,
+    },
+    /// Corrige título/descrição/tags de vídeo já enviado (YouTube): vf meta <ID> platform=yt meta=<json> [aplicar=1]
+    Meta {
+        #[arg(trailing_var_arg = true, allow_hyphen_values = true, value_name = "ID CHAVE=VALOR")]
+        args: Vec<String>,
+    },
+    /// Posts agendados localmente (TikTok): vf agenda [list] | run | cancel id=<id> | retry id=<id> | install | uninstall
+    Agenda {
+        #[arg(trailing_var_arg = true, allow_hyphen_values = true, value_name = "AÇÃO CHAVE=VALOR")]
+        args: Vec<String>,
+    },
+    /// Analíticos: vf analytics platform=yt [account=<apelido>|all] [video=ID1,ID2] [dias=28] [max=50] [comentarios=1] [curva=1] -> out/analytics/<p>-<conta>-<data>.json
+    Analytics {
+        #[arg(trailing_var_arg = true, allow_hyphen_values = true, value_name = "CHAVE=VALOR")]
+        args: Vec<String>,
+    },
+    /// Relatórios estilo Studio: vf relatorio video=ID [janela=todas|d1|d3|d7|d28|total] | vf relatorio [tipo= desde= ate= busca= tag= min_views= ordenar= limite=] [janela=d7] [platform=yt|tiktok] [completo=1] -> out/relatorios/*.md|json|html
+    #[command(alias = "report")]
+    Relatorio {
+        #[arg(trailing_var_arg = true, allow_hyphen_values = true, value_name = "CHAVE=VALOR")]
+        args: Vec<String>,
+    },
+    /// Narração local com Chatterbox (pt-BR, clonagem por --ref): vf voz voice/texto.txt -o public/voice/voice.wav [--ref kit/voz.wav --exaggeration 0.5 --cfg 0.5 --seed 42 --tempo 1.0 --refazer 3,7]
+    Voz {
+        #[arg(trailing_var_arg = true, allow_hyphen_values = true, value_name = "TEXTO OPÇÕES")]
+        args: Vec<String>,
+    },
+    /// API interna do YouTube Studio (métricas fora da API pública, ex.: "Continuaram assistindo"): pbpaste | vf studio login account=<apelido> | vf studio buscar video=ID | vf studio mapear continuaram=<METRICA> | vf studio status | vf studio logout
+    Studio {
+        #[arg(trailing_var_arg = true, allow_hyphen_values = true, value_name = "AÇÃO CHAVE=VALOR")]
+        args: Vec<String>,
     },
     /// Verifica dependências externas
     Doctor,
@@ -359,7 +516,33 @@ fn real_main() -> Result<()> {
             let tr = (!no_transcribe).then(|| w.opts());
             analyze::analyze(&input, &out, &analyze::AnalyzeOpts { frames: d.opts(0), transcribe: tr, keyframe_side: side })?;
         }
-        Cmd::Qa { input, formato, out, plan, freeze, sheet_every, lenient, strict: _, factory, voice, formats: fp, d } => {
+        Cmd::Faixa { input, de, ate, roi, max, out } => {
+            let p = probe::probe(&input)?;
+            let out = out.unwrap_or_else(|| PathBuf::from(format!("faixa_{de}-{ate}.jpg")));
+            let (o, step) = reverso::faixa(&input, &p, de, ate, roi, max, &out)?;
+            println!("{}: frames {de}-{ate}{}", o.display(), if step == 1 { String::new() } else { format!(" a cada {step}  AVISO: não são consecutivos; estreite o intervalo ou suba --max") });
+        }
+        Cmd::Eventos { input, roi, branco, limiar, vazio, out } => {
+            let p = probe::probe(&input)?;
+            let e = reverso::eventos(&input, &p, roi, limiar.unwrap_or(if branco { 1.0 } else { 6.0 }), vazio.unwrap_or(if branco { 0.5 } else { 8.0 }), branco)?;
+            util::write_json(&out, &e)?;
+            println!("{}: {} trocas, {} segmentos com tinta", out.display(), e.eventos.len(), e.segmentos.iter().filter(|s| !s.vazio).count());
+            for s in e.segmentos.iter().take(60) {
+                println!("  f{:>6}-{:<6} {:>10.6} → {:<10.6} {}", s.de, s.ate, s.t0, s.t1, if s.vazio { "·" } else { "TEXTO" });
+            }
+        }
+        Cmd::Tinta { input, t, roi, limiar } => println!("{}", serde_json::to_string(&reverso::tinta(&input, t, roi, limiar)?)?),
+        Cmd::Diff { original, nosso, at, sbs, ruim, piores, out, d } => {
+            let o = reverso::DiffOpts { at, sbs, ruim, piores, frames: d.opts(0) };
+            let r = reverso::diff(&original, &nosso, &out, &o)?;
+            reverso::print_diff(&r, &out);
+        }
+        Cmd::Pontos { dir, video } => {
+            let p = pontos::de_pasta(&dir, video.as_deref())?;
+            util::write_json(&dir.join("pontos.json"), &p)?;
+            print!("{}", pontos::resumo(&p));
+        }
+        Cmd::Qa { input, formato, out, plan, freeze, sheet_every, lenient, strict: _, completo, factory, voice, formats: fp, d } => {
             util::ensure_dir(&out)?;
             let fmt = formats::get(fp.as_deref(), &formato)?;
             let plan_v = match plan {
@@ -372,6 +555,11 @@ fn real_main() -> Result<()> {
             let exceptions = factory.as_deref().map(qa::load_exceptions).unwrap_or_default();
             let o = qa::QaOpts { plan: plan_v.as_ref(), freeze_frames: freeze, strict: !lenient, exceptions, voice: voice.as_deref() };
             let worst = qa::run_qa(&fa, &formato, &fmt, &o, &out)?;
+            if completo {
+                print!("{}", std::fs::read_to_string(out.join("qa.md"))?);
+            } else {
+                print!("{}", qa::resumo(&out.join("qa.md"), &out.join("qa.json"), worst));
+            }
             if worst == qa::Level::FAIL {
                 eprintln!("QA REPROVADO ({}): corrija ou registre a exceção com motivo em factory.yaml > qa_excecoes", if lenient { "leniente" } else { "estrito" });
                 std::process::exit(1);
@@ -421,6 +609,19 @@ fn real_main() -> Result<()> {
             }
         }
         Cmd::Sheet { dir, out, cols, rows, side, min_w } => sheet_dir(&dir, out, cols, rows, side, min_w)?,
+        Cmd::Init { args } => init::run(&args)?,
+        Cmd::Perfil { args } => perfis::run(&args)?,
+        Cmd::Preflight { args } => preflight::run(&args)?,
+        Cmd::Lote { args } => lote::run(&args)?,
+        Cmd::Cortes { c } => cortes::run(c)?,
+        Cmd::Auth { args } => auth::run(&args)?,
+        Cmd::Publish { args } => platform::publish(&args)?,
+        Cmd::Meta { args } => platform::meta(&args)?,
+        Cmd::Agenda { args } => agenda::run(&args)?,
+        Cmd::Analytics { args } => platform::analytics(&args)?,
+        Cmd::Relatorio { args } => relatorio::run(&args)?,
+        Cmd::Voz { args } => voz::run(&args)?,
+        Cmd::Studio { args } => studio::run(&args)?,
         Cmd::Doctor => doctor(),
     }
     Ok(())
@@ -432,8 +633,10 @@ fn doctor() {
         ("ffprobe", util::ffprobe(), "obrigatório"),
         ("whisper-cli", std::env::var("VF_WHISPER").unwrap_or("whisper-cli".into()), "transcrição (brew install whisper-cpp)"),
         ("yt-dlp", "yt-dlp".into(), "analyze de URL (brew install yt-dlp)"),
-        ("node", "node".into(), "Remotion"),
-        ("npx", "npx".into(), "Remotion"),
+        ("bun", "bun".into(), "scripts JS/TS, dependências e render (bun.sh)"),
+        ("curl", "curl".into(), "vf auth / publish / analytics"),
+        ("uv", "uv".into(), "vf voz: narração local com Chatterbox (brew install uv)"),
+        ("git", "git".into(), "vf init (bibliotecas de FX em ref/fx)"),
     ];
     for (label, bin, why) in items {
         match util::which(&bin) {

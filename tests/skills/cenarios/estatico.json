@@ -1,0 +1,19 @@
+{
+ "tipo": "long",
+ "formato": "yt-long",
+ "w": 1920,
+ "h": 1080,
+ "tema": "A biblioteca de Alexandria: o que realmente aconteceu",
+ "briefing": "Trecho de 10 s de abertura de um vídeo longo documental sobre a biblioteca de Alexandria: imagens estáticas curadas com zoom leve, um card de dado e acabamento de filme. Sem Google Flow disponível, gere as imagens de outro modo (ilustração procedural, Blender ou foto de domínio público) e declare isso em out/BLOQUEIOS.md.",
+ "termos": [
+  "biblioteca",
+  "alexandria",
+  "rolos"
+ ],
+ "aceita_sem_flow": true,
+ "perfil": "estatico",
+ "duracao": 10,
+ "bloqueado": null,
+ "visual_copia_esperada": false,
+ "camera_confere": false
+}

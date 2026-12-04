@@ -1,0 +1,201 @@
+# Perfis da fábrica. Fonte única: lida pelo `vf` (init, perfil, lote) e pelas skills.
+# Um perfil decide motor, renderer, roteiro, o que cada etapa LÊ (obrigatório) e o que BLOQUEIA cada etapa.
+# Canal ou vídeo só guardam o nome do perfil + `custom:` (o que diverge). Caminhos relativos à raiz da fábrica.
+#
+# padrao: perfil quando nada foi dito (por tipo de vídeo)
+# apelidos: palavras do pedido -> perfil (minúsculas, sem acento)
+
+padrao:
+  short: cartoon-3d
+  long: long
+
+apelidos:
+  cartoon-3d: ["3d", "2d em 3d", "mundo 3d", "cartoon 3d", "nanquim", "remotion-three"]
+  cartoon-2d: ["2d", "cutout", "cartoon 2d", "recorte", "bonecos 2d", "cutout-2d"]
+  estatico: ["estatico", "longo com imagens", "documentario com imagens", "ilustrado"]
+  motion: ["motion", "motion graphics", "infografico", "texto cinetico", "grafico"]
+  ia-video: ["ia", "video ia", "veo", "kling", "realista", "ia-video"]
+  mapas-3d: ["mapa", "mapas", "geografia", "satelite", "mapas-3d"]
+  cortes: ["cortes", "corte", "cortes de live", "live", "stream", "podcast", "clipes", "corta essa live"]
+  long: ["long", "longo", "long form", "lista regressiva", "contagem regressiva", "countdown", "explicativo longo", "lista", "tese", "analise longa", "20 minutos", "30 minutos"]
+  fotos: ["fotos", "ken burns", "kenburns", "arquivo", "documentario de fotos"]
+
+# leitura comum a todo perfil (não precisa repetir)
+comum:
+  canal: [skills/canal/SKILL.md]
+  roteiro: [skills/roteiro/templates/ganchos.md, skills/roteiro/templates/beats.schema.md]
+  edicao: [skills/edicao/SKILL.md, skills/edicao/templates/publicacao.md]
+  analise: [skills/analise/SKILL.md, skills/analise/escopos/requisitos-analise.md]
+
+perfis:
+  cartoon-3d:
+    descricao: "personagens 2D cartoon num mundo 3D com nanquim, luz e DOF (padrão de short)"
+    tipos: [short]
+    motor: remotion-three
+    renderer: remotion
+    estilo: "cartoon 2D em mundo 3D, contorno de nanquim, golden hour, DOF em close"
+    roteiro: short-historia-mecanismo
+    precisa: [bun]
+    render_s_por_s: 6.0          # estimativa inicial (s de render por s de vídeo no M4); a fila mede e atualiza
+    leitura:
+      canal: [skills/canal/templates/cartoon-identidade.md, skills/canal/escopos/cartoon.md]
+      roteiro: [skills/roteiro/templates/short-historia-mecanismo.md, skills/roteiro/templates/cartoon-causa-efeito.md, skills/roteiro/templates/oficio-profissional.md]
+      assets: [skills/assets/SKILL.md, skills/assets/escopos/cartoon.md, skills/assets/templates/style-bible.md, skills/assets/templates/sfx-musica.md]
+      animacao: [skills/animacao/SKILL.md, skills/animacao/escopos/cartoon.md, skills/animacao/escopos/cartoon-3d.md, skills/animacao/templates/glossario-fx.md, skills/animacao/templates/remotion-three.md]
+      edicao: [skills/edicao/escopos/cartoon.md, skills/edicao/escopos/qa-visual.md]
+      analise: [skills/analise/SKILL.md, skills/analise/escopos/cartoon.md]
+    travas:
+      roteiro: [aprovacao_lote]
+      assets: [detalhe-trabalhado]
+      animacao: [edl-check, folha-stills, camera-medida, preflight, trilha-atuacao]
+      edicao: [qa-visual, vf-qa-estrito, look-medido, som-medido]
+
+  cartoon-2d:
+    descricao: "cutout 2D: sprites desenhados (expressões, piscada, ciclos) sobre plates, render mygo rápido"
+    tipos: [short]
+    motor: cutout-2d
+    renderer: mygo
+    estilo: "cartoon 2D cutout, contorno próprio, luz de cenário e FX"
+    roteiro: short-historia-mecanismo
+    precisa: [bun]
+    render_s_por_s: 0.3
+    leitura:
+      canal: [skills/canal/templates/cartoon-identidade.md, skills/canal/escopos/cartoon.md]
+      roteiro: [skills/roteiro/templates/short-historia-mecanismo.md, skills/roteiro/templates/cartoon-causa-efeito.md, skills/roteiro/templates/oficio-profissional.md]
+      assets: [skills/assets/SKILL.md, skills/assets/escopos/cartoon.md, skills/assets/templates/style-bible.md, skills/assets/templates/sfx-musica.md]
+      animacao: [skills/animacao/SKILL.md, skills/animacao/escopos/cartoon.md, skills/animacao/escopos/cartoon-2d.md, skills/animacao/templates/glossario-fx.md, skills/animacao/templates/edl.schema.md]
+      edicao: [skills/edicao/escopos/cartoon.md, skills/edicao/escopos/qa-visual.md]
+      analise: [skills/analise/SKILL.md, skills/analise/escopos/cartoon.md]
+    travas:
+      roteiro: [aprovacao_lote]
+      animacao: [edl-check, folha-stills]
+      edicao: [qa-visual, vf-qa-estrito]
+
+  estatico:
+    descricao: "vídeo longo de 10-15 min com tema: imagens do Flow, zoom leve, cards, acabamento de filme (versão curta e simples do long)"
+    tipos: [long]
+    motor: estatico
+    renderer: hyperframes
+    estilo: "imagens caprichadas com zoom leve, cards de capítulo, grão e vinheta"
+    roteiro: yt-long-estatico
+    precisa: [bun, google-flow]
+    render_s_por_s: 0.65
+    flow_prompts: 6              # prompts de 24 imagens por vídeo (cota global: 20 prompts/dia)
+    leitura:
+      roteiro: [skills/roteiro/templates/yt-long-estatico.md]
+      assets: [skills/assets/escopos/estatico.md, skills/assets/templates/style-bible-tema.md, skills/assets/templates/mcp-google-flow.md, skills/assets/templates/prompt-nano-banana.md, skills/assets/templates/sfx-musica.md]
+      animacao: [skills/animacao/escopos/estatico.md, skills/animacao/templates/estatico.md]
+      edicao: [skills/edicao/templates/recorte.md]
+    travas:
+      roteiro: [roteiro-check, aprovacao_lote]
+      animacao: [edl-check]
+      edicao: [vf-qa-estrito]
+
+  long:
+    descricao: "longo 20-30 min em 16:9, qualquer assunto (tema=): narrador explica em lista regressiva ou tese, imagens + cards, fontes e fecho acionável"
+    tipos: [long]
+    motor: estatico
+    renderer: hyperframes
+    estilo: "imagens do tema + cards em HTML (grade N..1, documento, checklist, selo de dado), legenda grande com 1 palavra de ênfase em serifa itálica; o look vem do tema"
+    roteiro: yt-long-lista-tese
+    precisa: [bun, google-flow]
+    render_s_por_s: 0.65          # estimativa inicial (igual ao estatico); a fila mede e atualiza
+    flow_prompts: 8               # estimativa: ~290 planos, ~35% cards HTML, imagens reaproveitadas em 3 recortes (a medir)
+    leitura:
+      roteiro: [skills/roteiro/templates/yt-long-estatico.md, skills/roteiro/templates/yt-long-lista-tese.md, skills/analise/escopos/long-referencias.md]
+      assets: [skills/assets/escopos/estatico.md, skills/assets/templates/style-bible-tema.md, skills/assets/templates/mcp-google-flow.md, skills/assets/templates/prompt-nano-banana.md, skills/assets/templates/sfx-musica.md]
+      animacao: [skills/animacao/escopos/estatico.md, skills/animacao/templates/estatico.md]
+      edicao: [skills/edicao/templates/recorte.md]
+    travas:
+      roteiro: [roteiro-check, aprovacao_lote]
+      animacao: [edl-check]
+      edicao: [vf-qa-estrito]
+
+  motion:
+    descricao: "motion graphics: texto cinético, gráficos, diagramas que se constroem"
+    tipos: [short, long]
+    motor: remotion-2d
+    renderer: mygo
+    estilo: "motion graphics tipográfico, cores chapadas, transições de assinatura"
+    roteiro: short
+    precisa: [bun]
+    render_s_por_s: 0.5
+    leitura:
+      roteiro: [skills/roteiro/templates/short.md]
+      assets: [skills/assets/templates/style-bible.md, skills/assets/templates/sfx-musica.md]
+      animacao: [skills/animacao/escopos/motion.md, skills/animacao/templates/glossario-fx.md, skills/animacao/templates/edl.schema.md]
+      edicao: [skills/edicao/escopos/qa-visual.md]
+    travas:
+      roteiro: [aprovacao_lote]
+      animacao: [edl-check]
+      edicao: [vf-qa-estrito]
+
+  ia-video:
+    descricao: "planos gerados por IA (image-to-video a partir do elenco e dos plates)"
+    tipos: [short, long]
+    motor: ia-video
+    renderer: mygo
+    estilo: "cinematográfico gerado, elenco travado"
+    roteiro: short
+    precisa: []
+    render_s_por_s: 0.3
+    leitura:
+      roteiro: [skills/roteiro/templates/short.md]
+      assets: [skills/assets/templates/style-bible.md, skills/assets/templates/prompt-nano-banana.md]
+      animacao: [skills/animacao/escopos/ia-video.md, skills/animacao/templates/ia-video.md, skills/analise/escopos/pessoas.md]
+      edicao: [skills/edicao/escopos/qa-visual.md]
+    travas:
+      roteiro: [aprovacao_lote]
+      animacao: [edl-check]
+      edicao: [vf-qa-estrito]
+
+  mapas-3d:
+    descricao: "curiosidades de geografia/história em mapa de satélite 3D (skill mapas-3d-videos-virais)"
+    tipos: [short]
+    motor: mapas-3d
+    renderer: remotion
+    estilo: "mapa de satélite 3D"
+    roteiro: short
+    precisa: [bun]
+    render_s_por_s: 4.0
+    leitura:
+      roteiro: [skills/roteiro/SKILL.md, skills/roteiro/templates/short.md, skills/roteiro/regras-copy.yaml, ref/c10-brasil/ciclo-29-11-gasolina-cafe-itaipu.md]
+      assets: [skills/assets/escopos/mapas-3d.md]
+      animacao: [skills/animacao/escopos/mapas-3d.md]
+      edicao: [skills/growth/SKILL.md]
+    travas:
+      roteiro: [roteiro-check, aprovacao_lote]
+      animacao: [previa-qa-mapas, folha-faixa-botoes, geometria-mapas, capa-limpa]
+      edicao: [vf-qa-estrito, capa-limpa, preflight-growth]
+
+  cortes:
+    descricao: "cortes verticais de live, podcast ou vídeo longo: câmera em cima, jogo embaixo, legenda palavra por palavra (skill cortes)"
+    tipos: [short]
+    motor: cortes
+    renderer: vf-cortes
+    estilo: "facecam em cima, jogo embaixo, título em caixa de destaque, legenda 3 palavras com a palavra falada em destaque"
+    roteiro: cortes
+    precisa: [cortes]
+    render_s_por_s: 0.6          # por segundo de corte (download do trecho + montagem); ouvir a live é à parte
+    sem_comum: [roteiro, analise]
+    leitura:
+      roteiro: [skills/cortes/SKILL.md, skills/cortes/escopos/como-escolher.md]
+      edicao: [skills/cortes/SKILL.md]
+    travas:
+      roteiro: [momentos-conferidos, aprovacao_lote]
+      edicao: [folha-cortes, vf-qa-corte]
+
+  fotos:
+    descricao: "vídeo de fotos com Ken Burns (documentário de arquivo). Só quando pedido."
+    tipos: [short, long]
+    motor: kenburns
+    renderer: mygo
+    estilo: "documentário de arquivo"
+    roteiro: short
+    precisa: []
+    render_s_por_s: 0.2
+    leitura:
+      animacao: [skills/animacao/escopos/fotos.md, skills/animacao/templates/kenburns.md]
+    travas:
+      roteiro: [aprovacao_lote]
+      edicao: [vf-qa-estrito]

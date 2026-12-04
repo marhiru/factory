@@ -353,6 +353,21 @@ pub fn run_qa(fa: &FrameAnalysis, fmt_name: &str, fmt: &Format, o: &QaOpts, out:
         "gancho visual",
         format!("primeiros {} s: {} corte(s), movimento máx {:.3} (precisa corte ou movimento ≥ 0,02)", q.hook_s, fa.cuts.iter().filter(|&&c| c <= hook_f).count(), hook_mv),
     );
+    if q.first_change_s > 0.0 {
+        // primeira mudança forte depois do frame 0: corte, movimento de pixel ou troca de histograma (overlay/legenda)
+        let first = (1..f.len()).find(|&i| f[i].motion >= 0.02 || f[i].hdiff >= 0.02 || fa.cuts.contains(&i)).map(|i| f[i].t);
+        ck(
+            match first {
+                Some(t) if t <= q.first_change_s => Level::OK,
+                _ => Level::WARN,
+            },
+            "abertura parada",
+            match first {
+                Some(t) => format!("primeira mudança forte em {t:.2} s (máx {} s). Só pega abertura estática; zoom lento conta como mudança, então confira o frame 0 nas sheets", q.first_change_s),
+                None => format!("vídeo parado: nenhuma mudança forte (máx {} s)", q.first_change_s),
+            },
+        );
+    }
     if q.repeat_window_s > 0.0 {
         let mut rep = Vec::new();
         for (i, a) in fa.shots.iter().enumerate() {
@@ -447,6 +462,40 @@ pub fn run_qa(fa: &FrameAnalysis, fmt_name: &str, fmt: &Format, o: &QaOpts, out:
             sheets: sheets.iter().map(|s| s.display().to_string()).collect(),
         },
     )?;
-    print!("{md}");
     Ok(worst)
+}
+
+/// Resumo curto para o agente: só o que reprova, avisa ou exige decisão.
+/// O relatório completo (tabela de planos, sheets, loudness) continua em `qa.md`/`qa.json`.
+pub fn resumo(md_path: &Path, json_path: &Path, worst: Level) -> String {
+    let checks: Vec<Value> = std::fs::read(json_path)
+        .ok()
+        .and_then(|b| serde_json::from_slice::<Value>(&b).ok())
+        .and_then(|v| v.get("checks").cloned())
+        .and_then(|c| c.as_array().cloned())
+        .unwrap_or_default();
+    let mut out = format!("# QA — resultado {:?}\n\n", worst);
+    let relevantes: Vec<&Value> = checks
+        .iter()
+        .filter(|c| c["level"].as_str() != Some("OK"))
+        .collect();
+    if relevantes.is_empty() {
+        out.push_str("Todas as checagens passaram.\n");
+    } else {
+        out.push_str(&format!("{} checagem(ns) fora de OK:\n\n", relevantes.len()));
+        for c in relevantes {
+            out.push_str(&format!(
+                "- **{}** {}: {}\n",
+                c["level"].as_str().unwrap_or("?"),
+                c["name"].as_str().unwrap_or("?"),
+                c["detail"].as_str().unwrap_or("")
+            ));
+        }
+    }
+    out.push_str(&format!(
+        "\nRelatório completo: {} · dados: {}\n",
+        md_path.display(),
+        json_path.display()
+    ));
+    out
 }
